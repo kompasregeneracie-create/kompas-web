@@ -514,3 +514,68 @@ section[id],div[id]{scroll-margin-top:84px}
   background:radial-gradient(120% 90% at 28% 105%,rgba(255,156,0,.42),transparent 60%),radial-gradient(90% 80% at 82% 8%,rgba(255,230,219,.3),transparent 62%),#2b4b44}
 .lektor p{padding-left:82px}
 @media (max-width:420px){.lektor p{padding-left:18px}}
+
+/* =========================================================
+   FEEDBACK 11/2026 · nové sekcie a úpravy
+   ========================================================= */
+.uvod .uvodny--hlavny{font-family:var(--pismo-nadpis);font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.4;color:var(--les);margin-bottom:10px}
+.cip--bezi{background:var(--les);color:var(--krem)}
+.co-robime .karta{display:flex;flex-direction:column;gap:10px}
+.co-robime .cip{align-self:flex-start}
+.co-robime .odkazy{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:6px}
+.karta--tmava .odkaz{color:var(--krem)}
+.newsletter-pas{padding-block:clamp(8px,2vw,20px)}
+.newsletter{display:grid;gap:22px;align-items:center}
+@media (min-width:900px){.newsletter{grid-template-columns:1.1fr 1fr;gap:48px}}
+.newsletter .h3{margin-bottom:8px}
+.newsletter__form label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px}
+.newsletter__riadok{display:flex;flex-wrap:wrap;gap:10px}
+.newsletter__riadok input{flex:1 1 220px;min-height:50px;padding:10px 14px;font:400 1rem var(--pismo-text);color:var(--les);background:#fff;border:1.5px solid rgba(24,53,51,.3);border-radius:12px}
+.newsletter .formular__sprava{margin-top:10px}
+.vysledky{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 18px;margin:clamp(28px,4vw,44px) 0 clamp(8px,2vw,16px)}
+@media (min-width:900px){.vysledky{grid-template-columns:repeat(4,1fr)}}
+.vysledky div{border-top:1px solid rgba(255,251,246,.22);padding-top:14px}
+.vysledky dt{font-family:var(--pismo-nadpis);font-size:clamp(2.1rem,5vw,3.2rem);line-height:1;color:var(--broskyna)}
+.vysledky dd{margin:8px 0 0;font-size:.95rem;line-height:1.45;opacity:.85}
+/* štyri cesty: rovnocenné, bez schodov */
+@media (min-width:980px){
+  .cesty>li:nth-child(n){margin-top:0}
+  .cesty{align-items:stretch}
+  .cesty>li{min-height:0}
+}
+.cesty h3{margin-bottom:10px}
+/* časová os ekodediny: čiara spája len body, za posledným nepokračuje */
+.cesta::before,.cesta::after{display:none}
+.cesta li::before{content:"";position:absolute;left:10px;top:22px;bottom:-26px;width:2px;background:var(--salvia-hlbsia)}
+.cesta li:last-child::before{display:none}
+.cesta[data-faza="2"] li:nth-child(-n+1)::before,.cesta[data-faza="3"] li:nth-child(-n+2)::before,
+.cesta[data-faza="4"] li:nth-child(-n+3)::before,.cesta[data-faza="5"] li:nth-child(-n+4)::before{background:var(--les)}
+@media (min-width:900px){
+  .cesta li::before{top:10px;bottom:auto;left:22px;right:-18px;width:auto;height:2px}
+}
+.cesta__tu{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--oranz);color:var(--les);border-radius:999px;padding:3px 10px;margin-bottom:6px}
+@media (min-width:900px){.cesta li:has(.cesta__tu){transform:none}}
+.ekodedina-kroky{margin-top:clamp(28px,4vw,44px);align-items:stretch}
+.ekodedina-kroky .blueprint{margin-top:0}
+.ekodedina-kroky .blueprint h3{font-size:clamp(1.3rem,2.4vw,1.7rem)}
+/* ľudia za Kompasom */
+.zakladatel{display:grid;gap:clamp(24px,4vw,56px);align-items:start}
+@media (min-width:900px){.zakladatel{grid-template-columns:.8fr 1.2fr}}
+.zakladatel .foto{--pomer:4/5;max-width:420px}
+.zakladatel h3{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:12px}
+.zakladatel .clen{margin:18px 0}
+.kruh-ludi{margin-top:clamp(40px,6vw,64px)}
+.kruh-ludi h3{font-size:1.25rem;margin-bottom:16px}
+.osoby{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.osoby li{display:grid;grid-template-columns:56px 1fr;column-gap:14px;align-items:center;background:#fff;border-radius:14px;padding:12px}
+.osoby strong{grid-column:2;font-weight:600}
+.osoby li>span:last-child{grid-column:2;font-size:.88rem;line-height:1.4;color:var(--salvia-text)}
+.osoba__foto{grid-row:1 / span 2;width:56px;height:56px;border-radius:50%;object-fit:cover;
+  background:radial-gradient(120% 90% at 28% 105%,rgba(255,156,0,.42),transparent 60%),radial-gradient(90% 80% at 82% 8%,rgba(255,230,219,.3),transparent 62%),#2b4b44}
+/* kontakt */
+.formular textarea{width:100%;min-height:110px;padding:10px 14px;margin-bottom:16px;font:400 1rem var(--pismo-text);color:var(--les);background:var(--biela);border:1.5px solid rgba(24,53,51,.3);border-radius:12px;resize:vertical}
+.podpora{margin-top:32px;padding-top:22px;border-top:1px solid rgba(255,251,246,.16)}
+.podpora h3{font-size:1.2rem;margin-bottom:8px}
+.podpora .odkaz{color:var(--krem)}
+.paticka__subjekt{font-size:.82rem;opacity:.7;margin-top:10px}
+@media (min-width:700px){.co-robime{grid-template-columns:repeat(2,1fr)}}
