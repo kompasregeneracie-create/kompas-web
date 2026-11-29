@@ -1,6 +1,9 @@
-/* Blazface (OH no Type, Ohno Blazeface 12 Point) · nadpisy. Jeden rez, preto rozsah hrúbky, aby prehliadač nepridával umelé tučné. */
+/* Blazeface (OH no Type) · 48 Point na veľké nadpisy, 12 Point na logo a malé ozdoby.
+   Jeden rez = jedna hrúbka, preto rozsah hrúbky, aby prehliadač nepridával umelé tučné. */
 @font-face{font-family:"Blazeface";src:url("fonts/blazeface.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Blazeface";src:url("fonts/blazeface-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Blazeface 12";src:url("fonts/blazeface-12.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Blazeface 12";src:url("fonts/blazeface-12-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 /* =========================================================
    DIZAJNOVÝ SYSTÉM · farby, písma, rytmus
    ========================================================= */
@@ -588,3 +591,14 @@ section[id],div[id]{scroll-margin-top:84px}
 .uvod .uvodny--hlavny{font-size:clamp(1.12rem,2vw,1.35rem);line-height:1.45}
 .les__popis p:not(.stitok){font-size:clamp(1.05rem,1.9vw,1.3rem);font-weight:500}
 .citat{font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.45;font-weight:500}
+
+/* Blazeface len ako ozdoba: hlavný nadpis a nadpisy sekcií. Všetko menšie je v Sore. */
+:root{--pismo-logo:"Blazeface 12","Blazeface","Fraunces",Georgia,serif}
+h1,h2{letter-spacing:-.005em}
+h3,.podnadpis,.termin,.cislo,.vysledky dt,.cesta strong,.program__cas,.podpis strong,.mobilne-menu nav:not(.jazyky) a{font-family:var(--pismo-text);letter-spacing:-.01em}
+h3{font-weight:700}
+.termin{font-weight:700}
+.cislo,.vysledky dt{font-weight:700;letter-spacing:-.03em}
+.logo{font-family:var(--pismo-logo);font-weight:400}
+.uvod .tagline,.paticka .tagline,.stupne .poradie{font-family:var(--pismo-logo)}
+.h3{font-family:var(--pismo-text);font-weight:700;letter-spacing:-.01em}
