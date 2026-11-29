@@ -1,3 +1,6 @@
+/* Blazface (OH no Type, Ohno Blazeface 12 Point) · nadpisy. Jeden rez, preto rozsah hrúbky, aby prehliadač nepridával umelé tučné. */
+@font-face{font-family:"Blazeface";src:url("fonts/blazeface.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Blazeface";src:url("fonts/blazeface-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 /* =========================================================
    DIZAJNOVÝ SYSTÉM · farby, písma, rytmus
    ========================================================= */
@@ -13,7 +16,7 @@
   --piesok:#f6f2ea;
   --biela:#ffffff;
 
-  --pismo-nadpis:"Blazface","Fraunces",Georgia,serif;
+  --pismo-nadpis:"Blazeface","Fraunces",Georgia,serif;
   --pismo-text:"Sora","Inter",system-ui,sans-serif;
 
   --r:20px;
@@ -579,3 +582,9 @@ section[id],div[id]{scroll-margin-top:84px}
 .podpora .odkaz{color:var(--krem)}
 .paticka__subjekt{font-size:.82rem;opacity:.7;margin-top:10px}
 @media (min-width:700px){.co-robime{grid-template-columns:repeat(2,1fr)}}
+/* Blazeface je výrazné titulkové písmo: ostáva na nadpisy, čísla a krátke prvky.
+   Dlhšie vety (podtitul úvodu, popis lesa, citáty) sú v Sore, ako na plagáte Gabora. */
+.uvod .uvodny--hlavny,.les__popis p:not(.stitok),.citat{font-family:var(--pismo-text);font-weight:600;letter-spacing:0}
+.uvod .uvodny--hlavny{font-size:clamp(1.12rem,2vw,1.35rem);line-height:1.45}
+.les__popis p:not(.stitok){font-size:clamp(1.05rem,1.9vw,1.3rem);font-weight:500}
+.citat{font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.45;font-weight:500}
