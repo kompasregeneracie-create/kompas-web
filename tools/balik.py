@@ -1,0 +1,39 @@
+# -*- coding: utf-8 -*-
+"""
+Zabalí web na nahratie na hosting: kompas-novy-web.zip (index.html, cz, en, gabor-qa, assets).
+
+  python3 tools/balik.py            # s písmom Blazeface (len ak je overená webová licencia)
+  python3 tools/balik.py fraunces   # bez Blazeface, nadpisy v náhradnom písme Fraunces
+
+Pred balením spusti python3 tools/preklad.py, aby boli preklady aktuálne.
+"""
+import os, sys, re, zipfile
+
+KOREN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CIEL = os.path.join(os.path.dirname(KOREN), 'kompas-novy-web.zip')
+FRAUNCES = len(sys.argv) > 1 and sys.argv[1] == 'fraunces'
+
+def css():
+    s = open(os.path.join(KOREN, 'assets', 'kompas.css'), encoding='utf-8').read()
+    if FRAUNCES:
+        s = re.sub(r'@font-face\{font-family:"Blazeface[^}]*\}\n', '', s)
+        s = s.replace(':root{--pismo-nadpis:"Blazeface 12","Fraunces",Georgia,serif}\n', '')
+        if 'Blazeface' in s.split('*/', 1)[1]:
+            sys.exit('V kompas.css ostal Blazeface, uprav balik.py')
+    return s
+
+with zipfile.ZipFile(CIEL, 'w', zipfile.ZIP_DEFLATED) as z:
+    for priecinok in ('', 'cz', 'en', 'gabor-qa', os.path.join('cz', 'gabor-qa'), 'assets', os.path.join('assets', 'fonts')):
+        cesta = os.path.join(KOREN, priecinok)
+        for meno in sorted(os.listdir(cesta)):
+            plna = os.path.join(cesta, meno)
+            rel = os.path.join(priecinok, meno)
+            if os.path.isdir(plna): continue
+            if priecinok == '' and meno != 'index.html': continue
+            if priecinok.endswith('fonts') and FRAUNCES: continue
+            if rel == os.path.join('assets', 'kompas.css'):
+                z.writestr(rel, css()); continue
+            z.write(plna, rel)
+
+print('hotovo:', CIEL, '(písmo Fraunces)' if FRAUNCES else '(písmo Blazeface)')
+for n in zipfile.ZipFile(CIEL).namelist(): print('  ', n)
