@@ -1,3 +1,7 @@
+/* Písmo Blazeface 12 Point (OH no Type) na všetky nadpisy, dátumy a čísla. Text je v Sore.
+   Jeden rez = jedna hrúbka, preto rozsah hrúbky, aby prehliadač nepridával umelé tučné. */
+@font-face{font-family:"Blazeface 12";src:url("fonts/blazeface-12.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Blazeface 12";src:url("fonts/blazeface-12-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 /* =========================================================
    DIZAJNOVÝ SYSTÉM · farby, písma, rytmus
    ========================================================= */
@@ -584,13 +588,8 @@ section[id],div[id]{scroll-margin-top:84px}
 .les__popis p:not(.stitok){font-size:clamp(1.05rem,1.9vw,1.3rem);font-weight:500}
 .citat{font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.45;font-weight:500}
 
-/* Titulkové písmo len na hlavný nadpis a nadpisy sekcií. Všetko menšie je v Sore. */
-h1,h2{letter-spacing:-.005em}
-h3,.podnadpis,.termin,.cislo,.vysledky dt,.cesta strong,.program__cas,.podpis strong,.mobilne-menu nav:not(.jazyky) a{font-family:var(--pismo-text);letter-spacing:-.01em}
-h3{font-weight:700}
-.termin{font-weight:700}
-.cislo,.vysledky dt{font-weight:700;letter-spacing:-.03em}
-.h3{font-family:var(--pismo-text);font-weight:700;letter-spacing:-.01em}
+:root{--pismo-nadpis:"Blazeface 12","Fraunces",Georgia,serif}
+h1,h2,h3,.h3{letter-spacing:-.005em}
 /* podstránka podujatia: plné menu ako na úvodnej stránke, tlačidlo Registrácia len na širokej obrazovke */
 .hlavicka__cta{display:none}
 @media (min-width:1180px){.hlavicka__cta{display:inline-flex}}
