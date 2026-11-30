@@ -71,7 +71,6 @@ PREKLADY = [
     ('Robíme podujatia, vzdelávanie a&nbsp;spolu tvoríme komunitu a&nbsp;ekodedinu.',
      'Pořádáme akce, vzdělávání a&nbsp;společně tvoříme komunitu a&nbsp;ekovesnici.',
      'We run events and learning, and together we are building a community and an ecovillage.'),
-    ('<span class="cip cip--bezi">Beží</span>', '<span class="cip cip--bezi">Běží</span>', '<span class="cip cip--bezi">Running</span>', 3),
     ('<span class="cip">Pripravujeme</span>', '<span class="cip">Připravujeme</span>', '<span class="cip">In preparation</span>', 3),
     ('<h3>Podujatia</h3>', '<h3>Akce</h3>', '<h3>Events</h3>'),
     ('Filmy s&nbsp;diskusiou, konferencie a&nbsp;stretnutia. Na konferenciu s&nbsp;Gaborom Matém prišlo 3&nbsp;500 ľudí.',
