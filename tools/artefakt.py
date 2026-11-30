@@ -17,6 +17,13 @@ def nahrad(s, a, b, n=1):
 
 s = citaj('index.html')
 css, js = citaj('assets', 'kompas.css'), citaj('assets', 'kompas.js')
+# písma vložiť priamo do štýlov, artefakt je jeden súbor
+import base64
+def pismo(m):
+    data = open(os.path.join(KOREN, 'assets', 'fonts', m.group(1)), 'rb').read()
+    return 'url("data:font/woff2;base64,' + base64.b64encode(data).decode() + '")'
+css = re.sub(r'url\("fonts/([^"]+\.woff2)"\)', pismo, css)
+s = re.sub(r'<link rel="preload" href="assets/fonts/[^"]+"[^>]*>\n', '', s)
 s = re.sub(r'<link rel="stylesheet" href="assets/kompas\.css[^"]*">', lambda m: '<style>\n' + css + '\n</style>', s)
 s = re.sub(r'<script src="assets/kompas\.js[^"]*"></script>', lambda m: '<script>\n' + js + '\n</script>', s)
 

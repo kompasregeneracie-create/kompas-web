@@ -793,10 +793,12 @@
     var a = e.target.closest && e.target.closest('a[data-tema]');
     if(a && tema) tema.value = a.getAttribute('data-tema');
   });
-  var f = document.getElementById('formular');
-  if(f) f.addEventListener('submit', function(e){
+  // formuláre, ktoré ešte nie sú napojené (majú data-sprava), len ukážu správu
+  var formy = document.querySelectorAll('form[data-sprava]');
+  for(var fi=0; fi<formy.length; fi++) formy[fi].addEventListener('submit', function(e){
     e.preventDefault();
-    f.querySelector('.formular__sprava').textContent = f.getAttribute('data-sprava') || '';
+    var sp = this.querySelector('.formular__sprava');
+    if(sp) sp.textContent = this.getAttribute('data-sprava') || '';
   });
 
 })();
