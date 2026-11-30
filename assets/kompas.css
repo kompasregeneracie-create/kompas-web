@@ -414,7 +414,7 @@ section[id],div[id]{scroll-margin-top:84px}
 
 /* hlavička na mobile: logo a prepínač jazykov v jednom riadku */
 .logo{white-space:nowrap}
-@media (max-width:640px){.menu{display:none}}
+@media (max-width:760px){.js .menu{display:none}}
 @media (max-width:400px){.jazyky a{padding:0 6px}.logo{font-size:1.02rem;gap:8px}.logo svg{width:30px;height:30px}}
 
 /* jazyk podujatia: štítok s prekladom */
@@ -438,7 +438,7 @@ section[id],div[id]{scroll-margin-top:84px}
 .mobilne-menu nav:not(.jazyky) a{display:flex;align-items:center;min-height:54px;font-family:var(--pismo-nadpis);font-size:1.3rem;font-weight:600;text-decoration:none;border-bottom:1px solid var(--salvia-hlbsia)}
 .mobilne-menu .tl{width:100%}
 @keyframes menu-dnu{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-@media (max-width:640px){
+@media (max-width:760px){
   .js .menu-tl{display:block}
   .js .hlavicka__prava > .jazyky{display:none}   /* na mobile je prepínač jazykov pod ikonkou vedľa burgera */
   .js .jazyk-volba{display:block}
@@ -484,7 +484,7 @@ section[id],div[id]{scroll-margin-top:84px}
 
 /* MOBIL: ikonka jazyka vedľa burgera, rovnaký rámik */
 .jazyk-volba{display:none;position:relative}
-@media (max-width:640px){.hlavicka__prava{gap:4px}}
+@media (max-width:760px){.js .hlavicka__prava{gap:4px}}
 .jazyk-tl{position:relative;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--les);cursor:pointer;display:grid;place-items:center}
 .jazyk-tl::before{content:"";position:absolute;inset:4px;border:1.5px solid currentColor;border-radius:10px}
 .jazyk-tl svg{width:20px;height:20px}
@@ -514,3 +514,9 @@ section[id],div[id]{scroll-margin-top:84px}
   background:radial-gradient(120% 90% at 28% 105%,rgba(255,156,0,.42),transparent 60%),radial-gradient(90% 80% at 82% 8%,rgba(255,230,219,.3),transparent 62%),#2b4b44}
 .lektor p{padding-left:82px}
 @media (max-width:420px){.lektor p{padding-left:18px}}
+
+/* podstránka podujatia: plné menu ako na úvodnej stránke, tlačidlo Registrácia len na širokej obrazovke */
+.hlavicka__cta{display:none}
+@media (min-width:1180px){.hlavicka__cta{display:inline-flex}}
+.podujatie-uvod .podujatie-uvod__veta{font-weight:600;margin:16px 0 0}
+@media (max-width:640px){.menu{display:none}}
