@@ -343,7 +343,136 @@ def znacka_verzie():
         s2 = re.sub(r'((?:href|src)="(?:\.\./)?assets/kompas\.(css|js))(?:\?v=[0-9a-f]+)?"', nahrad, s)
         if s2 != s: open(cesta, 'w', encoding='utf-8').write(s2)
 
+
+# =====================================================================
+#  PODSTRÁNKA GABORA · gabor-qa/index.html (SK, zdroj) → cz/gabor-qa/index.html
+#  (slovensky, cesky[, kolkokrat]) · rovnaké pravidlá ako pri úvodnej stránke
+# =====================================================================
+JAZYKY_G_SK = '<!--JAZYKY-G--><nav class="jazyky" aria-label="Jazyk"><a href="./" lang="sk" hreflang="sk" aria-current="page">SK</a><a href="../cz/gabor-qa/" lang="cs" hreflang="cs">CZ</a></nav><!--/JAZYKY-G-->'
+JAZYKY_G_CZ = '<!--JAZYKY-G--><nav class="jazyky" aria-label="Jazyk"><a href="../../gabor-qa/" lang="sk" hreflang="sk">SK</a><a href="./" lang="cs" hreflang="cs" aria-current="page">CZ</a></nav><!--/JAZYKY-G-->'
+PREKLADY_GABOR = [
+    # hlava a cesty k súborom
+    ('<html lang="sk">', '<html lang="cs">'),
+    ('<title>Kam uteká naša pozornosť? Gabor Maté o ADHD · 17. 12. online · Kompas Regenerácie</title>',
+     '<title>Kam utíká naše pozornost? Gabor Maté o ADHD · 17. 12. online · Kompas Regenerácie</title>'),
+    ('content="Online večer s Gaborom Matém o ADHD, 17. 12. 2026 o 18:00. Zadarmo, v angličtine so simultánnym prekladom do slovenčiny. Po rozhovore kruhy zdieľania s praktikmi Compassionate Inquiry."',
+     'content="Online večer s Gaborem Matém o ADHD, 17. 12. 2026 v 18:00. Zdarma, v angličtině se simultánním překladem do slovenštiny. Po rozhovoru sdílecí kruhy s praktiky Compassionate Inquiry."'),
+    ('<link rel="canonical" href="https://kompasregeneracie.sk/gabor-qa/">', '<link rel="canonical" href="https://kompasregeneracie.sk/cz/gabor-qa/">'),
+    ('<meta property="og:locale" content="sk_SK">', '<meta property="og:locale" content="cs_CZ">'),
+    ('<meta property="og:url" content="https://kompasregeneracie.sk/gabor-qa/">', '<meta property="og:url" content="https://kompasregeneracie.sk/cz/gabor-qa/">'),
+    ('<meta property="og:title" content="Kam uteká naša pozornosť? Gabor Maté o ADHD">', '<meta property="og:title" content="Kam utíká naše pozornost? Gabor Maté o ADHD">'),
+    ('content="17. 12. 2026 o 18:00, online a zadarmo. Rozhovor, otázky a kruhy zdieľania."', 'content="17. 12. 2026 v 18:00, online a zdarma. Rozhovor, otázky a sdílecí kruhy."'),
+    ('"name":"Kam uteká naša pozornosť? Gabor Maté o ADHD"', '"name":"Kam utíká naše pozornost? Gabor Maté o ADHD"'),
+    ('"url":"https://kompasregeneracie.sk/gabor-qa/"', '"url":"https://kompasregeneracie.sk/cz/gabor-qa/"'),
+    ('"inLanguage":["en","sk"]', '"inLanguage":["en","sk","cs"]'),
+    ('href="../assets/', 'href="../../assets/'),
+    ('src="../assets/', 'src="../../assets/'),
+    ('src="plagat.jpg" srcset="plagat-960.jpg 960w, plagat.jpg 1920w"', 'src="../../gabor-qa/plagat.jpg" srcset="../../gabor-qa/plagat-960.jpg 960w, ../../gabor-qa/plagat.jpg 1920w"'),
+    ('alt="Gabor Maté. Kam uteká naša pozornosť? Gabor Maté o ADHD. Online stretnutie, 17. 12. 2026 o 18:00, vstup zdarma s registráciou."',
+     'alt="Gabor Maté. Kam utíká naše pozornost? Gabor Maté o ADHD. Online setkání, 17. 12. 2026 v 18:00, vstup zdarma s registrací."'),
+    # hlavička a menu
+    ('Preskočiť na obsah', 'Přeskočit na obsah'),
+    ('aria-label="Kompas Regenerácie, domov"', 'aria-label="Kompas Regenerácie, domů"'),
+    ('aria-label="Hlavné menu"', 'aria-label="Hlavní menu"', 2),
+    ('<a href="../#pripravujeme">Podujatia</a>', '<a href="../#pripravujeme">Akce</a>', 2),
+    ('<a href="../#hlbka">Komunita</a>', '<a href="../#hlbka">Komunita</a>', 2),
+    ('<a href="../#ekodedina">Ekodedina</a>', '<a href="../#ekodedina">Ekovesnice</a>', 2),
+    ('<a href="../#firmy">Pre firmy</a>', '<a href="../#firmy">Pro firmy</a>', 2),
+    ('href="../#spojme-sa">Spojme sa</a>', 'href="../#spojme-sa">Spojme se</a>', 2),
+    ('href="#registracia">Registrácia</a>', 'href="#registracia">Registrace</a>'),
+    ('aria-label="Jazyk: slovenčina"', 'aria-label="Jazyk: čeština"'),
+    ('Zaregistrujte sa zadarmo', 'Zaregistrujte se zdarma', 3),
+    # úvod
+    ('Online · 17. 12. 2026 · 18:00 · Zadarmo', 'Online · 17. 12. 2026 · 18:00 · Zdarma'),
+    ('<h1 id="n-gabor">Kam uteká naša pozornosť?</h1>', '<h1 id="n-gabor">Kam utíká naše pozornost?</h1>'),
+    ('Gabor Maté sa opäť prihovorí ľuďom zo Slovenska aj z&nbsp;Česka. Tentoraz online a&nbsp;zadarmo.',
+     'Gabor Maté znovu promluví k&nbsp;lidem ze Slovenska i&nbsp;z&nbsp;Česka. Tentokrát online a&nbsp;zdarma.'),
+    ('V&nbsp;angličtine so simultánnym prekladom do slovenčiny.', 'V&nbsp;angličtině se simultánním překladem do slovenštiny.', 2),
+    ('Možno to poznáte. Hlava ako prehliadač s&nbsp;desiatimi otvorenými kartami. Mobil v&nbsp;ruke skôr, ako si uvedomíte prečo. Rozrobené veci všade a&nbsp;pocit, že nestíhate, hoci bežíte celý deň.',
+     'Možná to znáte. Hlava jako prohlížeč s&nbsp;deseti otevřenými kartami. Mobil v&nbsp;ruce dřív, než si uvědomíte proč. Rozdělané věci všude a&nbsp;pocit, že nestíháte, i&nbsp;když běžíte celý den.'),
+    ('Roztrieštenú pozornosť dnes pozná skoro každý. Pre ľudí s&nbsp;ADHD to však nie je chvíľkový stav, ale súčasť celého života. Ovplyvňuje ich prácu, vzťahy a&nbsp;často aj to, ako sa vnímajú: roky počúvajú, že sa málo snažia.',
+     'Roztříštěnou pozornost dnes zná skoro každý. Pro lidi s&nbsp;ADHD to ale není chvilkový stav, nýbrž součást celého života. Ovlivňuje jejich práci, vztahy a&nbsp;často i&nbsp;to, jak se vnímají: roky slýchají, že se málo snaží.'),
+    ('Gabor Maté sa nepýta, čo je s&nbsp;nami zle. Pýta sa, čo sa nám stalo a&nbsp;čo nám môže pomôcť. Na tomto online večere porozpráva, ako ADHD vníma, odkiaľ sa podľa neho berie a&nbsp;čo môže pomôcť. Odpovie aj na vaše otázky.',
+     'Gabor Maté se neptá, co je s&nbsp;námi špatně. Ptá se, co se nám stalo a&nbsp;co nám může pomoct. Na tomto online večeru bude mluvit o&nbsp;tom, jak ADHD vnímá, odkud se podle něj bere a&nbsp;co může pomoct. Odpoví i&nbsp;na vaše otázky.'),
+    # program, pre koho
+    ('Štvrtok 17. decembra', 'Čtvrtek 17. prosince'),
+    ('<strong>Kruhy zdieľania.</strong> Pre tých, ktorí sa na ne prihlásia vopred.', '<strong>Sdílecí kruhy.</strong> Pro ty, kdo se na ně přihlásí předem.'),
+    ('<p class="stitok">Pre koho</p>', '<p class="stitok">Pro koho</p>'),
+    ('Pre každého, koho sa ADHD dotýka', 'Pro každého, koho se ADHD dotýká'),
+    ('Vo vlastnom živote, vo vzťahu, v&nbsp;rodine alebo ako rodiča. Aj pre tých, ktorí sa v&nbsp;ňom zatiaľ len spoznávajú.',
+     'Ve vlastním životě, ve vztahu, v&nbsp;rodině nebo jako rodiče. I&nbsp;pro ty, kdo se v&nbsp;něm zatím jen poznávají.'),
+    # Gabor a prakticky
+    ('<p class="stitok">Hosť večera</p>', '<p class="stitok">Host večera</p>'),
+    ('Kto je Gabor Maté</h2>', 'Kdo je Gabor Maté</h2>'),
+    ('Gabor Maté je kanadský lekár maďarského pôvodu a&nbsp;autor kníh o&nbsp;traume, závislostiach a&nbsp;vzťahu tela a&nbsp;mysle (napríklad V&nbsp;ríši hladných duchov, Keď telo povie nie, Mýtus normálnosti).',
+     'Gabor Maté je kanadský lékař maďarského původu a&nbsp;autor knih o&nbsp;traumatu, závislostech a&nbsp;vztahu těla a&nbsp;mysli (například V&nbsp;zajetí hladových duchů, Když tělo řekne ne, Mýtus normálnosti).'),
+    ('ADHD mu diagnostikovali až v&nbsp;dospelosti. O&nbsp;svojej skúsenosti aj o&nbsp;tom, ako ADHD rozumie, napísal knihu Scattered Minds. Vytvoril terapeutický prístup Compassionate Inquiry.',
+     'ADHD mu diagnostikovali až v&nbsp;dospělosti. O&nbsp;své zkušenosti i&nbsp;o&nbsp;tom, jak ADHD rozumí, napsal knihu Scattered Minds. Vytvořil terapeutický přístup Compassionate Inquiry.'),
+    ('<li>Účasť je zadarmo.</li>', '<li>Účast je zdarma.</li>'),
+    ('<li>Podujatie je online. Odkaz na pripojenie vám pošleme e-mailom v&nbsp;predstihu.</li>', '<li>Akce je online. Odkaz na připojení vám pošleme e-mailem s&nbsp;předstihem.</li>'),
+    ('<li>Rozhovor s&nbsp;Gaborom nahrávame a&nbsp;záznam pošleme registrovaným e-mailom. Kruhy zdieľania sa nenahrávajú.</li>',
+     '<li>Rozhovor s&nbsp;Gaborem nahráváme a&nbsp;záznam pošleme registrovaným e-mailem. Sdílecí kruhy se nenahrávají.</li>'),
+    # kruhy
+    ('<p class="stitok">Po rozhovore</p>', '<p class="stitok">Po rozhovoru</p>'),
+    ('<h2 id="n-kruhy">Kruhy zdieľania</h2>', '<h2 id="n-kruhy">Sdílecí kruhy</h2>'),
+    ('Po rozhovore pokračujeme v&nbsp;menších kruhoch. Je to priestor na zdieľanie a&nbsp;vzájomnú podporu: môžete sa v&nbsp;skupine porozprávať o&nbsp;tom, ako ADHD zažívate vy alebo vaši blízki, a&nbsp;stretnúť ľudí s&nbsp;podobnou skúsenosťou.',
+     'Po rozhovoru pokračujeme v&nbsp;menších kruzích. Je to prostor pro sdílení a&nbsp;vzájemnou podporu: můžete si ve skupině promluvit o&nbsp;tom, jak ADHD prožíváte vy nebo vaši blízcí, a&nbsp;potkat lidi s&nbsp;podobnou zkušeností.'),
+    ('Každý kruh vedie absolvent alebo absolventka výcviku Compassionate Inquiry zo Slovenska alebo z&nbsp;Česka. Môžete hovoriť, alebo len počúvať. Hovorí sa tu bez hodnotenia.',
+     'Každý kruh vede absolvent nebo absolventka výcviku Compassionate Inquiry ze Slovenska nebo z&nbsp;Česka. Můžete mluvit, nebo jen poslouchat. Mluví se tu bez hodnocení.'),
+    ('Na začiatku sa spolu dohodneme, že to, čo zaznie, ostáva v&nbsp;kruhu. Jedinou výnimkou je situácia, keď by bol ohrozený niečí život alebo bezpečie.',
+     'Na začátku se spolu domluvíme, že to, co zazní, zůstává v&nbsp;kruhu. Jedinou výjimkou je situace, kdy by byl ohrožen něčí život nebo bezpečí.'),
+    ('<h3>Kto vedie kruhy</h3>', '<h3>Kdo vede kruhy</h3>'),
+    ('<span class="lektor__meno">Meno Priezvisko</span>', '<span class="lektor__meno">Jméno Příjmení</span>', 3),
+    ('Jedna až dve vety o&nbsp;facilitátorovi: s&nbsp;kým pracuje a&nbsp;ako sa dostal ku Compassionate Inquiry. <a href="#">Viac o&nbsp;ňom</a>',
+     'Jedna až dvě věty o&nbsp;facilitátorovi: s&nbsp;kým pracuje a&nbsp;jak se dostal ke Compassionate Inquiry. <a href="#">Více o&nbsp;něm</a>', 3),
+    ('<h3>Čo kruh je a&nbsp;čo nie je</h3>', '<h3>Co kruh je a&nbsp;co není</h3>'),
+    ('Kruh je priestor na zdieľanie a&nbsp;počúvanie. Nie je to terapia, diagnostika ani náhrada odbornej pomoci. Môžete hovoriť, alebo len počúvať, a&nbsp;kedykoľvek odísť. Ak sa vo vás počas večera otvorí niečo náročné, povedzte to facilitátorovi. Pomôže vám nájsť ďalšiu podporu.',
+     'Kruh je prostor pro sdílení a&nbsp;naslouchání. Není to terapie, diagnostika ani náhrada odborné pomoci. Můžete mluvit, nebo jen poslouchat, a&nbsp;kdykoli odejít. Pokud se ve vás během večera otevře něco náročného, řekněte to facilitátorovi. Pomůže vám najít další podporu.'),
+    ('Ak sa cítite v&nbsp;kríze, obráťte sa prosím hneď na odbornú pomoc:', 'Pokud se cítíte v&nbsp;krizi, obraťte se prosím hned na odbornou pomoc:'),
+    ('Slovensko: Linka dôvery Nezábudka', 'Slovensko: Linka důvěry Nezábudka'),
+    ('Počet miest v&nbsp;kruhoch je obmedzený. Ak chcete ostať, zaškrtnite to pri registrácii. Miesto vám potvrdíme e-mailom.',
+     'Počet míst v&nbsp;kruzích je omezený. Pokud chcete zůstat, zaškrtněte to při registraci. Místo vám potvrdíme e-mailem.'),
+    # registrácia
+    ('<p class="stitok">Registrácia</p>', '<p class="stitok">Registrace</p>'),
+    ('Odkaz na pripojenie aj záznam vám pošleme na e-mail, ktorý tu zadáte.', 'Odkaz na připojení i&nbsp;záznam vám pošleme na e-mail, který tu zadáte.'),
+    ('data-sprava="Registrácia sa spúšťa v najbližších dňoch. Ďakujeme za trpezlivosť."', 'data-sprava="Registrace se spouští v nejbližších dnech. Děkujeme za trpělivost."'),
+    ('<label for="f-meno">Meno</label>', '<label for="f-meno">Jméno</label>'),
+    ('Chcem ostať aj na kruhu zdieľania (19:30 – 21:00). Počet miest je obmedzený.', 'Chci zůstat i&nbsp;na sdílecím kruhu (19:30 – 21:00). Počet míst je omezený.'),
+    ('Súhlasím so spracovaním údajov na účely tohto podujatia.', 'Souhlasím se zpracováním údajů pro účely této akce.'),
+    ('Viac v&nbsp;<a href="https://kompasregeneracie.sk/ochrana-sukromia/">ochrane súkromia</a>.', 'Více v&nbsp;<a href="https://kompasregeneracie.sk/ochrana-sukromia/">ochraně soukromí</a> (slovensky).'),
+    ('>Zaregistrovať sa</button>', '>Zaregistrovat se</button>'),
+    # pätička
+    ('Smerom k&nbsp;regeneratívnej budúcnosti a&nbsp;vnútornej rovnováhe.', 'Směrem k&nbsp;regenerativní budoucnosti a&nbsp;vnitřní rovnováze.'),
+    ('aria-label="Ďalšie stránky"', 'aria-label="Další stránky"'),
+    ('>Úvodná stránka<', '>Úvodní stránka<'),
+    ('>Záznam konferencie s Gaborom Matém<', '>Záznam konference s Gaborem Matém (SK)<'),
+    ('aria-label="Právne informácie"', 'aria-label="Právní informace"'),
+    ('>Ochrana súkromia</a>\n      </nav>', '>Ochrana soukromí</a>\n      </nav>'),
+]
+
+def vyrob_gabor():
+    zdroj = os.path.join(KOREN, 'gabor-qa', 'index.html')
+    s = open(zdroj, encoding='utf-8').read()
+    chyby = []
+    if s.count(JAZYKY_G_SK) != 2:
+        chyby.append('prepínač jazykov (JAZYKY-G) sa má v gabor-qa/index.html nachádzať 2-krát')
+    s = s.replace(JAZYKY_G_SK, JAZYKY_G_CZ)
+    for riadok in PREKLADY_GABOR:
+        sk, cz = riadok[0], riadok[1]
+        kolko = riadok[2] if len(riadok) > 2 else 1
+        n = s.count(sk)
+        if n != kolko:
+            chyby.append(f'gabor-qa: „{sk[:70]}…“ sa nachádza {n}-krát, čakal som {kolko}')
+            continue
+        s = s.replace(sk, cz)
+    if chyby:
+        print('CHYBA pri českej verzii podstránky Gabora:'); [print(' -', c) for c in chyby]; sys.exit(1)
+    os.makedirs(os.path.join(KOREN, 'cz', 'gabor-qa'), exist_ok=True)
+    open(os.path.join(KOREN, 'cz', 'gabor-qa', 'index.html'), 'w', encoding='utf-8').write(s)
+    print('hotovo: cz/gabor-qa/index.html')
+
 if __name__ == '__main__':
     znacka_verzie()
     vyrob('cz', 1)
     vyrob('en', 2)
+    vyrob_gabor()

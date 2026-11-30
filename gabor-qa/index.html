@@ -6,6 +6,9 @@
 <title>Kam uteká naša pozornosť? Gabor Maté o ADHD · 17. 12. online · Kompas Regenerácie</title>
 <meta name="description" content="Online večer s Gaborom Matém o ADHD, 17. 12. 2026 o 18:00. Zadarmo, v angličtine so simultánnym prekladom do slovenčiny. Po rozhovore kruhy zdieľania s praktikmi Compassionate Inquiry.">
 <link rel="canonical" href="https://kompasregeneracie.sk/gabor-qa/">
+<link rel="alternate" hreflang="sk" href="https://kompasregeneracie.sk/gabor-qa/">
+<link rel="alternate" hreflang="cs" href="https://kompasregeneracie.sk/cz/gabor-qa/">
+<link rel="alternate" hreflang="x-default" href="https://kompasregeneracie.sk/gabor-qa/">
 <meta name="theme-color" content="#fffbf6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18.5' fill='%23fffbf6' stroke='%23183533' stroke-width='1.5'/%3E%3Cpath d='M20 5l3.4 11.6L35 20l-11.6 3.4L20 35l-3.4-11.6L5 20l11.6-3.4z' fill='%23183533'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -25,12 +28,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
 <!--
   PODSTRÁNKA PODUJATIA · Gabor Maté o ADHD, 17. 12. 2026
-  Zatiaľ len po slovensky. Štýly a živá vrstva sú spoločné s úvodnou stránkou.
+  Zdroj je táto slovenská stránka. Česká verzia cz/gabor-qa/ sa vyrába cez tools/preklad.py (PREKLADY_GABOR).
+  Štýly a živá vrstva sú spoločné s úvodnou stránkou.
   REGISTRÁCIA: formulár zatiaľ nič neodosiela (id="formular" + data-sprava).
   Keď bude formulár v SmartEmailingu: action nastaviť na jeho adresu, názvy polí podľa SmartEmailingu,
   id="formular" a data-sprava odstrániť, aby sa formulár naozaj odoslal.
 -->
-<link rel="stylesheet" href="../assets/kompas.css?v=0a256cd4">
+<link rel="stylesheet" href="../assets/kompas.css?v=f2f7a45f">
 </head>
 <body class="stranka-podujatia">
 <div class="pasik-hore" aria-hidden="true"></div>
@@ -44,8 +48,31 @@
       Kompas Regenerácie
     </a>
     <div class="hlavicka__prava">
-      <a class="tl tl--hlavne tl--male" href="#registracia">Registrácia</a>
+      <nav class="menu" aria-label="Hlavné menu">
+        <a href="../#pripravujeme">Podujatia</a>
+        <a href="../#hlbka">Komunita</a>
+        <a href="../#ekodedina">Ekodedina</a>
+        <a href="../#firmy">Pre firmy</a>
+        <a class="menu__hlavny" href="../#spojme-sa">Spojme sa</a>
+      </nav>
+      <!--JAZYKY-G--><nav class="jazyky" aria-label="Jazyk"><a href="./" lang="sk" hreflang="sk" aria-current="page">SK</a><a href="../cz/gabor-qa/" lang="cs" hreflang="cs">CZ</a></nav><!--/JAZYKY-G-->
+      <a class="tl tl--hlavne tl--male hlavicka__cta" href="#registracia">Registrácia</a>
+      <div class="jazyk-volba">
+        <button class="jazyk-tl" type="button" aria-expanded="false" aria-controls="jazyk-panel" aria-label="Jazyk: slovenčina"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5M12 3.5C9.6 5.9 8.4 8.7 8.4 12s1.2 6.1 3.6 8.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div class="jazyk-panel" id="jazyk-panel" hidden><!--JAZYKY-G--><nav class="jazyky" aria-label="Jazyk"><a href="./" lang="sk" hreflang="sk" aria-current="page">SK</a><a href="../cz/gabor-qa/" lang="cs" hreflang="cs">CZ</a></nav><!--/JAZYKY-G--></div>
+      </div>
+      <button class="menu-tl" type="button" aria-expanded="false" aria-controls="mobilne-menu" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
+  </div>
+  <div class="mobilne-menu" id="mobilne-menu" hidden>
+    <nav aria-label="Hlavné menu">
+      <a href="../#pripravujeme">Podujatia</a>
+      <a href="../#hlbka">Komunita</a>
+      <a href="../#ekodedina">Ekodedina</a>
+      <a href="../#firmy">Pre firmy</a>
+      <a href="../#spojme-sa">Spojme sa</a>
+    </nav>
+    <a class="tl tl--hlavne" href="#registracia">Zaregistrujte sa zadarmo</a>
   </div>
 </header>
 
@@ -63,11 +90,12 @@
     <p class="stitok">Online · 17. 12. 2026 · 18:00 · Zadarmo</p>
     <h1 id="n-gabor">Kam uteká naša pozornosť?</h1>
     <p class="podujatie-uvod__podnadpis">Gabor Maté o ADHD</p>
+    <p class="uvodny podujatie-uvod__veta">Gabor Maté sa opäť prihovorí ľuďom zo Slovenska aj z&nbsp;Česka. Tentoraz online a&nbsp;zadarmo.</p>
     <div class="tlacidla">
-      <a class="tl tl--hlavne" href="#registracia">Zaregistruj sa zadarmo</a>
+      <a class="tl tl--hlavne" href="#registracia">Zaregistrujte sa zadarmo</a>
     </div>
-    <p class="preklad-info"><span class="cip">EN → SK</span> V angličtine so simultánnym prekladom do slovenčiny.</p>
-    <p class="uvodny">Možno to poznáš. Hlava ako prehliadač s&nbsp;desiatimi otvorenými kartami. Mobil v&nbsp;ruke skôr, ako si uvedomíš prečo. Rozrobené veci všade a&nbsp;pocit, že nestíhaš, hoci bežíš celý deň.</p>
+    <p class="preklad-info"><span class="cip">EN → SK</span> V&nbsp;angličtine so simultánnym prekladom do slovenčiny.</p>
+    <p class="uvodny">Možno to poznáte. Hlava ako prehliadač s&nbsp;desiatimi otvorenými kartami. Mobil v&nbsp;ruke skôr, ako si uvedomíte prečo. Rozrobené veci všade a&nbsp;pocit, že nestíhate, hoci bežíte celý deň.</p>
     <p class="uvodny">Roztrieštenú pozornosť dnes pozná skoro každý. Pre ľudí s&nbsp;ADHD to však nie je chvíľkový stav, ale súčasť celého života. Ovplyvňuje ich prácu, vzťahy a&nbsp;často aj to, ako sa vnímajú: roky počúvajú, že sa málo snažia.</p>
     <p class="uvodny">Gabor Maté sa nepýta, čo je s&nbsp;nami zle. Pýta sa, čo sa nám stalo a&nbsp;čo nám môže pomôcť. Na tomto online večere porozpráva, ako ADHD vníma, odkiaľ sa podľa neho berie a&nbsp;čo môže pomôcť. Odpovie aj na vaše otázky.</p>
   </div>
@@ -108,7 +136,7 @@
         <p class="stitok">Prakticky</p>
         <ul class="prakticky">
           <li>Účasť je zadarmo.</li>
-          <li>Podujatie je online. Odkaz na pripojenie ti pošleme e-mailom v&nbsp;predstihu.</li>
+          <li>Podujatie je online. Odkaz na pripojenie vám pošleme e-mailom v&nbsp;predstihu.</li>
           <li>Rozhovor s&nbsp;Gaborom nahrávame a&nbsp;záznam pošleme registrovaným e-mailom. Kruhy zdieľania sa nenahrávajú.</li>
         </ul>
       </div>
@@ -121,8 +149,8 @@
   <div class="obal obal--uzky" data-rast>
     <p class="stitok">Po rozhovore</p>
     <h2 id="n-kruhy">Kruhy zdieľania</h2>
-    <p class="uvodny">Po rozhovore pokračujeme v&nbsp;menších kruhoch. Je to priestor na zdieľanie a&nbsp;vzájomnú podporu: môžeš sa v&nbsp;skupine porozprávať o&nbsp;tom, ako ADHD zažívaš ty alebo tvoji blízki, a&nbsp;stretnúť ľudí s&nbsp;podobnou skúsenosťou.</p>
-    <p>Každý kruh vedie absolvent alebo absolventka výcviku Compassionate Inquiry zo Slovenska alebo z&nbsp;Česka. Môžeš hovoriť, alebo len počúvať. Hovorí sa tu bez hodnotenia.</p>
+    <p class="uvodny">Po rozhovore pokračujeme v&nbsp;menších kruhoch. Je to priestor na zdieľanie a&nbsp;vzájomnú podporu: môžete sa v&nbsp;skupine porozprávať o&nbsp;tom, ako ADHD zažívate vy alebo vaši blízki, a&nbsp;stretnúť ľudí s&nbsp;podobnou skúsenosťou.</p>
+    <p>Každý kruh vedie absolvent alebo absolventka výcviku Compassionate Inquiry zo Slovenska alebo z&nbsp;Česka. Môžete hovoriť, alebo len počúvať. Hovorí sa tu bez hodnotenia.</p>
     <p>Na začiatku sa spolu dohodneme, že to, čo zaznie, ostáva v&nbsp;kruhu. Jedinou výnimkou je situácia, keď by bol ohrozený niečí život alebo bezpečie.</p>
 
     <div class="lektori">
@@ -147,15 +175,15 @@
 
     <div class="karta karta--salvia kruh-ramec">
       <h3>Čo kruh je a&nbsp;čo nie je</h3>
-      <p>Kruh je priestor na zdieľanie a&nbsp;počúvanie. Nie je to terapia, diagnostika ani náhrada odbornej pomoci. Môžeš hovoriť, alebo len počúvať, a&nbsp;kedykoľvek odísť. Ak sa v&nbsp;tebe počas večera otvorí niečo náročné, povedz to facilitátorovi. Pomôže ti nájsť ďalšiu podporu.</p>
-      <p><strong>Ak sa cítiš v&nbsp;kríze, obráť sa prosím hneď na odbornú pomoc:</strong></p>
+      <p>Kruh je priestor na zdieľanie a&nbsp;počúvanie. Nie je to terapia, diagnostika ani náhrada odbornej pomoci. Môžete hovoriť, alebo len počúvať, a&nbsp;kedykoľvek odísť. Ak sa vo vás počas večera otvorí niečo náročné, povedzte to facilitátorovi. Pomôže vám nájsť ďalšiu podporu.</p>
+      <p><strong>Ak sa cítite v&nbsp;kríze, obráťte sa prosím hneď na odbornú pomoc:</strong></p>
       <ul class="krizove-linky">
         <li>Slovensko: Linka dôvery Nezábudka <a href="tel:0800800566">0800&nbsp;800&nbsp;566</a> (nonstop), IPčko, online chat na <a href="https://ipcko.sk">ipcko.sk</a></li>
         <li>Česko: Linka první psychické pomoci <a href="tel:116123">116&nbsp;123</a></li>
       </ul>
     </div>
 
-    <p class="karta karta--broskyna kruhy-miesta">Počet miest v&nbsp;kruhoch je obmedzený. Ak chceš ostať, zaškrtni to pri registrácii. Miesto ti potvrdíme e-mailom.</p>
+    <p class="karta karta--broskyna kruhy-miesta">Počet miest v&nbsp;kruhoch je obmedzený. Ak chcete ostať, zaškrtnite to pri registrácii. Miesto vám potvrdíme e-mailom.</p>
   </div>
 </section>
 
@@ -164,8 +192,8 @@
   <div class="obal dvojica">
     <div data-rast>
       <p class="stitok">Registrácia</p>
-      <h2 id="n-registracia">Zaregistruj sa zadarmo</h2>
-      <p class="uvodny">Odkaz na pripojenie aj záznam ti pošleme na e-mail, ktorý tu zadáš.</p>
+      <h2 id="n-registracia">Zaregistrujte sa zadarmo</h2>
+      <p class="uvodny">Odkaz na pripojenie aj záznam vám pošleme na e-mail, ktorý tu zadáte.</p>
     </div>
     <form class="formular" id="formular" action="#" method="post" data-rast data-sprava="Registrácia sa spúšťa v najbližších dňoch. Ďakujeme za trpezlivosť.">
       <label for="f-meno">Meno</label>
@@ -202,6 +230,6 @@
 </section>
 
 </main>
-<script src="../assets/kompas.js?v=27c5ad09"></script>
+<script src="../assets/kompas.js?v=53b2cf01"></script>
 </body>
 </html>

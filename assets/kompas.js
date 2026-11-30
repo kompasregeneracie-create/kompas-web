@@ -843,7 +843,7 @@
   panel.addEventListener('click', function(e){ if(e.target.closest('a')) zavri(false); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') zavri(true); });
   document.addEventListener('click', function(e){ if(otvorene() && !h.contains(e.target)) zavri(false); });
-  window.addEventListener('resize', function(){ if(window.innerWidth > 640) zavri(false); });
+  window.addEventListener('resize', function(){ if(window.innerWidth > 760) zavri(false); });
 })();
 
 /* =========================================================
@@ -863,5 +863,5 @@
   if(menuTl) menuTl.addEventListener('click', zavri);
   document.addEventListener('click', function(e){ if(!panel.hidden && !panel.contains(e.target)) zavri(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !panel.hidden){ zavri(); tl.focus(); } });
-  window.addEventListener('resize', function(){ if(window.innerWidth > 640) zavri(); });
+  window.addEventListener('resize', function(){ if(window.innerWidth > 760) zavri(); });
 })();
