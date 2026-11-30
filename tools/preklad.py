@@ -367,7 +367,9 @@ PREKLADY_GABOR = [
     ('"inLanguage":["en","sk"]', '"inLanguage":["en","sk","cs"]'),
     ('href="../assets/', 'href="../../assets/'),
     ('src="../assets/', 'src="../../assets/'),
-    ('src="plagat.jpg" srcset="plagat-960.jpg 960w, plagat.jpg 1920w"', 'src="../../gabor-qa/plagat.jpg" srcset="../../gabor-qa/plagat-960.jpg 960w, ../../gabor-qa/plagat.jpg 1920w"'),
+    ('src="plagat', 'src="../../gabor-qa/plagat'),
+    ('srcset="plagat', 'srcset="../../gabor-qa/plagat'),
+    (' 960w, plagat', ' 960w, ../../gabor-qa/plagat'),
     ('alt="Gabor Maté. Kam uteká naša pozornosť? Gabor Maté o ADHD. Online stretnutie, 17. 12. 2026 o 18:00, vstup zdarma s registráciou."',
      'alt="Gabor Maté. Kam utíká naše pozornost? Gabor Maté o ADHD. Online setkání, 17. 12. 2026 v 18:00, vstup zdarma s registrací."'),
     # hlavička a menu
