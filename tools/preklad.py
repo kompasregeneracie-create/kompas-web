@@ -448,6 +448,15 @@ PREKLADY_GABOR = [
      'Roztříštěnou pozornost dnes zná skoro každý. Pro lidi s&nbsp;ADHD to ale není chvilkový stav, nýbrž součást celého života. Ovlivňuje jejich práci, vztahy a&nbsp;často i&nbsp;to, jak se vnímají: roky slýchají, že se málo snaží.'),
     ('Gabor Maté sa nepýta, čo je s&nbsp;nami zle. Pýta sa, čo sa nám stalo a&nbsp;čo nám môže pomôcť. Na tomto online večere porozpráva, ako ADHD vníma, odkiaľ sa podľa neho berie a&nbsp;čo môže pomôcť. Odpovie aj na vaše otázky.',
      'Gabor Maté se neptá, co je s&nbsp;námi špatně. Ptá se, co se nám stalo a&nbsp;co nám může pomoct. Na tomto online večeru bude mluvit o&nbsp;tom, jak ADHD vnímá, odkud se podle něj bere a&nbsp;co může pomoct. Odpoví i&nbsp;na vaše otázky.'),
+    # nie ste v tom sami · svetielka registrácií
+    ('<p class="stitok">Spolu</p>', '<p class="stitok">Spolu</p>'),
+    ('<h2 id="n-svetla">Nie ste v&nbsp;tom sami</h2>', '<h2 id="n-svetla">Nejste v&nbsp;tom sami</h2>'),
+    ('Každé svetielko je jeden človek, ktorý sa prihlásil na večer. Zo Slovenska aj z&nbsp;Česka. Bez mien, len svetlo.',
+     'Každé světýlko je jeden člověk, který se přihlásil na večer. Ze Slovenska i&nbsp;z&nbsp;Česka. Beze jmen, jen světlo.'),
+    ('Zatiaľ nás je <b data-pocet>0</b>.', 'Zatím nás je <b data-pocet>0</b>.'),
+    ('Prvé svetielka sa rozsvietia, keď sa spustí registrácia.', 'První světýlka se rozsvítí, až se spustí registrace.'),
+    ('data-zdroj="registracie.json"', 'data-zdroj="../../gabor-qa/registracie.json"'),
+    ('data-stoj="Zastaviť svetlá" data-pusti="Pustiť svetlá" hidden>Zastaviť svetlá</button>', 'data-stoj="Zastavit světla" data-pusti="Pustit světla" hidden>Zastavit světla</button>'),
     # program, pre koho
     ('Štvrtok 17. decembra', 'Čtvrtek 17. prosince'),
     ('<strong>Kruhy zdieľania.</strong> Pre tých, ktorí sa na ne prihlásia vopred.', '<strong>Sdílecí kruhy.</strong> Pro ty, kdo se na ně přihlásí předem.'),

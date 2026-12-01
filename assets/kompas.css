@@ -596,3 +596,17 @@ h1,h2,h3,.h3{letter-spacing:-.005em}
 @media (min-width:1180px){.hlavicka__cta{display:inline-flex}}
 .podujatie-uvod .podujatie-uvod__veta{font-weight:600;margin:16px 0 0}
 @media (max-width:640px){.menu{display:none}}
+
+/* ===== Nie ste v tom sami · svetielka registrácií (gabor-qa) ===== */
+.svetla{padding-bottom:28px;overflow:hidden}
+.svetla__text{text-align:center}
+.svetla__text .stitok{justify-content:center;max-width:none}
+.svetla__text .uvodny{margin-inline:auto;color:rgba(255,251,246,.86)}
+.svetla__pocet{font-family:var(--pismo-nadpis);font-size:clamp(1.35rem,2.6vw,1.75rem);margin:22px 0 0}
+.svetla__pocet b{font-weight:600;color:#ffcf8a}
+.svetla__cakame{color:var(--salvia);margin:18px 0 0}
+.svetla__siet{position:relative;height:clamp(280px,40vw,440px);margin-top:22px}
+.svetla__siet canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.svetla__pata{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.85rem;color:var(--salvia);margin-top:6px}
+.svetla__stop{font:600 .85rem/1 var(--pismo-text);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,251,246,.3);background:transparent;color:var(--krem);cursor:pointer}
+.svetla__stop:focus-visible{outline:2px solid #ffcf8a;outline-offset:2px}

@@ -34,7 +34,7 @@
   Keď bude formulár v SmartEmailingu: action nastaviť na jeho adresu, názvy polí podľa SmartEmailingu,
   id="formular" a data-sprava odstrániť, aby sa formulár naozaj odoslal.
 -->
-<link rel="stylesheet" href="../assets/kompas.css?v=77ad944a">
+<link rel="stylesheet" href="../assets/kompas.css?v=9ae757d3">
 </head>
 <body class="stranka-podujatia">
 <div class="pasik-hore" aria-hidden="true"></div>
@@ -98,6 +98,26 @@
     <p class="uvodny">Možno to poznáte. Hlava ako prehliadač s&nbsp;desiatimi otvorenými kartami. Mobil v&nbsp;ruke skôr, ako si uvedomíte prečo. Rozrobené veci všade a&nbsp;pocit, že nestíhate, hoci bežíte celý deň.</p>
     <p class="uvodny">Roztrieštenú pozornosť dnes pozná skoro každý. Pre ľudí s&nbsp;ADHD to však nie je chvíľkový stav, ale súčasť celého života. Ovplyvňuje ich prácu, vzťahy a&nbsp;často aj to, ako sa vnímajú: roky počúvajú, že sa málo snažia.</p>
     <p class="uvodny">Gabor Maté sa nepýta, čo je s&nbsp;nami zle. Pýta sa, čo sa nám stalo a&nbsp;čo nám môže pomôcť. Na tomto online večere porozpráva, ako ADHD vníma, odkiaľ sa podľa neho berie a&nbsp;čo môže pomôcť. Odpovie aj na vaše otázky.</p>
+  </div>
+</section>
+
+<!-- ===================== NIE STE V TOM SAMI · svetielka registrácií =====================
+     Každá registrácia = jedno svetielko v podhubí. Počet sa číta z registracie.json ({"pocet": N}),
+     ktorý sa bude obnovovať zo SmartEmailingu. Kým je 0, svetielka nesvietia a ukáže sa čakacia veta.
+     Náhľad s ukážkovým číslom: ?ukazka=412 -->
+<section class="sekcia tma svetla" data-tma data-ticho aria-labelledby="n-svetla">
+  <div class="obal obal--uzky svetla__text">
+    <p class="stitok">Spolu</p>
+    <h2 id="n-svetla">Nie ste v&nbsp;tom sami</h2>
+    <p class="uvodny">Každé svetielko je jeden človek, ktorý sa prihlásil na večer. Zo Slovenska aj z&nbsp;Česka. Bez mien, len svetlo.</p>
+    <p class="svetla__pocet" aria-live="polite" hidden>Zatiaľ nás je <b data-pocet>0</b>.</p>
+    <p class="svetla__cakame">Prvé svetielka sa rozsvietia, keď sa spustí registrácia.</p>
+  </div>
+  <div class="svetla__siet" data-zdroj="registracie.json" aria-hidden="true"><canvas></canvas></div>
+  <div class="obal svetla__pata">
+    <span aria-hidden="true">Česko</span>
+    <button class="svetla__stop" type="button" aria-pressed="false" data-stoj="Zastaviť svetlá" data-pusti="Pustiť svetlá" hidden>Zastaviť svetlá</button>
+    <span aria-hidden="true">Slovensko</span>
   </div>
 </section>
 
@@ -230,6 +250,6 @@
 </section>
 
 </main>
-<script src="../assets/kompas.js?v=53b2cf01"></script>
+<script src="../assets/kompas.js?v=747f192a"></script>
 </body>
 </html>

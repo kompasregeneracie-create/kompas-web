@@ -865,3 +865,125 @@
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !panel.hidden){ zavri(); tl.focus(); } });
   window.addEventListener('resize', function(){ if(window.innerWidth > 760) zavri(); });
 })();
+
+/* =========================================================
+   KOMPONENT: SVETIELKA REGISTRÁCIÍ · „Nie ste v tom sami“ (gabor-qa)
+   Vlákna rastú z Česka (vľavo) a zo Slovenska (vpravo) a stretnú sa v strede.
+   Každá registrácia = jedno teplé svetielko. Počet z data-zdroj (JSON {"pocet": N}).
+   Pokojné: žiadne blikanie ani odpočítavanie, nové svetielko sa rozsvieti za ~3 s.
+   ========================================================= */
+(function(){
+  var K = window.Kompas || {};
+  var siet = document.querySelector('.svetla__siet');
+  if(!siet) return;
+  var cv = siet.querySelector('canvas'), ctx = cv.getContext('2d');
+  var sek = siet.closest('.svetla');
+  var pocetP = sek.querySelector('.svetla__pocet'), pocetB = sek.querySelector('[data-pocet]');
+  var cakame = sek.querySelector('.svetla__cakame'), stop = sek.querySelector('.svetla__stop');
+  var ticho = !!K.menejPohybu, stoji = false, bezi = false, vidno = true;
+  try{ stoji = localStorage.getItem('kompas-svetla-stop') === '1'; }catch(e){}
+  var nahoda = K.nahoda || function(a){ return function(){ a=(a*16807)%2147483647; return a/2147483647; }; };
+  var semienko = K.semienko || 4242;
+  var W=0,H=0,dpr=1,vlakna=null,ziara=null,body=[],pocet=0,zrod=[];
+
+  function rast(){
+    var r = nahoda(semienko+313), seg=[]; body=[];
+    function vetva(x,y,a,dl,hl,strana,w){
+      if(hl>5||dl<8) return;
+      var nx=x+Math.cos(a)*dl, ny=y+Math.sin(a)*dl;
+      var mx=(x+nx)/2+(r()-.5)*dl*.35, my=(y+ny)/2+(r()-.5)*dl*.35;
+      seg.push([x,y,mx,my,nx,ny,w]);
+      for(var k=1;k<=3;k++){ var t=k/4,u=1-t; body.push({x:u*u*x+2*u*t*mx+t*t*nx, y:u*u*y+2*u*t*my+t*t*ny, s:strana}); }
+      var tx = strana ? W*.36 : W*.64, ty = H*(.15+.7*((seg.length*.618)%1));
+      var ciel = Math.atan2(ty-ny, tx-nx);
+      while(ciel-a>Math.PI) ciel-=6.283; while(a-ciel>Math.PI) ciel+=6.283;
+      var deti = r()<.35 ? 3 : 2;
+      for(var i=0;i<deti;i++){
+        var na = a+(i-(deti-1)/2)*(.3+r()*.35)+(r()-.5)*.25;
+        na += (ciel-na)*.3;
+        vetva(nx,ny,na,dl*(.8+r()*.12),hl+1,strana,w*.72);
+      }
+    }
+    var L = Math.max(W*.11,40);
+    [.2,.5,.8].forEach(function(f){
+      vetva(0,H*f,(r()-.5)*.6,L*(1+r()*.3),0,0,2.2);
+      vetva(W,H*(1-f+(r()-.5)*.1),Math.PI+(r()-.5)*.6,L*(1+r()*.3),0,1,2.2);
+    });
+    body = body.filter(function(p){ return p.x>4&&p.x<W-4&&p.y>4&&p.y<H-4; });
+    for(var i=body.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)), q=body[i]; body[i]=body[j]; body[j]=q; }
+    var A=body.filter(function(p){return !p.s;}), B=body.filter(function(p){return p.s;}); body=[];
+    for(i=0;i<Math.max(A.length,B.length);i++){ if(A[i]) body.push(A[i]); if(B[i]) body.push(B[i]); }
+    body.forEach(function(p){ p.f=r()*6.283; p.per=6+r()*6; p.v=.7+r()*.6; });
+
+    vlakna = document.createElement('canvas'); vlakna.width=W*dpr; vlakna.height=H*dpr;
+    var g = vlakna.getContext('2d'); g.scale(dpr,dpr); g.lineCap='round';
+    var hz = g.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.min(W,H)*.45);
+    hz.addColorStop(0,'rgba(255,207,138,.07)'); hz.addColorStop(1,'rgba(255,207,138,0)');
+    g.fillStyle=hz; g.fillRect(0,0,W,H);
+    seg.forEach(function(s){
+      g.strokeStyle='rgba(142,170,147,'+(.18+s[6]*.1)+')'; g.lineWidth=Math.max(.5,s[6]*.6);
+      g.beginPath(); g.moveTo(s[0],s[1]); g.quadraticCurveTo(s[2],s[3],s[4],s[5]); g.stroke();
+    });
+    if(!ziara){
+      ziara = document.createElement('canvas'); ziara.width=ziara.height=64;
+      var z = ziara.getContext('2d'), gr = z.createRadialGradient(32,32,0,32,32,32);
+      gr.addColorStop(0,'rgba(255,240,215,1)'); gr.addColorStop(.12,'rgba(255,207,138,.9)');
+      gr.addColorStop(.4,'rgba(255,156,0,.22)'); gr.addColorStop(1,'rgba(255,156,0,0)');
+      z.fillStyle=gr; z.fillRect(0,0,64,64);
+    }
+  }
+  function kresli(teraz){
+    if(!vlakna){ if(bezi) requestAnimationFrame(kresli); return; }
+    var t = teraz/1000, pokoj = ticho||stoji;
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    ctx.globalAlpha = pokoj ? 1 : .85+.15*Math.sin(t*Math.PI/5);
+    ctx.drawImage(vlakna,0,0,W,H);
+    var n = Math.min(pocet, body.length*3), vel = Math.max(10,Math.min(26,W/45))*(pocet>body.length?.8:1);
+    for(var i=0;i<n;i++){
+      var p = body[i%body.length], o = Math.floor(i/body.length);
+      var x = p.x+(o?((i*7)%11-5):0), y = p.y+(o?((i*13)%9-4):0);
+      var a = pokoj ? .75 : .55+.35*Math.sin(t*6.283/p.per+p.f);
+      if(zrod[i]!==undefined){ var k=Math.min(1,(teraz-zrod[i])/3500); a*=k*k; if(k<1&&pokoj) requestAnimationFrame(kresli); }
+      ctx.globalAlpha=a; var s=vel*p.v; ctx.drawImage(ziara,x-s/2,y-s/2,s,s);
+    }
+    ctx.globalAlpha=1;
+    if(bezi) requestAnimationFrame(kresli);
+  }
+  function chod(){
+    var chce = vidno && !stoji && !ticho && !document.hidden;
+    if(chce && !bezi){ bezi=true; requestAnimationFrame(kresli); }
+    else if(!chce){ bezi=false; requestAnimationFrame(kresli); }
+  }
+  function rozmer(){
+    var r = siet.getBoundingClientRect(); if(!r.width) return;
+    W=r.width; H=r.height; dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=W*dpr; cv.height=H*dpr; rast(); requestAnimationFrame(kresli);
+  }
+  function nastavPocet(v, plynulo){
+    v = Math.max(0, v|0);
+    if(plynulo) for(var i=pocet;i<v;i++) zrod[i]=performance.now();
+    pocet = v;
+    pocetB.textContent = v.toLocaleString('sk-SK');
+    pocetP.hidden = v===0; cakame.hidden = v>0;
+    requestAnimationFrame(kresli);
+  }
+  if(window.ResizeObserver) new ResizeObserver(rozmer).observe(siet); else { rozmer(); window.addEventListener('resize', rozmer); }
+  if(window.IntersectionObserver) new IntersectionObserver(function(e){ vidno=e[0].isIntersecting; chod(); }).observe(siet);
+  document.addEventListener('visibilitychange', chod);
+
+  if(stop && !ticho){
+    stop.hidden = false;
+    var popis = function(){ stop.textContent = stoji ? stop.getAttribute('data-pusti') : stop.getAttribute('data-stoj'); stop.setAttribute('aria-pressed', stoji); };
+    popis();
+    stop.addEventListener('click', function(){ stoji=!stoji; try{ localStorage.setItem('kompas-svetla-stop', stoji?'1':'0'); }catch(e){} popis(); chod(); });
+  }
+
+  // počet: ?ukazka=N na náhľad, inak zo súboru
+  var ukazka = parseInt(new URLSearchParams(location.search).get('ukazka'), 10);
+  if(ukazka>0) nastavPocet(ukazka, false);
+  else fetch(siet.getAttribute('data-zdroj'), {cache:'no-store'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){ if(d && d.pocet>0) nastavPocet(d.pocet, true); })
+    .catch(function(){});
+  chod();
+})();
