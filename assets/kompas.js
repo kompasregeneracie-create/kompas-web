@@ -6,7 +6,19 @@
   var K = window.Kompas = window.Kompas || {};
   var koren = document.documentElement;
 
-  K.menejPohybu = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // pohyb: systémové nastavenie „obmedziť pohyb“ alebo voľba návštevníka (tlačidlo Zastaviť pohyb), zapamätá sa
+  K.systemTicho = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  K.pouzivatelStoj = false;
+  try{ K.pouzivatelStoj = localStorage.getItem('kompas-pohyb') === 'stoj'; }catch(e){}
+  K.menejPohybu = K.systemTicho || K.pouzivatelStoj;
+  if(K.pouzivatelStoj) koren.classList.add('pohyb-stoj');
+  K.nastavPohyb = function(stoj){
+    K.pouzivatelStoj = !!stoj; K.menejPohybu = K.systemTicho || K.pouzivatelStoj;
+    koren.classList.toggle('pohyb-stoj', K.pouzivatelStoj);
+    try{ localStorage.setItem('kompas-pohyb', K.pouzivatelStoj ? 'stoj' : 'ide'); }catch(e){}
+    var ev; try{ ev = new Event('kompas-pohyb'); }catch(e){ ev = document.createEvent('Event'); ev.initEvent('kompas-pohyb', false, false); }
+    document.dispatchEvent(ev);
+  };
 
   // semienko: pri každej návšteve iné
   K.semienko = Math.floor(Math.random()*90000)+10000;
@@ -315,14 +327,20 @@
   }
 
   // dotyk: myš aj prst
-  if(!K.menejPohybu){
-    var pohyb = function(x,y){ dotyk.x=x; dotyk.y=y+window.pageYOffset; dotyk.ciel=1; dotyk.cas=performance.now(); if(dotyk.sila===0){dotyk.cx=dotyk.x;dotyk.cy=dotyk.y;} ziadaj(); };
+  {
+    var pohyb = function(x,y){ if(K.menejPohybu) return; dotyk.x=x; dotyk.y=y+window.pageYOffset; dotyk.ciel=1; dotyk.cas=performance.now(); if(dotyk.sila===0){dotyk.cx=dotyk.x;dotyk.cy=dotyk.y;} ziadaj(); };
     window.addEventListener('pointermove', function(e){ if(e.pointerType!=='touch') pohyb(e.clientX,e.clientY); }, {passive:true});
     window.addEventListener('touchstart', function(e){ var t=e.touches[0]; if(t) pohyb(t.clientX,t.clientY); }, {passive:true});
     window.addEventListener('touchmove', function(e){ var t=e.touches[0]; if(t) pohyb(t.clientX,t.clientY); }, {passive:true});
   }
   window.addEventListener('scroll', ziadaj, {passive:true});
   document.addEventListener('visibilitychange', function(){ if(!document.hidden){ vynut=true; ziadaj(); } });
+  // tlačidlo Zastaviť pohyb: rastúce vlákna hneď dorastú a dotyk prestane pôsobiť
+  document.addEventListener('kompas-pohyb', function(){
+    if(!K.menejPohybu) return;
+    for(var i=0;i<stromy.length;i++) if(stromy[i].start>0 && !stromy[i].hotovo){ stromy[i].start=-1e9; stromy[i].hotovo=true; }
+    dotyk.ciel=0; vynut=true; ziadaj();
+  });
 
   // zmena veľkosti: nový les z toho istého semienka
   var poslW=0, poslH=0, cakaj=0;
@@ -736,7 +754,7 @@
       ctx.globalCompositeOperation='source-over';
     }
     function slucka(teraz){
-      if(!vidno || document.hidden){ bezi=false; return; }
+      if(!vidno || document.hidden || K.menejPohybu){ bezi=false; return; }
       requestAnimationFrame(slucka);
       if(teraz-posl<32) return;          // 30 snímok za sekundu stačí
       var dt=Math.min((teraz-posl)/1000,0.1); posl=teraz;
@@ -745,7 +763,8 @@
     function spusti(){ if(!bezi && vidno && !document.hidden && !K.menejPohybu){ bezi=true; posl=performance.now(); requestAnimationFrame(slucka); } }
 
     rozmer();
-    if(K.menejPohybu){ kresli(0); return; }   // statické uhlíky
+    if(K.menejPohybu) kresli(0);   // statické uhlíky
+    document.addEventListener('kompas-pohyb', function(){ if(K.menejPohybu){ bezi=false; kresli(0); } else spusti(); });
     if(window.IntersectionObserver){
       new IntersectionObserver(function(z){ vidno=z[0].isIntersecting; spusti(); }).observe(el);
     } else { vidno=true; spusti(); }
@@ -970,6 +989,7 @@
   if(window.ResizeObserver) new ResizeObserver(rozmer).observe(siet); else { rozmer(); window.addEventListener('resize', rozmer); }
   if(window.IntersectionObserver) new IntersectionObserver(function(e){ vidno=e[0].isIntersecting; chod(); }).observe(siet);
   document.addEventListener('visibilitychange', chod);
+  document.addEventListener('kompas-pohyb', function(){ ticho=!!K.menejPohybu; chod(); });
 
   if(stop && !ticho){
     stop.hidden = false;
@@ -1511,7 +1531,7 @@
 
   /* ---------- slučka ---------- */
   function snimka(teraz){
-    if(!W){ bezi=false; return; }
+    if(!W || ticho){ bezi=false; return; }
     var cas=teraz-start, rastie=cas<=koniec+1500, dotyka=dotyk.s>.01 || dotyk.ciel;
     if(!rastie && !dotyka && posl && teraz-posl<30){ if(vidno && !document.hidden) requestAnimationFrame(snimka); else bezi=false; return; }
     var dt=posl ? Math.min(.06,(teraz-posl)/1000) : .016, t=teraz/1000; posl=teraz;
@@ -1568,6 +1588,13 @@
   if(window.ResizeObserver) new ResizeObserver(rozmer).observe(obal); else { rozmer(); window.addEventListener('resize', rozmer); }
   if(window.IntersectionObserver) new IntersectionObserver(function(e){ vidno=e[0].isIntersecting; chod(); }).observe(obal);
   document.addEventListener('visibilitychange', chod);
+  // tlačidlo Zastaviť pohyb: hotový pokojný obraz, po spustení sieť hneď žije ďalej (bez nového rastu)
+  document.addEventListener('kompas-pohyb', function(){
+    var nove=!!K.menejPohybu; if(nove===ticho) return; ticho=nove;
+    if(!W) return;
+    if(ticho){ bezi=false; pulzy=[]; svit=0; svitCiel=0; dotyk.s=0; dotyk.ciel=0; if(slovo) slovo.classList.remove('svieti'); staticky(); }
+    else { var t=performance.now(); start=t-koniec-1600; dalsi=t+1500; posl=0; chod(); }
+  });
   if(window.MutationObserver) new MutationObserver(function(){ if(W){ farby(); if(ticho) staticky(); } })
     .observe(koren, {attributes:true, attributeFilter:['data-cas']});
 
@@ -1606,8 +1633,9 @@
     var m=document.querySelector('main'); if(m) m.style.transform='';
   });
 
-  if(slovo && !ticho){
+  if(slovo){
     var zapni=function(){
+      if(ticho) return;
       var rl=slovo.getBoundingClientRect(), ro=obal.getBoundingClientRect();
       svitX=rl.left+rl.width/2-ro.left; if(svit<.05) svitR=0; svitCiel=1; chod();
     };
@@ -1615,10 +1643,11 @@
     slovo.addEventListener('mouseenter', zapni); slovo.addEventListener('mouseleave', vypni);
     slovo.addEventListener('focus', zapni); slovo.addEventListener('blur', vypni);
   }
-  if(!ticho){
-    var pohyb=function(e){ var rc=obal.getBoundingClientRect(); dotyk.x=e.clientX-rc.left; dotyk.y=e.clientY-rc.top; dotyk.ciel=1; chod(); };
+  {
+    var pohyb=function(e){ if(ticho) return; var rc=obal.getBoundingClientRect(); dotyk.x=e.clientX-rc.left; dotyk.y=e.clientY-rc.top; dotyk.ciel=1; chod(); };
     obal.addEventListener('pointermove', pohyb);
     obal.addEventListener('pointerdown', function(e){
+      if(ticho) return;
       pohyb(e);
       var teraz=performance.now(); if(teraz-start<koniec || teraz-poslednaVlna<1400) return;
       poslednaVlna=teraz;
@@ -1631,6 +1660,22 @@
     obal.addEventListener('pointerup', function(e){ if(e.pointerType!=='mouse') dotyk.ciel=0; });
     obal.addEventListener('pointercancel', function(){ dotyk.ciel=0; });
   }
+})();
+
+/* =========================================================
+   KOMPONENT: OVLÁDAČ POHYBU · jedno tlačidlo pre celú živú vrstvu (WCAG 2.2.2)
+   <button class="pohyb-stop" type="button" data-stoj="Zastaviť pohyb" data-pusti="Pustiť pohyb" hidden>…</button>
+   Voľba sa zapamätá pre celý web. Kto má v systéme obmedzený pohyb, tlačidlo nepotrebuje a nevidí.
+   ========================================================= */
+(function(){
+  var K = window.Kompas || {};
+  var tl = document.querySelectorAll('.pohyb-stop');
+  if(!tl.length || K.systemTicho || !K.nastavPohyb) return;
+  function popis(){
+    for(var i=0;i<tl.length;i++){ var b=tl[i]; b.textContent = K.pouzivatelStoj ? b.getAttribute('data-pusti') : b.getAttribute('data-stoj'); b.hidden=false; }
+  }
+  for(var i=0;i<tl.length;i++) tl[i].addEventListener('click', function(){ K.nastavPohyb(!K.pouzivatelStoj); popis(); });
+  popis();
 })();
 
 /* =========================================================

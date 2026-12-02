@@ -54,6 +54,7 @@ PREKLADY = [
     ('<a href="#ekodedina">Ekodedina</a>', '<a href="#ekodedina">Ekovesnice</a>', '<a href="#ekodedina">Ecovillage</a>', 2),
     ('<a href="#ludia">O nás</a>', '<a href="#ludia">O nás</a>', '<a href="#ludia">About us</a>', 2),
     ('href="#spojme-sa">Kontakt</a>', 'href="#spojme-sa">Kontakt</a>', 'href="#spojme-sa">Contact</a>', 2),
+    ('data-stoj="Zastaviť pohyb" data-pusti="Pustiť pohyb" hidden>Zastaviť pohyb</button>', 'data-stoj="Zastavit pohyb" data-pusti="Pustit pohyb" hidden>Zastavit pohyb</button>', 'data-stoj="Pause motion" data-pusti="Play motion" hidden>Pause motion</button>'),
     ('href="#pripravujeme">Najbližšie podujatia</a>', 'href="#pripravujeme">Nejbližší akce</a>', 'href="#pripravujeme">Upcoming events</a>', 1),
 
     # ---- úvod ----

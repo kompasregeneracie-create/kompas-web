@@ -36,7 +36,7 @@
     C (použitá ako nadpis sekcie Prečo práve teraz): „V dobe umelej inteligencie veríme v rozvoj ľudského potenciálu.“
   Miesta označené triedou .doplnit čakajú na údaj od Michala.
 -->
-<link rel="stylesheet" href="../assets/kompas.css?v=5c23619c">
+<link rel="stylesheet" href="../assets/kompas.css?v=fdda8c65">
 </head>
 <body>
 <!-- OZNAM · lišta úplne hore nad hlavičkou; po podujatí celý blok odstrániť -->
@@ -96,6 +96,8 @@
          Tlačidlá v úvode zámerne nie sú (rozhodnutie 2. 12. 2026): podujatia sú hneď pod úvodom. -->
     <div class="poda" aria-hidden="true"><canvas></canvas></div>
   </div>
+  <!-- OVLÁDAČ POHYBU · zastaví celú živú vrstvu webu, voľba sa zapamätá -->
+  <div class="obal pohyb-ovladac"><button class="pohyb-stop" type="button" data-stoj="Zastavit pohyb" data-pusti="Pustit pohyb" hidden>Zastavit pohyb</button></div>
 </section>
 
 <!-- Pás s podhubím pod úvodom zámerne nie je (rozhodnutie 2. 12. 2026): les v úvode už podhubie ukazuje. -->
@@ -103,7 +105,8 @@
 <!-- ===================== 3 · NAJBLIŽŠIE PODUJATIA ===================== -->
 <section class="sekcia" id="pripravujeme" aria-labelledby="n-pripravujeme">
   <div class="obal">
-    <div class="hlava" data-rast>
+    <!-- nadpis podujatí bez rastu pri skrolovaní: má byť vidno hneď pod úvodom, aby stránka nepôsobila ako skončená -->
+    <div class="hlava">
       <p class="stitok">Co připravujeme</p>
       <h2 id="n-pripravujeme">Nejbližší akce. Přijďte mezi nás.</h2>
     </div>
@@ -460,6 +463,6 @@
 
 </main>
 
-<script src="../assets/kompas.js?v=10cb53bc"></script>
+<script src="../assets/kompas.js?v=693371f9"></script>
 </body>
 </html>

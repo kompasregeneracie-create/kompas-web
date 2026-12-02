@@ -620,7 +620,7 @@ h1,h2,h3,.h3{letter-spacing:-.005em}
 @media (max-width:400px){.logo img{height:24px}}
 
 /* ===== Pôda v úvode: les v reze, pohľad spredu do zeme (kmene, korene, podhubie) ===== */
-.poda{position:relative;height:clamp(200px,22vw,300px);margin:clamp(4px,1.5vw,16px) calc(50% - 50vw) clamp(4px,1.5vw,12px);width:100vw;pointer-events:auto;touch-action:pan-y;
+.poda{position:relative;height:clamp(200px,15vw,224px);margin:clamp(4px,1.5vw,16px) calc(50% - 50vw) clamp(4px,1.5vw,12px);width:100vw;pointer-events:auto;touch-action:pan-y;
   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 9%);
   mask-image:linear-gradient(to bottom,transparent,#000 9%)}
 html:not(.js) .poda{display:none}   /* bez JavaScriptu by bol pás prázdny */
@@ -864,3 +864,16 @@ body.pod{background:linear-gradient(to bottom,#21423d 0%,#183533 28%,#122b29 62%
 .rozbal .kapitoly{margin-top:4px}
 .pridat .kroky-pridania{margin-bottom:26px}
 .osoby__dalsi{margin-top:18px;font-weight:600;color:var(--salvia-text)}
+/* tlačidlo Zastaviť pohyb: ticho vpravo pod rezom zeme, nezaberá miesto v toku stránky */
+.pohyb-ovladac{position:relative;height:0;text-align:right}
+.pohyb-stop{position:absolute;right:calc(clamp(20px,5vw,40px) - 4px);top:clamp(6px,1.2vw,12px);z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px 0 12px;
+  font:600 .78rem/1 var(--pismo-text);letter-spacing:.02em;color:var(--salvia-text);background:transparent;border:0;border-radius:999px;cursor:pointer}
+.pohyb-stop::before{content:"";width:9px;height:10px;flex:none;border-left:3px solid currentColor;border-right:3px solid currentColor;box-sizing:border-box;opacity:.8}
+.pohyb-stoj .pohyb-stop::before{width:0;height:0;border-left:9px solid currentColor;border-right:0;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.pohyb-stop:hover{color:var(--les)}
+.pohyb-stop:focus-visible{outline:2px solid var(--salvia);outline-offset:2px}
+/* podujatia hneď pod úvodom, aby pod rezom vykukli aj na počítači */
+.uvod+.sekcia{padding-top:clamp(28px,3vw,40px)}
+/* voľba návštevníka Zastaviť pohyb: rovnako ako systémové obmedzenie pohybu */
+html.pohyb-stoj *,html.pohyb-stoj *::before,html.pohyb-stoj *::after{animation:none!important}
+html.pohyb-stoj .zavoj,html.pohyb-stoj .klesnutie{display:none}
