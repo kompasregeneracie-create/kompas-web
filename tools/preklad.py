@@ -79,7 +79,6 @@ PREKLADY = [
 
     # ---- čomu sa venujeme ----
     ('<p class="stitok">Štyri cesty, ako sa zapojiť</p>', '<p class="stitok">Čtyři cesty, jak se zapojit</p>', '<p class="stitok">Four ways to take part</p>'),
-    ('">Záznam konferencie</a>', '">Záznam konference</a>', '">Conference recording</a>'),
     ('">Telo ako kompas</a>', '">Tělo jako kompas</a>', '">Body as a Compass</a>', 1),
 
     # ---- najbližšie podujatia ----
@@ -165,7 +164,6 @@ PREKLADY = [
     ('Jedno z&nbsp;najväčších podujatí o&nbsp;duševnom zdraví na Slovensku. Hlavným hosťom bol Gabor Maté. Hovorilo sa o&nbsp;tom, ako trauma a&nbsp;stres ovplyvňujú naše zdravie, vzťahy aj spoločnosť.',
      'Jedna z&nbsp;největších akcí o&nbsp;duševním zdraví na Slovensku. Hlavním hostem byl Gabor Maté. Mluvilo se o&nbsp;tom, jak trauma a&nbsp;stres ovlivňují naše zdraví, vztahy i&nbsp;společnost.',
      'One of the largest mental health events in Slovakia. Gabor Maté was the main guest. The talks explored how trauma and stress shape our health, our relationships and society.'),
-    ('Pozrieť záznam konferencie', 'Podívat se na záznam konference', 'Watch the conference recording'),
     ('alt="Gabor Maté na pódiu"', 'alt="Gabor Maté na pódiu"', 'alt="Gabor Maté on stage"'),
     ('alt="Gabor Maté medzi ľuďmi v publiku"', 'alt="Gabor Maté mezi lidmi v publiku"', 'alt="Gabor Maté among people in the audience"'),
     ('alt="Atmosféra v sále"', 'alt="Atmosféra v sále"', 'alt="The atmosphere in the hall"'),
