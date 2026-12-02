@@ -289,7 +289,7 @@ PREKLADY = [
     ('<span>Hlavný hosť konferencie a&nbsp;online večera o&nbsp;ADHD</span>', '<span>Hlavní host konference a&nbsp;online večera o&nbsp;ADHD</span>', '<span>Main guest of the conference and the online evening on ADHD</span>'),
     ('<span>Lektorka kurzu Telo ako kompas</span>', '<span>Lektorka kurzu Tělo jako kompas</span>', '<span>Teacher of the Body as a Compass course</span>'),
     ('<span>Praktik Compassionate Inquiry</span>', '<span>Praktik Compassionate Inquiry</span>', '<span>Compassionate Inquiry practitioner</span>'),
-    ('<span>Filmová distribútorka</span>', '<span>Filmová distributorka</span>', '<span>Film distributor</span>'),
+    ('<span>Adiktologička, spoluzakladateľka Českej psychedelickej spoločnosti</span>', '<span>Adiktoložka, spoluzakladatelka České psychedelické společnosti</span>', '<span>Addictologist, co-founder of the Czech Psychedelic Society</span>'),
 
     # ---- kontakt ----
     ('<h2 id="n-spojme">Napíšte nám</h2>', '<h2 id="n-spojme">Napište nám</h2>', '<h2 id="n-spojme">Write to us</h2>'),
