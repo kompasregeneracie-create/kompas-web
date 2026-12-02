@@ -712,3 +712,4 @@ img.osoba__foto{display:block}
 .fotky-workshop .foto.foto--siroka{--pomer:21/9}
 @media (max-width:640px){.fotky-workshop .foto.foto--siroka{--pomer:16/9}}
 @media (max-width:640px){.fotky-workshop .foto:nth-child(4){grid-column:1/-1;--pomer:16/9}}
+.odcudzenia__zaver{margin-top:clamp(24px,4vw,36px);max-width:52ch;font-family:var(--pismo-nadpis);font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.4}
