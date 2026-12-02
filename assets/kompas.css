@@ -651,3 +651,4 @@ h1,h2,h3,.h3{letter-spacing:-.005em}
 .oznam__svetlo{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:10px;vertical-align:1px;
   background:#ffcf8a;box-shadow:0 0 0 3px rgba(255,156,0,.25),0 0 12px 3px rgba(255,180,80,.55)}
 .cesty .odkazy{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0}
+.paticka__hranice{font-size:.8rem;opacity:.62;margin-top:10px;max-width:70ch;line-height:1.55}.paticka__hranice a{color:inherit}
