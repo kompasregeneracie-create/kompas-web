@@ -39,9 +39,9 @@ PREKLADY = [
     ('href="assets/kompas.css', 'href="../assets/kompas.css', 'href="../assets/kompas.css'),
     ('src="assets/kompas.js', 'src="../assets/kompas.js', 'src="../assets/kompas.js'),
     ('<img src="assets/logo', '<img src="../assets/logo', '<img src="../assets/logo', 2),
-    ('src="obrazky/', 'src="../obrazky/', 'src="../obrazky/', 6),
-    ('srcset="obrazky/', 'srcset="../obrazky/', 'srcset="../obrazky/', 5),
-    (', obrazky/', ', ../obrazky/', ', ../obrazky/', 5),
+    ('src="obrazky/', 'src="../obrazky/', 'src="../obrazky/', 7),
+    ('srcset="obrazky/', 'srcset="../obrazky/', 'srcset="../obrazky/', 6),
+    (', obrazky/', ', ../obrazky/', ', ../obrazky/', 6),
 
     # ---- menu ----
     ('Preskočiť na obsah', 'Přeskočit na obsah', 'Skip to content'),
@@ -208,8 +208,7 @@ PREKLADY = [
     ('Film o&nbsp;návrate kmeňa Huni Kuin k&nbsp;pôvodnej kultúre a&nbsp;prednášky odborníkov z&nbsp;Česka a&nbsp;Slovenska. Hostili sme aj Cacique Álvara Tukana.',
      'Film o&nbsp;návratu kmene Huni Kuin k&nbsp;původní kultuře a&nbsp;přednášky odborníků z&nbsp;Česka a&nbsp;Slovenska. Hostili jsme i&nbsp;Cacique Álvara Tukana.',
      'A film about the Huni Kuin people returning to their original culture, with talks by experts from the Czech Republic and Slovakia. We also hosted Cacique Álvaro Tukano.'),
-    ('aria-label="Účastníci desaťdňového kempu"', 'aria-label="Účastníci desetidenního kempu"', 'aria-label="Participants of a ten-day camp"'),
-    ('>Fotka: kemp<', '>Fotka: kemp<', '>Photo: camp<'),
+    ('alt="Účastníci desaťdňového kempu Klimatická dielňa"', 'alt="Účastníci desetidenního kempu Klimatická dielňa"', 'alt="Participants of a ten-day camp Klimatická dielňa"'),
     ('<h3>Desaťdňové kempy</h3>', '<h3>Desetidenní kempy</h3>', '<h3>Ten-day camps</h3>'),
     ('Desať dní spolu a&nbsp;jedna otázka: ako tvoriť udržateľnú spoločnosť.',
      'Deset dní spolu a&nbsp;jedna otázka: jak tvořit udržitelnou společnost.',
