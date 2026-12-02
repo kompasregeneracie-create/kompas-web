@@ -884,3 +884,13 @@ html.pohyb-stoj .zavoj,html.pohyb-stoj .klesnutie{display:none}
   .uvod .poda{margin-top:48px}
   .uvod{padding-bottom:6px}
 }
+
+/* ===== Úvod na počítači viac dýcha (2. 12. 2026): les nižšie, Zastaviť pohyb nezaberá miesto ===== */
+@media (min-width:761px){
+  .uvod .uvodny--hlavny{margin-top:clamp(30px,2.6vw,40px)}
+  .uvod .poda{margin-top:clamp(44px,4.5vw,72px);margin-bottom:0}
+  .uvod{padding-bottom:4px}
+  .uvod+.sekcia{padding-top:clamp(36px,3vw,44px)}
+  /* tlačidlo v rovine so štítkom „Čo pripravujeme“, nie v samostatnom riadku */
+  .pohyb-stop{top:calc(clamp(36px,3vw,44px) + 13px)}
+}
