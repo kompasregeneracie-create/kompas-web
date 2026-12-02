@@ -39,9 +39,9 @@ PREKLADY = [
     ('href="assets/kompas.css', 'href="../assets/kompas.css', 'href="../assets/kompas.css'),
     ('src="assets/kompas.js', 'src="../assets/kompas.js', 'src="../assets/kompas.js'),
     ('<img src="assets/logo', '<img src="../assets/logo', '<img src="../assets/logo', 2),
-    ('src="obrazky/', 'src="../obrazky/', 'src="../obrazky/', 8),
-    ('srcset="obrazky/', 'srcset="../obrazky/', 'srcset="../obrazky/', 7),
-    (', obrazky/', ', ../obrazky/', ', ../obrazky/', 7),
+    ('src="obrazky/', 'src="../obrazky/', 'src="../obrazky/', 9),
+    ('srcset="obrazky/', 'srcset="../obrazky/', 'srcset="../obrazky/', 8),
+    (', obrazky/', ', ../obrazky/', ', ../obrazky/', 8),
 
     # ---- menu ----
     ('Preskočiť na obsah', 'Přeskočit na obsah', 'Skip to content'),
@@ -201,8 +201,7 @@ PREKLADY = [
     ('Premietania filmu Viliama Poltikoviča o&nbsp;téme, ktorej sa bežne vyhýbame. Prišlo okolo 400 ľudí.',
      'Promítání filmu Viliama Poltikoviče o&nbsp;tématu, kterému se běžně vyhýbáme. Přišlo kolem 400 lidí.',
      "Screenings of Viliam Poltikovič's film about a subject we usually avoid. Around 400 people came."),
-    ('aria-label="Hostia z kmeňa Huni Kuin"', 'aria-label="Hosté z kmene Huni Kuin"', 'aria-label="Guests from the Huni Kuin people"'),
-    ('>Fotka: Huni Kuin<', '>Fotka: Huni Kuin<', '>Photo: Huni Kuin<'),
+    ('alt="Hosť z kmeňa Huni Kuin v čelenke z pier"', 'alt="Host z kmene Huni Kuin v čelence z peří"', 'alt="A guest from the Huni Kuin people in a feather headdress"'),
     ('<h3>Návšteva z&nbsp;Brazílie</h3>', '<h3>Návštěva z&nbsp;Brazílie</h3>', '<h3>Visitors from Brazil</h3>'),
     ('Film o&nbsp;návrate kmeňa Huni Kuin k&nbsp;pôvodnej kultúre a&nbsp;prednášky odborníkov z&nbsp;Česka a&nbsp;Slovenska. Hostili sme aj Cacique Álvara Tukana.',
      'Film o&nbsp;návratu kmene Huni Kuin k&nbsp;původní kultuře a&nbsp;přednášky odborníků z&nbsp;Česka a&nbsp;Slovenska. Hostili jsme i&nbsp;Cacique Álvara Tukana.',
