@@ -226,9 +226,9 @@ PREKLADY = [
 
     # ---- ekodedina ----
     ('<h2 id="n-ekodedina">Tvoríme ekodedinu.</h2>', '<h2 id="n-ekodedina">Tvoříme ekovesnici.</h2>', '<h2 id="n-ekodedina">We are building an ecovillage.</h2>'),
-    ('Túto víziu nosíme skoro desať rokov, od založenia spolku Kruh Zeme. Vieme, že spoločné veci sa často rozpadnú a&nbsp;každý si nakoniec ide svoje.',
-     'Tuto vizi neseme skoro deset let, od založení spolku Kruh Zeme. Víme, že společné věci se často rozpadnou a&nbsp;každý si nakonec jde po svém.',
-     'We have carried this vision for almost ten years, since the Kruh Zeme association was founded. We know that shared projects often fall apart and everyone ends up going their own way.'),
+    ('Túto víziu viacerí nosíme skoro desať rokov, od založenia spolku Kruh Zeme. Vieme, že spoločné veci sa často rozpadnú a&nbsp;každý si nakoniec ide svoje.',
+     'Tuto vizi nás více nese skoro deset let, od založení spolku Kruh Zeme. Víme, že společné věci se často rozpadnou a&nbsp;každý si nakonec jde po svém.',
+     'Several of us have carried this vision for almost ten years, since the Kruh Zeme association was founded. We know that shared projects often fall apart and everyone ends up going their own way.'),
     ('Preto tvoríme komunitný blueprint: návod od A&nbsp;po Z, ako komunitu založiť a&nbsp;udržať pri živote.',
      'Proto tvoříme komunitní blueprint: návod od A&nbsp;do Z, jak komunitu založit a&nbsp;udržet při životě.',
      'That is why we are creating a community blueprint: an A-to-Z guide to founding a community and keeping it alive.'),
