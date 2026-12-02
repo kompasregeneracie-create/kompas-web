@@ -397,7 +397,7 @@ PREKLADY_GABOR = [
     ('href="../assets/', 'href="../../assets/'),
     ('src="../assets/', 'src="../../assets/', 3),
     ('src="plagat', 'src="../../gabor-qa/plagat'),
-    ('src="kruhy/', 'src="../../gabor-qa/kruhy/', 9),
+    ('src="kruhy/', 'src="../../gabor-qa/kruhy/', 10),
     ('srcset="plagat', 'srcset="../../gabor-qa/plagat'),
     (' 960w, plagat', ' 960w, ../../gabor-qa/plagat'),
     ('alt="Gabor Maté o ADHD. Pozrime sa na tú časť, s ktorou môžeme niečo urobiť. Online stretnutie, 17. 12. 2026 o 18:00, vstup zdarma s registráciou."',
