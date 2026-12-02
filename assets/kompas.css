@@ -610,3 +610,8 @@ h1,h2,h3,.h3{letter-spacing:-.005em}
 .svetla__pata{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.85rem;color:var(--salvia);margin-top:6px}
 .svetla__stop{font:600 .85rem/1 var(--pismo-text);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,251,246,.3);background:transparent;color:var(--krem);cursor:pointer}
 .svetla__stop:focus-visible{outline:2px solid #ffcf8a;outline-offset:2px}
+
+/* ===== Logo (obrázok z Canvy) ===== */
+.logo img{display:block;height:34px;width:auto}
+.paticka .logo img{height:30px}
+@media (max-width:400px){.logo img{height:29px}}

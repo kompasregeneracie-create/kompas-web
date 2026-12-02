@@ -38,6 +38,7 @@ PREKLADY = [
      '"url":"https://kompasregeneracie.sk/en/","slogan":"Towards a regenerative future and inner balance."'),
     ('href="assets/kompas.css', 'href="../assets/kompas.css', 'href="../assets/kompas.css'),
     ('src="assets/kompas.js', 'src="../assets/kompas.js', 'src="../assets/kompas.js'),
+    ('<img src="assets/logo', '<img src="../assets/logo', '<img src="../assets/logo', 2),
 
     # ---- menu ----
     ('Preskočiť na obsah', 'Přeskočit na obsah', 'Skip to content'),
@@ -419,7 +420,7 @@ PREKLADY_GABOR = [
     ('"url":"https://kompasregeneracie.sk/gabor-qa/"', '"url":"https://kompasregeneracie.sk/cz/gabor-qa/"'),
     ('"inLanguage":["en","sk"]', '"inLanguage":["en","sk","cs"]'),
     ('href="../assets/', 'href="../../assets/'),
-    ('src="../assets/', 'src="../../assets/'),
+    ('src="../assets/', 'src="../../assets/', 3),
     ('src="plagat', 'src="../../gabor-qa/plagat'),
     ('src="kruhy/', 'src="../../gabor-qa/kruhy/', 10),
     ('srcset="plagat', 'srcset="../../gabor-qa/plagat'),
