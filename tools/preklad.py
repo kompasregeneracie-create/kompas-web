@@ -50,7 +50,7 @@ PREKLADY = [
     ('<a href="#ekodedina">Ekodedina</a>', '<a href="#ekodedina">Ekovesnice</a>', '<a href="#ekodedina">Ecovillage</a>', 2),
     ('<a href="#ludia">O nás</a>', '<a href="#ludia">O nás</a>', '<a href="#ludia">About us</a>', 2),
     ('href="#spojme-sa">Kontakt</a>', 'href="#spojme-sa">Kontakt</a>', 'href="#spojme-sa">Contact</a>', 2),
-    ('href="#pripravujeme">Najbližšie podujatia</a>', 'href="#pripravujeme">Nejbližší akce</a>', 'href="#pripravujeme">Upcoming events</a>', 4),
+    ('href="#pripravujeme">Najbližšie podujatia</a>', 'href="#pripravujeme">Nejbližší akce</a>', 'href="#pripravujeme">Upcoming events</a>', 3),
 
     # ---- úvod ----
     ('Sme prepojení ako les. Len sme na to zabudli.', 'Jsme propojení jako les. Jen jsme na to zapomněli.', 'We are connected like a forest. We just forgot.', 2),
@@ -64,7 +64,8 @@ PREKLADY = [
     ('najblizsie__stitok">Pozývame<', 'najblizsie__stitok">Zveme<', 'najblizsie__stitok">Join us<'),
     ('<strong>17. 12.</strong> Gabor Maté o ADHD, online', '<strong>17. 12.</strong> Gabor Maté o ADHD, online', '<strong>17 Dec</strong> Gabor Maté on ADHD, online'),
     ('najblizsie__akcia">Viac →<', 'najblizsie__akcia">Více →<', 'najblizsie__akcia">More →<'),
-    ('href="gabor-qa/"', 'href="gabor-qa/"', 'href="../gabor-qa/"', 2),
+    ('href="gabor-qa/"', 'href="gabor-qa/"', 'href="../gabor-qa/"', 4),
+    ('>Gabor Maté · 17. 12.</a>', '>Gabor Maté · 17. 12.</a>', '>Gabor Maté · 17 Dec</a>', 2),
 
     # ---- čomu sa venujeme ----
     ('<p class="stitok">Čomu sa venujeme</p>', '<p class="stitok">Čemu se věnujeme</p>', '<p class="stitok">What we do</p>'),
