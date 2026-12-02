@@ -849,3 +849,17 @@ body.pod{background:linear-gradient(to bottom,#21423d 0%,#183533 28%,#122b29 62%
   100%{left:92%;opacity:0}
 }
 @media (prefers-reduced-motion:reduce){.uvod .vstup-les.svieti::before,.uvod .vstup-les.svieti::after{animation:none}}
+
+/* ===== Rozbaľovacie bloky na stránke Komunita (pre tých, čo chcú čítať viac) ===== */
+.rozbal{margin:clamp(28px,4vw,44px) 0 0;border-top:1.5px solid var(--salvia-hlbsia);border-bottom:1.5px solid var(--salvia-hlbsia)}
+.rozbal>summary{list-style:none;cursor:pointer;position:relative;padding:18px 48px 18px 0;min-height:48px}
+.rozbal>summary::-webkit-details-marker{display:none}
+.rozbal>summary h3{margin:0;font-size:1.25rem}
+.rozbal>summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:1.6rem;line-height:1;color:var(--salvia-text);transition:transform .25s var(--krivka)}
+.rozbal[open]>summary::after{transform:translateY(-50%) rotate(45deg)}
+.rozbal>summary:focus-visible{outline:2px solid var(--les);outline-offset:4px}
+.rozbal[open]{padding-bottom:clamp(20px,3vw,32px)}
+.rozbal__uvod{margin:0 0 16px;max-width:62ch}
+.rozbal+.rozbal{margin-top:0;border-top:0}
+.rozbal .kapitoly{margin-top:4px}
+.pridat .kroky-pridania{margin-bottom:26px}

@@ -363,7 +363,7 @@ def znacka_verzie():
     """Za odkaz na kompas.css a kompas.js pridá ?v=… podľa obsahu súboru,
     aby prehliadače po zmene nenačítali starú verziu z pamäte."""
     import hashlib, re
-    for subor in ('index.html', os.path.join('gabor-qa', 'index.html'), os.path.join('pod-povrchom', 'index.html')):
+    for subor in ('index.html', os.path.join('gabor-qa', 'index.html'), os.path.join('pod-povrchom', 'index.html'), os.path.join('komunita', 'index.html')):
         cesta = os.path.join(KOREN, subor)
         if not os.path.exists(cesta): continue
         s = open(cesta, encoding='utf-8').read()
