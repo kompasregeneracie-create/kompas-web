@@ -234,7 +234,7 @@ section[id],div[id]{scroll-margin-top:84px}
   }
 }
 @media (forced-colors:active){.uvod h1{background:none;-webkit-text-fill-color:currentColor;color:CanvasText}}
-.uvod .tagline{font-family:var(--pismo-nadpis);font-style:italic;font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.4;margin:26px auto 0;max-width:30ch;color:var(--salvia-text)}
+.uvod .tagline{font-family:var(--pismo-text);font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.4;margin:26px auto 0;max-width:30ch;color:var(--salvia-text)}
 .uvod .uvodny{margin:22px auto 0;max-width:46ch}
 .uvod .tlacidla{justify-content:center}
 
@@ -324,7 +324,7 @@ section[id],div[id]{scroll-margin-top:84px}
    ========================================================= */
 .stupne{display:grid;gap:16px;grid-template-columns:1fr;counter-reset:stupen;list-style:none;padding:0;margin:0}
 .stupne>li{display:flex;flex-direction:column}
-.stupne .poradie{font-family:var(--pismo-nadpis);font-style:italic;font-size:1.05rem;opacity:.75;margin-bottom:28px}
+.stupne .poradie{font-family:var(--pismo-text);font-size:1.05rem;opacity:.75;margin-bottom:28px}
 .stupne .odkaz{margin-top:auto;padding-top:14px}
 .stupne ul{padding-left:1.1em;margin:0 0 1em;font-size:1rem;line-height:1.6}
 @media (min-width:980px){
@@ -406,7 +406,7 @@ section[id],div[id]{scroll-margin-top:84px}
 .partneri li{border:1px solid rgba(255,251,246,.25);border-radius:12px;padding:10px 16px;font-weight:600;font-size:.92rem}
 .paticka{margin-top:clamp(56px,8vw,96px);padding-block:32px 40px;border-top:1px solid rgba(255,251,246,.16);font-size:.9rem}
 .paticka .obal{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
-.paticka .tagline{font-family:var(--pismo-nadpis);font-style:italic;font-size:1.05rem;margin:0}
+.paticka .tagline{font-family:var(--pismo-text);font-size:1.05rem;margin:0}
 .semienko{color:var(--salvia);margin:0;font-size:.82rem}
 
 .no-js-skry{display:none}
@@ -469,7 +469,7 @@ section[id],div[id]{scroll-margin-top:84px}
 .plagat{display:block;width:100%;height:auto;border-radius:var(--r-velky);box-shadow:var(--tien);background:#1b3533}
 .podujatie-uvod__text{margin-top:clamp(28px,4vw,44px)}
 .podujatie-uvod h1{margin-top:6px;font-size:clamp(2rem,4.6vw,3.2rem)}
-.podujatie-uvod__podnadpis{font-family:var(--pismo-nadpis);font-style:italic;font-size:clamp(1.25rem,2.4vw,1.6rem);color:var(--salvia-text);margin:8px 0 0}
+.podujatie-uvod__podnadpis{font-family:var(--pismo-text);font-weight:600;font-size:clamp(1.25rem,2.4vw,1.6rem);color:var(--salvia-text);margin:8px 0 0}
 .podujatie-uvod .tlacidla{margin-top:22px}
 .podujatie-uvod .preklad-info{margin:16px 0 26px}
 .podujatie-uvod .uvodny{margin-bottom:14px}
