@@ -54,7 +54,7 @@ PREKLADY = [
     ('<a href="#ekodedina">Ekodedina</a>', '<a href="#ekodedina">Ekovesnice</a>', '<a href="#ekodedina">Ecovillage</a>', 2),
     ('<a href="#ludia">O nás</a>', '<a href="#ludia">O nás</a>', '<a href="#ludia">About us</a>', 2),
     ('href="#spojme-sa">Kontakt</a>', 'href="#spojme-sa">Kontakt</a>', 'href="#spojme-sa">Contact</a>', 2),
-    ('href="#pripravujeme">Najbližšie podujatia</a>', 'href="#pripravujeme">Nejbližší akce</a>', 'href="#pripravujeme">Upcoming events</a>', 2),
+    ('href="#pripravujeme">Najbližšie podujatia</a>', 'href="#pripravujeme">Nejbližší akce</a>', 'href="#pripravujeme">Upcoming events</a>', 1),
 
     # ---- úvod ----
     ('<h1 id="n-uvod">Sme prepojení ako <a class="vstup-les" data-pod-povrch href="pod-povrchom/">les</a>. Len sme na to zabudli.</h1>',
@@ -70,7 +70,7 @@ PREKLADY = [
     ('Pomáhame im objaviť ich plný potenciál a&nbsp;prepájame ich s&nbsp;ľuďmi, ktorí majú podobné hodnoty.',
      'Pomáháme jim objevit jejich plný potenciál a&nbsp;propojujeme je s&nbsp;lidmi, kteří mají podobné hodnoty.',
      'We help them discover their full potential and connect them with people who share similar values.'),
-    ('Komunita a&nbsp;ekodedina', 'Komunita a&nbsp;ekovesnice', 'Community and ecovillage', 2),
+    ('Komunita a&nbsp;ekodedina', 'Komunita a&nbsp;ekovesnice', 'Community and ecovillage', 1),
     ('href="gabor-qa/"', 'href="gabor-qa/"', 'href="../gabor-qa/"', 4),
     ('<strong>17. 12.</strong> Online večer s&nbsp;Gaborom Matém o&nbsp;ADHD. <span class="oznam__cta">Zaregistrujte sa zadarmo</span>', '<strong>17. 12.</strong> Online večer s&nbsp;Gaborem Matém o&nbsp;ADHD. <span class="oznam__cta">Zaregistrujte se zdarma</span>', '<strong>17 Dec</strong> An online evening with Gabor Maté on ADHD. <span class="oznam__cta">Register for free</span>'),
     ('aria-label="Zavrieť oznam"', 'aria-label="Zavřít oznámení"', 'aria-label="Close announcement"'),
