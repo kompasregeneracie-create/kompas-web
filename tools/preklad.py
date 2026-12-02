@@ -39,9 +39,9 @@ PREKLADY = [
     ('href="assets/kompas.css', 'href="../assets/kompas.css', 'href="../assets/kompas.css'),
     ('src="assets/kompas.js', 'src="../assets/kompas.js', 'src="../assets/kompas.js'),
     ('<img src="assets/logo', '<img src="../assets/logo', '<img src="../assets/logo', 2),
-    ('src="obrazky/', 'src="../obrazky/', 'src="../obrazky/', 4),
-    ('srcset="obrazky/', 'srcset="../obrazky/', 'srcset="../obrazky/', 4),
-    (', obrazky/', ', ../obrazky/', ', ../obrazky/', 4),
+    ('src="obrazky/', 'src="../obrazky/', 'src="../obrazky/', 5),
+    ('srcset="obrazky/', 'srcset="../obrazky/', 'srcset="../obrazky/', 5),
+    (', obrazky/', ', ../obrazky/', ', ../obrazky/', 5),
 
     # ---- menu ----
     ('Preskočiť na obsah', 'Přeskočit na obsah', 'Skip to content'),
@@ -215,8 +215,7 @@ PREKLADY = [
     ('Desať dní spolu a&nbsp;jedna otázka: ako tvoriť udržateľnú spoločnosť.',
      'Deset dní spolu a&nbsp;jedna otázka: jak tvořit udržitelnou společnost.',
      'Ten days together and one question: how to build a sustainable society.'),
-    ('aria-label="Festival o mužsko-ženských vzťahoch"', 'aria-label="Festival o mužsko-ženských vztazích"', 'aria-label="Festival about relationships between men and women"'),
-    ('>Fotka: festival<', '>Fotka: festival<', '>Photo: festival<'),
+    ('alt="Festival o mužsko-ženských vzťahoch"', 'alt="Festival o mužsko-ženských vztazích"', 'alt="Festival about relationships between men and women"'),
     ('<h3>Päť ročníkov festivalu</h3>', '<h3>Pět ročníků festivalu</h3>', '<h3>Five festival editions</h3>'),
     ('Festival venovaný liečeniu mužsko-ženských vzťahov sme pripravili päťkrát.',
      'Festival věnovaný léčení mužsko-ženských vztahů jsme připravili pětkrát.',
