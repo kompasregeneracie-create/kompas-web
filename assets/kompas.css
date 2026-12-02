@@ -688,3 +688,4 @@ img.osoba__foto{display:block}
 .odcudzenia .dnes{color:var(--salvia-text);margin-bottom:12px}
 .odcudzenia .dnes span,.odcudzenia .v-komunite span{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
 .odcudzenia .v-komunite{font-weight:600}
+.kresba{display:block;width:100%;max-width:260px;height:auto;margin:-4px auto 10px;color:var(--les)}
