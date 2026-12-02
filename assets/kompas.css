@@ -602,8 +602,8 @@ h1,h2,h3,.h3{letter-spacing:-.005em}
 .svetla__text{text-align:center}
 .svetla__text .stitok{justify-content:center;max-width:none}
 .svetla__text .uvodny{margin-inline:auto;color:rgba(255,251,246,.86)}
-.svetla__pocet{font-family:var(--pismo-nadpis);font-size:clamp(1.35rem,2.6vw,1.75rem);margin:22px 0 0}
-.svetla__pocet b{font-weight:600;color:#ffcf8a}
+.svetla__pocet{font-family:var(--pismo-text);font-weight:600;font-size:clamp(1.2rem,2.3vw,1.5rem);margin:22px 0 0}
+.svetla__pocet b{font-weight:700;color:#ffcf8a}
 .svetla__cakame{color:var(--salvia);margin:18px 0 0}
 .svetla__siet{position:relative;height:clamp(280px,40vw,440px);margin-top:22px}
 .svetla__siet canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
