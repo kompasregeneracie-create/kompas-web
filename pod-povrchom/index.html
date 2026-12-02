@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pod povrchom · Kompas Regenerácie</title>
+<meta name="description" content="Tajná cesta pod les. Čo vieme o prepojení stromov a húb, čo ešte nevieme a čo to môže znamenať pre nás.">
+<!-- TAJNÁ PODSTRÁNKA · nechceme ju vo vyhľadávačoch, dostane sa sem len ten, kto klikne na „les“ v úvode alebo v pätičke -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#183533">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18.5' fill='%23fffbf6' stroke='%23183533' stroke-width='1.5'/%3E%3Cpath d='M20 5l3.4 11.6L35 20l-11.6 3.4L20 35l-3.4-11.6L5 20l11.6-3.4z' fill='%23183533'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:site_name" content="Kompas Regenerácie">
+<meta property="og:title" content="Pod povrchom">
+<meta property="og:description" content="Sme prepojení ako les. Len sme na to zabudli.">
+<script>
+document.documentElement.classList.add('js');
+// prišiel cez „klesnutie“ z úvodnej stránky: stránka sa otvorí z tmy
+try{ if(sessionStorage.getItem('kompas-pod')){ sessionStorage.removeItem('kompas-pod'); document.documentElement.classList.add('prichod'); } }catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  POD POVRCHOM · tajná podstránka o lese
+  Zdroj textu: Michalovo PDF „Sme prepojení ako les“ (2. 12. 2026), prepísané pre web.
+  Stránka je cesta do hĺbky: každá vrstva má štítok s hĺbkou (data-hlbka), na počítači ich ukazuje aj hĺbkomer vpravo.
+  Štýly a živá vrstva sú spoločné s úvodnou stránkou (assets/kompas.css, assets/kompas.js), časť „POD POVRCHOM“.
+  Zatiaľ len po slovensky.
+-->
+<link rel="stylesheet" href="../assets/kompas.css?v=1777ccd0">
+</head>
+<body class="pod">
+<div class="zavoj" aria-hidden="true"></div>
+<a class="preskoc" href="#obsah">Preskočiť na obsah</a>
+<canvas id="podhubie" class="dych-jas" data-hustota="1.35" aria-hidden="true"></canvas>
+
+<header class="pod-hlavicka" data-ticho>
+  <div class="obal">
+    <a class="logo" href="../" aria-label="Kompas Regenerácie, domov"><img src="../assets/logo-svetle.png?v=2" alt="Kompas Regenerácie" width="705" height="96"></a>
+    <a class="pod-spat" href="../">Späť na povrch</a>
+  </div>
+</header>
+
+<!-- HĹBKOMER · na počítači vpravo, ukazuje, v ktorej vrstve práve ste -->
+<div class="hlbkomer" aria-hidden="true"><span class="hlbkomer__ryska"></span><span class="hlbkomer__text">0 cm</span></div>
+
+<main id="obsah" data-tma>
+
+<!-- ===================== PRAH ===================== -->
+<section class="pod-vrstva pod-prah" data-hlbka="0 cm" aria-labelledby="n-pod">
+  <div class="obal obal--uzky">
+    <p class="stitok">0 cm · Pod povrchom</p>
+    <h1 id="n-pod">Našli ste cestu pod&nbsp;les.</h1>
+    <p class="uvodny">Sem sa dostane len ten, kto sa pozrie bližšie. Poďme spolu kúsok pod zem, tam, kde sa les naozaj spája.</p>
+    <p class="pod-skrol">Pokračujte dole</p>
+  </div>
+</section>
+
+<div class="pas" aria-hidden="true"><span class="uzol dych-jas" style="--x:72%"></span></div>
+
+<!-- ===================== KORENE ===================== -->
+<section class="pod-vrstva" data-hlbka="−10 cm" aria-labelledby="n-korene">
+  <div class="obal obal--uzky" data-rast>
+    <p class="stitok">−10 cm · Korene</p>
+    <h2 id="n-korene">Čo nám hovorí les</h2>
+    <p>Les je zložitý ekosystém. Stromy, korene, pôdne huby a&nbsp;mikroorganizmy sa navzájom ovplyvňujú. Spája ich kolobeh vody, živín a&nbsp;uhlíka.</p>
+    <p>Zvláštny vzťah majú huby a&nbsp;korene. Volá sa mykoríza. Huby pomáhajú stromom získať vodu a&nbsp;minerálne živiny, napríklad fosfor. Stromy im na oplátku dávajú uhlík, ktorý získali fotosyntézou.</p>
+    <p>Niektoré hubové siete prepájajú korene viacerých stromov a&nbsp;za istých okolností cez ne putujú látky. Život v&nbsp;lese stojí na vzťahoch a&nbsp;na výmene.</p>
+  </div>
+</section>
+
+<div class="pas" aria-hidden="true"><span class="uzol dych-jas" style="--x:26%"></span></div>
+
+<!-- ===================== HÝFY ===================== -->
+<section class="pod-vrstva" data-hlbka="−30 cm" aria-labelledby="n-hyfy">
+  <div class="obal obal--uzky" data-rast>
+    <p class="stitok">−30 cm · Hýfy</p>
+    <h2 id="n-hyfy">Čo ešte nevieme</h2>
+    <p>Možno ste počuli o&nbsp;„Wood Wide Web“. O&nbsp;lese, ktorý funguje ako jeden spolupracujúci organizmus, a&nbsp;o&nbsp;starých stromoch, ktoré cielene živia tie mladé.</p>
+    <p>Výskum je opatrnejší. Ako často a&nbsp;v&nbsp;akom rozsahu si stromy cez huby posielajú živiny alebo signály, je zatiaľ otvorená otázka a&nbsp;vedci o&nbsp;tom živo diskutujú.</p>
+    <p>Preto o&nbsp;lese hovoríme s&nbsp;rešpektom a&nbsp;bez prehnaných tvrdení. Je to zložitá sieť vzťahov a&nbsp;nie každé jej vlákno už poznáme. <a href="#zdroje">Zdroje nájdete na&nbsp;konci cesty.</a></p>
+  </div>
+</section>
+
+<div class="pas" aria-hidden="true"><span class="uzol dych-jas" style="--x:64%"></span></div>
+
+<!-- ===================== ČLOVEK ===================== -->
+<section class="pod-vrstva" data-hlbka="−1 m" aria-labelledby="n-clovek">
+  <div class="obal obal--uzky" data-rast>
+    <p class="stitok">−1 m · Človek</p>
+    <h2 id="n-clovek">Čo to znamená pre&nbsp;nás</h2>
+    <p>Naša kultúra často vidí človeka ako samostatnú jednotku, ktorá musí všetko zvládnuť sama. Ja a&nbsp;ostatní. Človek a&nbsp;príroda. Moje potreby a&nbsp;potreby sveta.</p>
+    <p>Živé systémy ukazujú iný pohľad. Aj my žijeme z&nbsp;pôdy, vody, vzduchu a&nbsp;mikroorganizmov, z&nbsp;iných ľudí a&nbsp;zo systémov, ktoré spolu tvoríme. Sme súčasťou prírody.</p>
+    <blockquote class="pod-citat">
+      <p>Možno sme nezabudli, že sme prepojení. Možno sme si vytvorili kultúru, ktorá nás naučila správať sa, akoby sme prepojení neboli.</p>
+    </blockquote>
+  </div>
+</section>
+
+<div class="pas" aria-hidden="true"><span class="uzol dych-jas" style="--x:38%"></span></div>
+
+<!-- ===================== ŠTYRI KORENE ===================== -->
+<section class="pod-vrstva" data-hlbka="−3 m" aria-labelledby="n-styri">
+  <div class="obal" data-rast="skupina">
+    <div class="hlava">
+      <p class="stitok">−3 m · Štyri korene</p>
+      <h2 id="n-styri">Kde sa to dá žiť</h2>
+    </div>
+    <ul class="pod-korene">
+      <li><h3>Zem</h3><p>Obnova pôdy, vody, biodiverzity a&nbsp;vzťahu medzi človekom a&nbsp;krajinou.</p></li>
+      <li><h3>Komunita</h3><p>Dôvera, spolupatričnosť a&nbsp;schopnosť spolupracovať. Ľudia sa podporujú a&nbsp;rešpektujú, v&nbsp;čom sa líšia.</p></li>
+      <li><h3>Vnútro</h3><p>Telo, psychika, vzťahy a&nbsp;prostredie sa navzájom ovplyvňujú. Starostlivosť o&nbsp;seba patrí k&nbsp;starostlivosti o&nbsp;svet okolo.</p></li>
+      <li><h3>Kultúra</h3><p>Cesta od oddelenosti, prehnanej súťaže a&nbsp;izolácie k&nbsp;spolupráci, vzájomnosti a&nbsp;zodpovednosti za celok.</p></li>
+    </ul>
+  </div>
+</section>
+
+<div class="pas pas--vysoky" aria-hidden="true"><span class="uzol dych-jas" style="--x:50%"></span></div>
+
+<!-- ===================== PODLOŽIE · tiché miesto ===================== -->
+<section class="pod-vrstva pod-podlozie" data-hlbka="Podložie" aria-labelledby="n-podlozie">
+  <div class="obal obal--uzky" data-rast>
+    <p class="stitok">Podložie</p>
+    <h2 id="n-podlozie" class="pod-veta">Sme prepojení ako les. Len sme na&nbsp;to zabudli.</h2>
+    <p class="pod-tiche">Naše korene sa stretávajú pod povrchom, aj keď sa naše koruny dotýkajú iného neba.</p>
+  </div>
+</section>
+
+<div class="pas" aria-hidden="true"></div>
+
+<!-- ===================== CESTA SPÄŤ HORE ===================== -->
+<section class="pod-vrstva pod-navrat" data-hlbka="Späť hore" aria-labelledby="n-navrat">
+  <div class="obal obal--uzky" data-rast>
+    <p class="stitok">Cesta späť hore</p>
+    <h2 id="n-navrat">Ste z&nbsp;tých, čo sa pozerajú bližšie</h2>
+    <p>Takých ľudí radi stretávame. Príďte na niektoré z&nbsp;našich podujatí alebo spoznajte komunitu, ktorá spolu tvorí ekodedinu.</p>
+    <div class="tlacidla">
+      <a class="tl tl--hlavne" href="../#pripravujeme">Najbližšie podujatia</a>
+      <a class="tl tl--druhe" href="../#ekodedina">Komunita a&nbsp;ekodedina</a>
+    </div>
+    <p class="pod-tajomstvo">Ak chcete, pošlite odkaz niekomu, kto sa tiež rád pozerá pod povrch.</p>
+  </div>
+</section>
+
+<!-- ===================== ZDROJE ===================== -->
+<section class="pod-zdroje" id="zdroje" aria-labelledby="n-zdroje">
+  <div class="obal obal--uzky">
+    <h2 id="n-zdroje" class="stitok">Pre zvedavých ešte hlbšie</h2>
+    <p>Mykorízne spolužitie húb a&nbsp;rastlín je dobre preskúmané. Opatrnosť treba pri populárnych tvrdeniach o&nbsp;tom, ako často a&nbsp;v&nbsp;akom rozsahu si stromy cez spoločné hubové siete posielajú uhlík, živiny či varovné signály.</p>
+    <ol>
+      <li>Karst, J., Jones, M. D. &amp; Hoeksema, J. D. (2023). Positive citation bias and overinterpreted results lead to misinformation on common mycorrhizal networks in forests. <em>Nature Ecology &amp; Evolution</em>, 7, 501–511. <a href="https://doi.org/10.1038/s41559-023-01986-1" target="_blank" rel="noopener">Článok</a></li>
+      <li>Henriksson, N. et al. (2023). Re-examining the evidence for the mother tree hypothesis – resource sharing among trees via ectomycorrhizal networks. <em>New Phytologist</em>, 239(1), 19–28. <a href="https://doi.org/10.1111/nph.18935" target="_blank" rel="noopener">Článok</a></li>
+      <li>Pena, R. &amp; Tibbett, M. (2024). Mycorrhizal symbiosis and the nitrogen nutrition of forest trees. <em>Applied Microbiology and Biotechnology</em>. <a href="https://doi.org/10.1007/s00253-024-13298-w" target="_blank" rel="noopener">Článok</a></li>
+    </ol>
+    <p>Text je popularizačná úvaha. Les nám v&nbsp;nej slúži ako obraz na premýšľanie o&nbsp;vzťahoch.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="pod-paticka" data-tma>
+  <div class="obal">
+    <p class="semienko no-js-skry">Les, ktorým ste prešli, vyrástol zo semienka <span data-semienko></span>. Nabudúce bude trochu iný.</p>
+    <p><a href="../">Späť na povrch</a></p>
+  </div>
+</footer>
+
+<script src="../assets/kompas.js?v=9cd158ce"></script>
+</body>
+</html>

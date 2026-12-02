@@ -714,3 +714,98 @@ img.osoba__foto{display:block}
 @media (max-width:640px){.fotky-workshop .foto:nth-child(4){grid-column:1/-1;--pomer:16/9}}
 .odcudzenia__zaver{margin-top:clamp(24px,4vw,36px);max-width:52ch;font-family:var(--pismo-nadpis);font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.4}
 .organizator{font-size:.92rem;line-height:1.5;margin:-10px 0 22px;color:var(--salvia-text)}.organizator a{color:var(--les);text-underline-offset:3px}
+
+/* =========================================================
+   KOMPONENT: POD POVRCHOM · tajná cesta pod les
+   Vstup: slovo „les“ v nadpise úvodu a v pätičke (a[data-pod-povrch]).
+   Podstránka: pod-povrchom/index.html (body.pod).
+   ========================================================= */
+
+/* vstup: tenké vlákno pod slovom, dýcha; raz za 20–40 s po ňom prebehne svetielko */
+.vstup-les{position:relative;text-decoration:none;color:inherit;-webkit-text-fill-color:inherit;border-radius:6px;cursor:pointer}
+.vstup-les::before{
+  content:"";position:absolute;left:6%;right:6%;bottom:.04em;height:1.5px;border-radius:2px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(var(--vlakno),0),rgba(var(--vlakno),.95) 22%,rgba(var(--vlakno),.95) 78%,rgba(var(--vlakno),0));
+  animation:dych-jas var(--dych) ease-in-out infinite;animation-delay:var(--dych-posun);--dych-min:.4;
+  transition:left 1.2s var(--krivka),right 1.2s var(--krivka),height 1.2s var(--krivka);
+}
+.vstup-les:hover::before,.vstup-les:focus-visible::before{left:-8%;right:-8%;height:2px}
+.vstup-les::after{
+  content:"";position:absolute;bottom:calc(.04em - 2.5px);left:-10%;width:.45em;height:6px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,240,230,1),rgba(255,156,0,.5) 50%,rgba(255,156,0,0));
+  opacity:0;animation:svetlo-vlakno var(--svetlo,29s) linear infinite;animation-delay:var(--svetlo-start,7s);
+}
+@keyframes svetlo-vlakno{
+  0%{left:-10%;opacity:0}
+  1%{opacity:1}
+  6%{left:92%;opacity:.9}
+  7%,100%{left:92%;opacity:0}
+}
+.paticka .vstup-les{color:inherit}
+.paticka .vstup-les::before{bottom:-.1em;height:1px}
+.paticka .vstup-les::after{display:none}
+
+/* klesnutie: po kliknutí zdola vystúpi zem a stránka sa ponorí */
+.klesnutie{
+  position:fixed;inset:0;z-index:200;pointer-events:none;transform:translateY(105%);
+  background:linear-gradient(to bottom,rgba(36,74,66,0) 0,#244a42 7%,#183533 30%,#0d211f 100%);
+  transition:transform 1.3s cubic-bezier(.5,0,.25,1);
+}
+.klesnutie.ide{transform:translateY(-6%)}
+
+/* podstránka */
+body.pod{background:linear-gradient(to bottom,#21423d 0%,#183533 28%,#122b29 62%,#0b1c1a 100%);color:var(--krem)}
+.pod a{color:inherit}
+.zavoj{display:none}
+.prichod .zavoj{display:block;position:fixed;inset:0;z-index:200;background:#183533;pointer-events:none;animation:zavoj 1.8s ease forwards}
+@keyframes zavoj{0%{opacity:1}100%{opacity:0;visibility:hidden}}
+
+.pod-hlavicka{padding-block:20px;position:relative;z-index:3}
+.pod-hlavicka .obal{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.pod-hlavicka .logo img{height:30px;width:auto}
+@media (max-width:520px){.pod-hlavicka .logo img{height:22px}.pod-spat{font-size:.8rem}}
+.pod-spat{white-space:nowrap;font-size:.86rem;font-weight:600;letter-spacing:.04em;text-decoration:none;opacity:.8}
+.pod-spat::before{content:"↑ "}
+.pod-spat:hover,.pod-spat:focus-visible{opacity:1}
+
+.pod-vrstva{padding-block:clamp(36px,6vw,72px);position:relative}
+.pod .stitok{color:var(--salvia)}
+.pod h2{margin-bottom:24px}
+.pod-vrstva p:not(.stitok){font-size:1.06rem;line-height:1.72}
+.pod-prah{padding-top:clamp(40px,10vh,110px);text-align:left}
+.pod-prah h1{font-size:clamp(2.4rem,6vw,4.2rem);max-width:12ch;margin-bottom:26px;color:var(--broskyna)}
+.pod-skrol{margin-top:36px;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--salvia)}
+.pod-skrol::after{content:"";display:block;width:1px;height:46px;margin:14px 0 0 2px;background:linear-gradient(to bottom,var(--salvia),rgba(142,170,147,0))}
+
+.pod-citat{margin:34px 0 0;padding-left:22px;border-left:1px solid var(--salvia)}
+.pod-citat p{font-family:var(--pismo-nadpis);font-size:clamp(1.25rem,2.4vw,1.6rem)!important;line-height:1.4!important;color:var(--broskyna)}
+
+.pod-korene{list-style:none;margin:0;padding:0;display:grid;gap:clamp(18px,3vw,30px);grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.pod-korene li{border-top:1px solid rgba(142,170,147,.45);padding-top:20px}
+.pod-korene h3{color:var(--broskyna);margin-bottom:10px}
+.pod-korene p{font-size:1rem!important;line-height:1.6!important;margin:0}
+
+.pod-podlozie{text-align:center;padding-block:clamp(70px,14vh,160px)}
+.pod-podlozie .stitok{justify-content:center}
+.pod-veta{font-size:clamp(2rem,5vw,3.4rem);max-width:16ch;margin:0 auto 30px!important;color:var(--broskyna)}
+.pod-tiche{max-width:34ch;margin-inline:auto;color:var(--salvia);font-family:var(--pismo-nadpis);font-size:clamp(1.1rem,2vw,1.35rem)!important}
+
+.pod-navrat .tl--druhe{color:var(--krem)}
+.pod-tajomstvo{margin-top:30px;font-size:.92rem!important;color:var(--salvia)}
+
+.pod-zdroje{padding-block:clamp(36px,6vw,60px) 10px;font-size:.86rem;line-height:1.6;color:rgba(255,251,246,.72)}
+.pod-zdroje .obal{border-top:1px solid rgba(142,170,147,.25);padding-top:30px}
+.pod-zdroje ol{padding-left:1.2em;margin:0 0 1.2em;display:grid;gap:10px;max-width:62ch}
+.pod-paticka{padding-block:30px 46px;font-size:.86rem}
+.pod-paticka .obal{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+
+/* hĺbkomer: len na počítači, vpravo */
+.hlbkomer{display:none}
+@media (min-width:1000px){
+  .js .hlbkomer{display:flex;position:fixed;right:28px;top:30vh;height:40vh;z-index:5;align-items:flex-start;gap:10px;pointer-events:none}
+  .hlbkomer::before{content:"";position:absolute;right:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,rgba(142,170,147,0),rgba(142,170,147,.5) 15%,rgba(142,170,147,.5) 85%,rgba(142,170,147,0))}
+  .hlbkomer__ryska{position:absolute;right:-4px;top:var(--hlbka-y,0%);width:9px;height:1px;background:var(--broskyna);transition:top 1.4s var(--krivka)}
+  .hlbkomer__text{position:absolute;right:16px;top:var(--hlbka-y,0%);transform:translateY(-50%);white-space:nowrap;
+    font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--salvia);transition:top 1.4s var(--krivka)}
+}
+@media (prefers-reduced-motion:reduce){.prichod .zavoj,.klesnutie{display:none}}
