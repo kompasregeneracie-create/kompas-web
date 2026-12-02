@@ -308,7 +308,7 @@ PREKLADY = [
      'For more than ten years he has been changing things outside the lecture halls too. He helped found the initiatives Deti nepočkajú, which stopped an amendment restricting grassroots innovation in schools, Nestrácajme čas, which brought the first climate petition addressed to the government, and the Central European Interfaith Forum.'),
     ('<h3>Komunita, ktorá tvorí ekodedinu</h3>', '<h3>Komunita, která tvoří ekovesnici</h3>', '<h3>The community building the ecovillage</h3>'),
     ('aria-label="Fotka: ', 'aria-label="Fotka: ', 'aria-label="Photo: ', 7),
-    ('<span>Rolu doplníme</span>', '<span>Roli doplníme</span>', '<span>Role to be added</span>', 3),
+    ('<span>Rolu doplníme</span>', '<span>Roli doplníme</span>', '<span>Role to be added</span>', 2),
     ('<h3>S&nbsp;kým spolupracujeme</h3>', '<h3>S&nbsp;kým spolupracujeme</h3>', '<h3>Who we work with</h3>'),
     ('<span>Hlavný hosť konferencie a&nbsp;online večera o&nbsp;ADHD</span>', '<span>Hlavní host konference a&nbsp;online večera o&nbsp;ADHD</span>', '<span>Main guest of the conference and the online evening on ADHD</span>'),
     ('<span>Lektorka kurzu Telo ako kompas</span>', '<span>Lektorka kurzu Tělo jako kompas</span>', '<span>Teacher of the Body as a Compass course</span>'),
