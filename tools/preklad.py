@@ -39,7 +39,7 @@ PREKLADY = [
     ('href="assets/kompas.css', 'href="../assets/kompas.css', 'href="../assets/kompas.css'),
     ('src="assets/kompas.js', 'src="../assets/kompas.js', 'src="../assets/kompas.js'),
     ('<img src="assets/logo', '<img src="../assets/logo', '<img src="../assets/logo', 2),
-    ('src="obrazky/', 'src="../obrazky/', 'src="../obrazky/', 5),
+    ('src="obrazky/', 'src="../obrazky/', 'src="../obrazky/', 6),
     ('srcset="obrazky/', 'srcset="../obrazky/', 'srcset="../obrazky/', 5),
     (', obrazky/', ', ../obrazky/', ', ../obrazky/', 5),
 
@@ -191,8 +191,7 @@ PREKLADY = [
     ('alt="Atmosféra v sále"', 'alt="Atmosféra v sále"', 'alt="The atmosphere in the hall"'),
     ('Ďalšie podujatia, ktoré sme pripravili', 'Další akce, které jsme připravili', 'Other events we have organised'),
     ('aria-label="Ďalšie podujatia"', 'aria-label="Další akce"', 'aria-label="Other events"'),
-    ('aria-label="Premietanie filmu o Stanislavovi Grofovi"', 'aria-label="Promítání filmu o Stanislavu Grofovi"', 'aria-label="Screening of the film about Stanislav Grof"'),
-    ('>Fotka: turné Grof a Civilizácia<', '>Fotka: turné Grof a Civilizace<', '>Photo: the Grof and Civilizace tour<'),
+    ('alt="Premietanie filmu o Stanislavovi Grofovi"', 'alt="Promítání filmu o Stanislavu Grofovi"', 'alt="Screening of the film about Stanislav Grof"'),
     ('<h3>Grof a&nbsp;Civilizácia</h3>', '<h3>Grof a&nbsp;Civilizace</h3>', '<h3>Grof and Civilizace</h3>'),
     ('Turné s&nbsp;filmom o&nbsp;životnom diele Stanislava Grofa a&nbsp;s&nbsp;filmom Civilizácia Petra Horkého a&nbsp;egyptológa Miroslava Bártu. Prednášky a&nbsp;diskusie s&nbsp;tvorcom, spolu okolo 800 ľudí.',
      'Turné s&nbsp;filmem o&nbsp;celoživotním díle Stanislava Grofa a&nbsp;s&nbsp;filmem Civilizace Petra Horkého a&nbsp;egyptologa Miroslava Bárty. Přednášky a&nbsp;diskuse s&nbsp;tvůrcem, celkem kolem 800 lidí.',
