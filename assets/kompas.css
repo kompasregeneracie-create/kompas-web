@@ -615,3 +615,7 @@ h1,h2,h3,.h3{letter-spacing:-.005em}
 .logo img{display:block;height:34px;width:auto}
 .paticka .logo img{height:30px}
 @media (max-width:400px){.logo img{height:29px}}
+
+/* ===== Pôda v úvode: podhubie vyrastie pod textom ===== */
+.poda{position:relative;height:clamp(150px,22vw,250px);margin:clamp(12px,3vw,28px) calc(50% - 50vw) 0;width:100vw;pointer-events:auto;touch-action:pan-y}
+.poda canvas{position:absolute;inset:0;width:100%;height:100%;display:block}

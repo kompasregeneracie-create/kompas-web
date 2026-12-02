@@ -987,3 +987,140 @@
     .catch(function(){});
   chod();
 })();
+
+/* =========================================================
+   KOMPONENT: PÔDA V ÚVODE
+   Pod textom úvodu raz vyrastie podhubie zo stredu do strán (2–3 s),
+   potom už len dýcha v rytme webu a pod prstom jemne uhne.
+   Na uzloch sa rozsvietia teplé bodky. Rastie zo semienka návštevy.
+   ========================================================= */
+(function(){
+  var K = window.Kompas || {};
+  var obal = document.querySelector('.poda');
+  if(!obal) return;
+  var cv = obal.querySelector('canvas'), ctx = cv.getContext('2d');
+  var ticho = !!K.menejPohybu;
+  var nahoda = K.nahoda || function(a){ return function(){ a=(a*16807)%2147483647; return a/2147483647; }; };
+  var W=0,H=0,dpr=1, vlakna=[], uzly=[], start=0, koniec=0, bezi=false, vidno=true, hotove=null;
+  var RYCHLOST=260, KROK=7;
+  var dotyk={x:-999,y:-999,s:0,ciel:0};
+  var vl='142,170,147';
+
+  function farby(){ var c=getComputedStyle(document.documentElement).getPropertyValue('--vlakno'); if(c&&c.trim()) vl=c.trim(); }
+
+  function rast(){
+    var r = nahoda((K.semienko||777)+521);
+    vlakna=[]; uzly=[]; koniec=0;
+    RYCHLOST = Math.max(85, W/4.4);   // hlavné vlákna dorastú k okrajom asi za 2,2 s
+    function vetva(x,y,a,dlzka,hr,t,hlbka,kHrane){
+      var b=[{x:x,y:y,t:t}], i, n=Math.max(2,Math.round(dlzka/KROK));
+      for(i=0;i<n;i++){
+        if(kHrane){ var ciel = kHrane<0 ? Math.PI : 0; var d=ciel-a; while(d>Math.PI)d-=6.283; while(d<-Math.PI)d+=6.283; a+=d*0.06; if(Math.abs(x-(kHrane<0?0:W))<W*.12) a+= (kHrane<0?-1:1)*0.05; }
+        a += (r()-.5)*0.45;
+        x += Math.cos(a)*KROK; y += Math.sin(a)*KROK*0.8;
+        if(y<H*0.14) a += (Math.cos(a)>0?1:-1)*0.12; else if(y>H*0.88) a -= (Math.cos(a)>0?1:-1)*0.12;   // mäkko odbočí od okraja pásu
+        if(y<2||y>H-2) break;
+        t += KROK/RYCHLOST*1000;
+        b.push({x:x,y:y,t:t});
+        if(x<-10||x>W+10) break;
+        if(hlbka<3 && i>3 && r()<0.075){
+          var na = a + (r()<.5?-1:1)*(0.5+r()*0.6);
+          vetva(x,y,na,dlzka*(0.25+r()*0.3),hr*0.62,t,hlbka+1,0);
+          if(r()<0.5) uzly.push({x:x,y:y,t:t+300,f:r()*6.283,per:6+r()*6,v:.7+r()*.6});
+        }
+      }
+      vlakna.push({b:b,hr:hr});
+      if(t>koniec) koniec=t;
+      if(!kHrane && r()<.6) uzly.push({x:x,y:y,t:t+200,f:r()*6.283,per:6+r()*6,v:.6+r()*.5});
+    }
+    var cx=W/2, cy=H*0.42;
+    // hlavné vlákna k obom okrajom (pokračujú do podhubia po stranách webu)
+    [-1,1].forEach(function(st){
+      for(var k=0;k<3;k++){
+        var a = (st<0?Math.PI:0) + (k-1)*0.35*st + (r()-.5)*.2;
+        vetva(cx+(r()-.5)*12, cy+(k-1)*10, a, W*0.75, 2.2-k*0.4, k*140, 0, st);
+      }
+    });
+    // pár koreňov smerom dole
+    for(var k=0;k<4;k++) vetva(cx+(r()-.5)*W*.3, cy, Math.PI/2+(r()-.5)*1.2, H*0.6, 1, 300+k*120, 1, 0);
+    uzly.unshift({x:cx,y:cy,t:200,f:0,per:9,v:1.15});
+  }
+
+  function ohyb(p){
+    if(dotyk.s<0.01) return p;
+    var dx=p.x-dotyk.x, dy=p.y-dotyk.y, d2=dx*dx+dy*dy, R=110;
+    if(d2>R*R) return p;
+    var d=Math.sqrt(d2)||1, k=(1-d/R)*18*dotyk.s;
+    return {x:p.x+dx/d*k, y:p.y+dy/d*k*0.6};
+  }
+  function kresliVlakna(g, cas, sOhybom){
+    g.lineCap='round'; g.lineJoin='round';
+    for(var i=0;i<vlakna.length;i++){
+      var v=vlakna[i], b=v.b; if(b[0].t>cas) continue;
+      g.strokeStyle='rgba('+vl+','+Math.min(.85,.35+v.hr*.22)+')';
+      g.lineWidth=Math.max(.6,v.hr*.75);
+      g.beginPath(); var p=sOhybom?ohyb(b[0]):b[0]; g.moveTo(p.x,p.y);
+      for(var j=1;j<b.length;j++){
+        var q=b[j];
+        if(q.t>cas){ var pr=b[j-1], f=(cas-pr.t)/(q.t-pr.t); g.lineTo(pr.x+(q.x-pr.x)*f, pr.y+(q.y-pr.y)*f); break; }
+        p=sOhybom?ohyb(q):q; g.lineTo(p.x,p.y);
+      }
+      g.stroke();
+    }
+  }
+  var ziara=null;
+  function pripravZiaru(){
+    ziara=document.createElement('canvas'); ziara.width=ziara.height=64;
+    var z=ziara.getContext('2d'), gr=z.createRadialGradient(32,32,0,32,32,32);
+    gr.addColorStop(0,'rgba(255,236,200,1)'); gr.addColorStop(.14,'rgba(255,180,80,.85)');
+    gr.addColorStop(.45,'rgba(255,156,0,.18)'); gr.addColorStop(1,'rgba(255,156,0,0)');
+    z.fillStyle=gr; z.fillRect(0,0,64,64);
+  }
+  function kresliUzly(cas, t){
+    var vel=Math.max(14,Math.min(26,W/40));
+    for(var i=0;i<uzly.length;i++){
+      var u=uzly[i]; if(u.t>cas) continue;
+      var k=Math.min(1,(cas-u.t)/1500), a=ticho?.7:.5+.3*Math.sin(t*6.283/u.per+u.f);
+      var p=ohyb(u);
+      ctx.globalAlpha=a*k*k; var s=vel*u.v; ctx.drawImage(ziara,p.x-s/2,p.y-s/2,s,s);
+    }
+    ctx.globalAlpha=1;
+  }
+  function zapec(){
+    hotove=document.createElement('canvas'); hotove.width=W*dpr; hotove.height=H*dpr;
+    var g=hotove.getContext('2d'); g.scale(dpr,dpr); kresliVlakna(g,1e12,false);
+  }
+  function snimka(teraz){
+    if(!W){ bezi=false; return; }
+    var cas = ticho ? 1e12 : teraz-start, t=teraz/1000;
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var dych = ticho ? 1 : .82+.18*(0.5+0.5*Math.sin(t*Math.PI/5));
+    if(dotyk.ciel===0) dotyk.s*=0.94; else dotyk.s+=(1-dotyk.s)*0.15;
+    ctx.globalAlpha=dych;
+    if(cas>koniec && dotyk.s<0.01){ if(!hotove) zapec(); ctx.drawImage(hotove,0,0,W,H); }
+    else kresliVlakna(ctx,cas,true);
+    ctx.globalAlpha=1;
+    kresliUzly(cas,t);
+    if(bezi && !ticho && vidno && !document.hidden) requestAnimationFrame(snimka); else bezi=false;
+  }
+  function chod(){ if(!bezi && vidno && !document.hidden){ bezi=true; requestAnimationFrame(snimka); } }
+  function rozmer(){
+    var r=obal.getBoundingClientRect(); if(!r.width) return;
+    var noveW=Math.round(r.width), noveH=Math.round(r.height);
+    if(noveW===W && noveH===H) return;
+    W=noveW; H=noveH; dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=W*dpr; cv.height=H*dpr; farby(); rast(); hotove=null;
+    if(!start) start=performance.now();
+    if(!ziara) pripravZiaru();
+    if(ticho) requestAnimationFrame(snimka); else chod();
+  }
+  if(window.ResizeObserver) new ResizeObserver(rozmer).observe(obal); else { rozmer(); window.addEventListener('resize',rozmer); }
+  if(window.IntersectionObserver) new IntersectionObserver(function(e){ vidno=e[0].isIntersecting; chod(); }).observe(obal);
+  document.addEventListener('visibilitychange', chod);
+  if(!ticho){
+    var pohyb=function(e){ var r=obal.getBoundingClientRect(); dotyk.x=e.clientX-r.left; dotyk.y=e.clientY-r.top; dotyk.ciel=1; chod(); };
+    obal.addEventListener('pointermove',pohyb); obal.addEventListener('pointerdown',pohyb);
+    obal.addEventListener('pointerleave',function(){ dotyk.ciel=0; });
+    obal.addEventListener('pointerup',function(e){ if(e.pointerType!=='mouse') dotyk.ciel=0; });
+  }
+})();
