@@ -617,5 +617,6 @@ h1,h2,h3,.h3{letter-spacing:-.005em}
 @media (max-width:400px){.logo img{height:29px}}
 
 /* ===== Pôda v úvode: podhubie vyrastie pod textom ===== */
-.poda{position:relative;height:clamp(150px,22vw,250px);margin:clamp(12px,3vw,28px) calc(50% - 50vw) 0;width:100vw;pointer-events:auto;touch-action:pan-y}
+.poda{position:relative;height:clamp(120px,18vw,230px);margin:clamp(4px,1.5vw,16px) calc(50% - 50vw) clamp(4px,1.5vw,12px);width:100vw;pointer-events:auto;touch-action:pan-y}
 .poda canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.poda+.tlacidla{margin-top:6px}
