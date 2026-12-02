@@ -821,3 +821,7 @@ body.pod{background:linear-gradient(to bottom,#21423d 0%,#183533 28%,#122b29 62%
 .zdroj h4 a{color:inherit;text-decoration-color:var(--salvia);text-underline-offset:3px}
 .zdroj__ikona{width:52px;height:52px;color:var(--les)}
 .zdroje__veta{margin-top:16px;max-width:62ch;color:var(--salvia-text)}
+.osoba--prazdna{background:transparent!important;border:1.5px dashed var(--salvia-hlbsia)}
+.osoba--prazdna .osoba__foto{background:var(--salvia-jemna)!important}
+.osoba--prazdna strong{display:block;height:.9em;width:45%;background:var(--salvia-jemna);border-radius:4px}
+.osoba--prazdna>span:last-child{display:block;height:.8em;width:75%;background:var(--salvia-jemna);border-radius:4px;margin-top:6px}
