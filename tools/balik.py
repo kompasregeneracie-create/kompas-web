@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Zabalí web na nahratie na hosting: kompas-novy-web.zip (index.html, cz, en, gabor-qa, komunita, pod-povrchom, assets).
+Zabalí web na nahratie na hosting: kompas-novy-web.zip (index.html, cz, en, gabor-qa, komunita, pod-povrchom, obrazky, assets).
 
   python3 tools/balik.py            # s písmom Blazeface (len ak je overená webová licencia)
   python3 tools/balik.py fraunces   # bez Blazeface, nadpisy v náhradnom písme Fraunces
@@ -23,7 +23,7 @@ def css():
     return s
 
 with zipfile.ZipFile(CIEL, 'w', zipfile.ZIP_DEFLATED) as z:
-    for priecinok in ('', 'cz', 'en', 'gabor-qa', 'komunita', 'pod-povrchom', 'assets'):
+    for priecinok in ('', 'cz', 'en', 'gabor-qa', 'komunita', 'pod-povrchom', 'obrazky', 'assets'):
         koren_p = os.path.join(KOREN, priecinok)
         for kde, podpriecinky, subory in os.walk(koren_p):
             if priecinok == '': podpriecinky[:] = []      # z koreňa len index.html
