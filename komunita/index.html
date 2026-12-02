@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komunita a ekodedina · Kompas Regenerácie</title>
+<meta name="description" content="Tvoríme ekodedinu a otvorený návod, ako komunitu založiť a udržať pri živote. Pridajte sa na úvodný call.">
+<link rel="canonical" href="https://kompasregeneracie.sk/komunita/">
+<meta name="theme-color" content="#fffbf6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18.5' fill='%23fffbf6' stroke='%23183533' stroke-width='1.5'/%3E%3Cpath d='M20 5l3.4 11.6L35 20l-11.6 3.4L20 35l-3.4-11.6L5 20l11.6-3.4z' fill='%23183533'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:site_name" content="Kompas Regenerácie">
+<meta property="og:url" content="https://kompasregeneracie.sk/komunita/">
+<meta property="og:title" content="Tvoríme ekodedinu · Kompas Regenerácie">
+<meta property="og:description" content="Miesto, kde sa dá žiť v súlade so sebou, s druhými aj s prírodou.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  PODSTRÁNKA KOMUNITA A EKODEDINA · zatiaľ len SK, náhľad na schválenie.
+  Štýly a živá vrstva sú spoločné s úvodnou stránkou (sekcia PODSTRÁNKA KOMUNITA v kompas.css).
+-->
+<link rel="stylesheet" href="../assets/kompas.css?v=abf372b7">
+</head>
+<body class="stranka-podujatia stranka-komunity">
+<div class="pasik-hore" aria-hidden="true"></div>
+<a class="preskoc" href="#obsah">Preskočiť na obsah</a>
+<canvas id="podhubie" class="dych-jas" aria-hidden="true"></canvas>
+
+<header class="hlavicka" data-ticho>
+  <div class="obal">
+    <a class="logo" href="../" aria-label="Kompas Regenerácie, domov"><img src="../assets/logo.png?v=2" alt="Kompas Regenerácie" width="705" height="96"></a>
+    <div class="hlavicka__prava">
+      <nav class="menu" aria-label="Hlavné menu">
+        <a href="../#co-robime">Čo robíme</a>
+        <a href="../#pripravujeme">Podujatia</a>
+        <a href="./" aria-current="page">Ekodedina</a>
+        <a href="../#ludia">O nás</a>
+        <a class="menu__hlavny" href="../#spojme-sa">Kontakt</a>
+      </nav>
+      
+      <a class="tl tl--hlavne tl--male hlavicka__cta" href="#zapojte-sa">Pridať sa</a>
+      <button class="menu-tl" type="button" aria-expanded="false" aria-controls="mobilne-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobilne-menu" id="mobilne-menu" hidden>
+    <nav aria-label="Hlavné menu">
+      <a href="../#co-robime">Čo robíme</a>
+      <a href="../#pripravujeme">Podujatia</a>
+      <a href="./" aria-current="page">Ekodedina</a>
+      <a href="../#ludia">O nás</a>
+      <a href="../#spojme-sa">Kontakt</a>
+    </nav>
+    <a class="tl tl--hlavne" href="#zapojte-sa">Pridať sa</a>
+  </div>
+</header>
+
+<main id="obsah">
+
+<!-- ===================== ÚVOD ===================== -->
+<section class="podujatie-uvod" data-ticho aria-labelledby="n-komunita">
+  <div class="obal obal--uzky podujatie-uvod__text">
+    <p class="stitok">Komunita a&nbsp;ekodedina</p>
+    <h1 id="n-komunita">Tvoríme ekodedinu</h1>
+    <p class="podujatie-uvod__podnadpis">Miesto, kde sa dá žiť v&nbsp;súlade so sebou, s&nbsp;druhými aj s&nbsp;prírodou.</p>
+    <p class="uvodny podujatie-uvod__veta">Od mája 2026 sa naša skupina stretáva každé dva týždne. Spolu píšeme návod, ako komunitu založiť a&nbsp;udržať pri živote, a&nbsp;hľadáme pozemok.</p>
+    <div class="tlacidla">
+      <a class="tl tl--hlavne" href="#zapojte-sa">Prihlásiť sa na úvodný call</a>
+      <a class="tl tl--druhe" href="#blueprint">Nahliadnuť do blueprintu</a>
+    </div>
+  </div>
+</section>
+
+<div class="pas" aria-hidden="true"><span class="uzol dych-jas" style="--x:62%"></span></div>
+
+<!-- ===================== PREČO ===================== -->
+<section class="sekcia" id="preco" aria-labelledby="n-preco">
+  <div class="obal">
+    <div class="hlava" data-rast>
+      <p class="stitok">Prečo to robíme</p>
+      <h2 id="n-preco">Pod mnohým, čo nás trápi, je odcudzenie.</h2>
+      <p class="uvodny">Gabor Maté hovorí o&nbsp;štyroch odcudzeniach. Ekodedina odpovedá na každé z&nbsp;nich.</p>
+    </div>
+    <ul class="mriezka odcudzenia" data-rast="skupina">
+      <li class="karta"><p class="stitok">Od prírody</p><h3>Príroda</h3><p>Život pri pôde, permakultúra, domy z&nbsp;prírodných materiálov.</p></li>
+      <li class="karta karta--salvia"><p class="stitok">Od druhých</p><h3>Ľudia</h3><p>Susedia, ktorí sa poznajú. Deti, rodičia a&nbsp;starší na jednom mieste.</p></li>
+      <li class="karta karta--hlbsia"><p class="stitok">Od zmysluplnej práce</p><h3>Práca</h3><p>Práca, ktorej výsledok vidíte: farma, remeslá, vzdelávanie, lokálna ekonomika.</p></li>
+      <li class="karta karta--broskyna"><p class="stitok">Od seba</p><h3>Ja</h3><p>Pomalší rytmus a&nbsp;priestor znovu počuť sám seba.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SEN ===================== -->
+<section class="sekcia tma" id="sen" data-tma aria-labelledby="n-sen">
+  <div class="obal">
+    <div class="hlava" data-rast>
+      <p class="stitok">Náš sen</p>
+      <h2 id="n-sen">Z&nbsp;jedného semienka slnečnice vyrastie viac ako tisíc nových.</h2>
+      <p class="uvodny">Príroda tvorí s&nbsp;prebytkom. Snívame o&nbsp;tom, že aj človek môže byť pre svet plusom: pre seba, pre ľudí okolo seba aj pre prírodu. Preto tvoríme sebestačnú bunku spoločnosti.</p>
+    </div>
+    <ul class="trojica sebestacnost" data-rast="skupina">
+      <li><h3>Jedlo</h3><p>Pestujeme regeneratívne a&nbsp;permakultúrne. Pôda je po každej sezóne bohatšia a&nbsp;prírody okolo nás pribúda.</p></li>
+      <li><h3>Energia</h3><p>Celá dedina čo najviac off-grid. Vlastná obnoviteľná energia a&nbsp;úsporné domy z&nbsp;prírodných materiálov.</p></li>
+      <li><h3>Peniaze</h3><p>Komunita má vlastné podnikanie: farmu, remeslá, vzdelávanie a&nbsp;služby pre okolie.</p></li>
+    </ul>
+    <p class="sen__dalej" data-rast>Našu ekodedinu staviame ako živý model. Popri nej tvoríme otvorený návod, vzdelávanie a&nbsp;sieť partnerov, aby mohli vznikať ďalšie dediny aj komunity v&nbsp;mestách.</p>
+  </div>
+</section>
+
+<!-- ===================== PRÍBEH A CESTA ===================== -->
+<section class="sekcia" id="cesta" aria-labelledby="n-cesta">
+  <div class="obal">
+    <div class="hlava" data-rast>
+      <p class="stitok">Kde sme</p>
+      <h2 id="n-cesta">Ako to vzniklo a&nbsp;kam ideme</h2>
+    </div>
+    <div class="dvojica" data-rast="skupina">
+      <div>
+        <p class="uvodny">Túto víziu viacerí nosíme skoro desať rokov, od založenia spolku Kruh Zeme. Projekt povstal z&nbsp;popola, keď Michala kontaktovala Frederika a&nbsp;spolu sa do toho znova pustili.</p>
+        <p>Dva mesiace sme projekt pripravovali a&nbsp;15.&nbsp;mája 2026 sme urobili prvý verejný workshop. Na ňom vznikla skupina, ktorá sa odvtedy nerozišla. Dnes ju drží stabilné jadro dvanástich ľudí, s&nbsp;ktorými kráčajú aj ich partneri.</p>
+      </div>
+      <blockquote class="clen">
+        <p class="citat">„Konečne tu niekto realizuje sen, ktorý mám už dlho.“</p>
+        <footer>Matej, člen skupiny</footer>
+      </blockquote>
+    </div>
+
+    <!-- CESTA · aktuálnu fázu prepnúť číslom v data-faza (1 až 5). Horizonty sú z prezentácie (nov 2026). -->
+    <ol class="cesta" data-faza="2" data-rast="skupina" aria-label="Cesta k ekodedine po fázach">
+      <li><span class="cesta__uzol" aria-hidden="true"></span><strong>Základ skupiny</strong><span>Od mája 2026: workshop, skupina a&nbsp;prvé kapitoly blueprintu.</span></li>
+      <li><span class="cesta__uzol" aria-hidden="true"></span><span class="cesta__tu">Tu sme</span><strong>Blueprint a&nbsp;vzdelávanie</strong><span>Zima 2026/27: dopisujeme návod a&nbsp;pripravujeme vzdelávanie na jar 2027.</span></li>
+      <li><span class="cesta__uzol" aria-hidden="true"></span><strong>Pozemok</strong><span>Do roka: kúpa pozemku podľa kritérií z&nbsp;blueprintu. Financujú ho členovia cez úvery a&nbsp;podiely.</span></li>
+      <li><span class="cesta__uzol" aria-hidden="true"></span><strong>Prvé stavby</strong><span>Do dvoch rokov: domy, spoločná budova, spracovanie potravín, jazero, sauna a&nbsp;zázemie pre zvieratá.</span></li>
+      <li><span class="cesta__uzol" aria-hidden="true"></span><strong>Dedina sa otvára</strong><span>Do troch rokov: verejné akcie a&nbsp;retreaty, centrum adaptácie na klimatickú zmenu a&nbsp;Stodola vecí pre okolie.</span></li>
+    </ol>
+  </div>
+</section>
+
+<div class="pas" aria-hidden="true"><span class="uzol dych-jas" style="--x:28%"></span></div>
+
+<!-- ===================== BLUEPRINT ===================== -->
+<section class="sekcia" id="blueprint" aria-labelledby="n-blueprint">
+  <div class="obal">
+    <div class="hlava" data-rast>
+      <p class="stitok">Komunitný blueprint</p>
+      <h2 id="n-blueprint">Návod od A&nbsp;po Z, ako komunitu založiť a&nbsp;udržať pri živote</h2>
+      <p class="uvodny">Podľa knihy Creating a&nbsp;Life Together uspeje len asi desatina zakladajúcich komunít. Väčšina sa rozpadne na tých istých veciach: rozhodovanie, vzťahy, vlastníctvo, pozemok a&nbsp;peniaze. Preto riešime pravidlá, peniaze a&nbsp;vzťahy skôr, než sa začne stavať.</p>
+      <p>Každú tému vedie jeden člen a&nbsp;druhý ju oponuje. Blueprint bude otvorený, aby podľa neho mohli vznikať ďalšie ekodediny.</p>
+    </div>
+
+    <div class="dvojica kapitoly-stav" data-rast="skupina">
+      <div>
+        <h3>Hotové kapitoly</h3>
+        <ul class="temy">
+          <li>Kritériá pozemku</li>
+          <li>Právna forma</li>
+          <li>Rozhodovací model</li>
+          <li>Ekonomika</li>
+          <li>Vzťahy v&nbsp;komunite</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Pripravujeme</h3>
+        <ul class="temy temy--jemne">
+          <li>Vízia</li>
+          <li>Prijímanie členov</li>
+          <li>Architektúra s&nbsp;čo najmenšou hypotékou</li>
+          <li>Sebestačnosť</li>
+          <li>Biznis komunity</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="nahliadnite" data-rast>Nahliadnite do niekoľkých kapitol</h3>
+    <div class="mriezka mriezka--2 kapitoly" data-rast="skupina">
+
+      <!-- KAPITOLA · Kritériá výberu pozemku (pracovná pomôcka v1.2) -->
+      <article class="karta">
+        <p class="stitok">Pozemok</p>
+        <h3>Ako vybrať pozemok</h3>
+        <p>Každý pozemok najprv preveríme od stola a&nbsp;až potom ideme na obhliadku. Bez týchto vecí nemá zmysel pokračovať:</p>
+        <ul class="zoznam">
+          <li>preukázateľná voda pre ľudí, zvieratá aj závlahy</li>
+          <li>územný plán, ktorý umožní stavať</li>
+          <li>mimo záplav, zosuvov a&nbsp;znečistenia</li>
+          <li>celoročný prístup a&nbsp;celistvá výmera</li>
+          <li>časť pôdy vhodná na pestovanie, časť na stavbu</li>
+          <li>vyjasnené vlastníctvo</li>
+        </ul>
+        <p>Pomáha nám verejný kód BPEJ. Zo siedmich číslic vyčítame klímu, typ pôdy, svah, kamenistosť aj zrnitosť ešte pred obhliadkou. Dobrým kandidátom je napríklad bývalý statok, ktorý sa dá obnoviť ako spoločná budova.</p>
+        <a class="odkaz" href="#zapojte-sa">Poslať tip na pozemok</a>
+      </article>
+
+      <!-- KAPITOLA · Ako sa vyznať v stavebných systémoch a materiáloch -->
+      <article class="karta">
+        <p class="stitok">Stavanie</p>
+        <h3>Ako sa vyznať v&nbsp;stavebných materiáloch</h3>
+        <p>Dom nás má chrániť pred zimou aj letným teplom a&nbsp;zároveň byť zdravý na bývanie. Porovnávame drevostavby, slamu, hlinu, konopný betón aj prefabrikované panely.</p>
+        <table class="tabulka">
+          <caption>Dom 70&nbsp;m² so základmi, oknami a&nbsp;inštaláciami</caption>
+          <thead><tr><th scope="col"></th><th scope="col">Svojpomocne</th><th scope="col">Na kľúč</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Slamený dom</th><td>40–70&nbsp;tis.&nbsp;€</td><td>100–140&nbsp;tis.&nbsp;€</td></tr>
+            <tr><th scope="row">Prefabrikované panely</th><td>50–85&nbsp;tis.&nbsp;€</td><td>120–160&nbsp;tis.&nbsp;€</td></tr>
+          </tbody>
+        </table>
+        <p>Kde sa dá ušetriť: rozumný návrh priestoru, bytovka, ktorá vyjde o&nbsp;15 až 30&nbsp;% lacnejšie, lokálne a&nbsp;recyklované materiály a&nbsp;spoločné stavanie na workshopoch. To je navyše rýchlejšie a&nbsp;zábavnejšie.</p>
+      </article>
+
+      <!-- KAPITOLA · Governance manuál, rozhodovacie modely (v1.0, september 2026) -->
+      <article class="karta karta--salvia">
+        <p class="stitok">Rozhodovanie</p>
+        <h3>Ako sa spolu rozhodujeme</h3>
+        <p>Žiadny model rozhodovania nefunguje rovnako dobre na všetko. Preto máme sedem nástrojov a&nbsp;jasné pravidlá, kedy ktorý použiť:</p>
+        <ul class="zoznam">
+          <li>hodnoty a&nbsp;stanovy: konsenzus</li>
+          <li>bežná prevádzka v&nbsp;tímoch: konsent a&nbsp;sociokratické kruhy</li>
+          <li>jasne vymedzené oblasti: delegovanie s&nbsp;mandátom</li>
+          <li>obsadenie rolí: voľby bez kandidatúry</li>
+          <li>keď sa zhoda nedá nájsť: hlasovanie</li>
+          <li>krízová situácia: núdzové rozhodnutie so spätnou kontrolou</li>
+        </ul>
+        <p>Pravidlá o&nbsp;tom, ako sa rozhodujeme, si dohodneme skôr, ako ich budeme potrebovať.</p>
+      </article>
+
+      <!-- KAPITOLA · Komunikačný manuál komunity (v1.0) -->
+      <article class="karta karta--salvia">
+        <p class="stitok">Vzťahy</p>
+        <h3>Ako spolu hovoríme a&nbsp;riešime konflikty</h3>
+        <p>Konflikt je prirodzený, lebo ľudia majú rôzne potreby a&nbsp;očakávania. Nevyriešený ničí dôveru, vyriešený ju často prehĺbi. Niekoľko našich dohôd:</p>
+        <ul class="zoznam">
+          <li>hovoríme s&nbsp;dotknutým, nie o&nbsp;ňom</li>
+          <li>kritiku hovoríme súkromne, ocenenie verejne</li>
+          <li>napätie ošetríme skoro, kým je malé</li>
+          <li>citlivé veci neriešime v&nbsp;chate</li>
+        </ul>
+        <p>Náš spoločný jazyk pre náročné rozhovory je nenásilná komunikácia: pozorovanie, pocit, potreba a&nbsp;prosba.</p>
+      </article>
+
+      <!-- KAPITOLA · Energia, voda a odpady v ekoosade (Milan, nov 2026). Lokalitu z výpočtov zámerne neuvádzame. -->
+      <article class="karta karta--siroka">
+        <p class="stitok">Off-grid</p>
+        <h3>Energia, voda a&nbsp;odpady</h3>
+        <p>Chceme žiť bez pripojenia na elektrickú sieť, vodovod a&nbsp;kanalizáciu. Na to nestačí kúpiť fotovoltiku a&nbsp;batériu. Potrebujeme malú elektráreň, vodáreň a&nbsp;čistiareň a&nbsp;pravidlá, ako ich spolu používať. Celé sa to navrhuje na december, keď je slnka najmenej.</p>
+        <ul class="zoznam">
+          <li>panely a&nbsp;batérie, v&nbsp;tmavé dni dohodnutý úsporný režim</li>
+          <li>kotol na drevo ako najlacnejšia zimná batéria</li>
+          <li>dažďová voda zo striech a&nbsp;koreňová čistiareň, ktorá nepotrebuje elektrinu</li>
+          <li>suché toalety, moč a&nbsp;kompost ako hnojivo pre sad a&nbsp;záhrady</li>
+          <li>o&nbsp;80 až 85&nbsp;% menej odpadu, ako vyprodukuje priemerný Slovák</li>
+        </ul>
+        <p>Letný prebytok energie využijeme na elektroautá, spracovanie potravín, sušenie dreva aj komunitnú saunu.</p>
+      </article>
+    </div>
+
+    <!-- NÁSTROJ · kalkulačka potravinovej sebestačnosti (Milan, verzia 4) -->
+    <div class="karta karta--tmava nastroj" data-rast>
+      <div>
+        <p class="stitok">Vyskúšajte si</p>
+        <h3>Kalkulačka potravinovej sebestačnosti</h3>
+        <p>Koľko pôdy potrebuje komunita, aby sa uživila? Zadajte počet ľudí, ich stravu a&nbsp;lokalitu a&nbsp;kalkulačka vám ukáže plochu aj prácu pri zvieratách. Výpočet beží vo vašom prehliadači a&nbsp;nič sa nikam neodosiela.</p>
+      </div>
+      <a class="tl tl--hlavne" href="kalkulacka/">Otvoriť kalkulačku</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRE OKOLIE ===================== -->
+<section class="sekcia" id="okolie" aria-labelledby="n-okolie">
+  <div class="obal">
+    <div class="hlava" data-rast>
+      <p class="stitok">Pre okolie</p>
+      <h2 id="n-okolie">Ekodedina bude slúžiť aj ľuďom okolo.</h2>
+    </div>
+    <ul class="mriezka" data-rast="skupina">
+      <li class="karta"><h3>Centrum adaptácie na klimatickú zmenu</h3><p>Klimatológ Jozef Pecho nám zmapoval vývoj sucha a&nbsp;podzemných vôd na najbližších 20 rokov. Ekodedina bude miestom, kde sa okolie naučí na zmenu pripraviť.</p></li>
+      <li class="karta"><h3>Stodola vecí</h3><p>Požičovňa strojov a&nbsp;reuse. Traktor a&nbsp;väčšie stroje, ktoré domácnosť potrebuje pár dní v&nbsp;roku, si požičajú ľudia, obce aj komunity z&nbsp;okolia.</p></li>
+      <li class="karta"><h3>Bývanie, ktoré si ľudia môžu dovoliť</h3><p>Byty sú drahé najmä pre maržu developera. Komunita, ktorá stavia so sieťou overených prírodných staviteľov, si túto maržu nechá pre seba.</p></li>
+      <li class="karta"><h3>Vzdelávanie pre každého</h3><p>Z&nbsp;kapitol blueprintu vznikajú moduly vzdelávania, ktoré spúšťame na jar 2027. Prísť môžete, aj keď do ekodediny nepôjdete.</p></li>
+    </ul>
+    <ul class="temy moduly" data-rast aria-label="Moduly vzdelávania, napríklad">
+      <li>Regeneratívne poľnohospodárstvo</li>
+      <li>Prírodné staviteľstvo</li>
+      <li>Permakultúra</li>
+      <li>Off-grid stavby</li>
+      <li>Stavebné materiály</li>
+      <li>Adaptácia na klimatickú zmenu</li>
+      <li>Rozhodovanie v&nbsp;skupine</li>
+      <li>Vzťahy a&nbsp;konflikty</li>
+      <li>Komunitná ekonomika</li>
+      <li>Vlastníctvo a&nbsp;právna forma</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== POSÁDKA ===================== -->
+<section class="sekcia" id="posadka" aria-labelledby="n-posadka">
+  <div class="obal">
+    <div class="hlava" data-rast>
+      <p class="stitok">Kto projekt vedie</p>
+      <h2 id="n-posadka">Posádka</h2>
+      <p class="uvodny">Ekodedinu vedieme traja. Okolo nás je stabilné jadro dvanástich ľudí a&nbsp;ich partneri.</p>
+    </div>
+    <ul class="osoby" data-rast="skupina">
+      <li><img class="osoba__foto" src="../obrazky/michal-540.jpg" alt="" width="56" height="56" loading="lazy"><strong>Michal</strong><span>Navigátor posádky. Drží smer a&nbsp;víziu, kam spolu ideme.</span></li>
+      <li><span class="osoba__foto" role="img" aria-label="Fotka: Frederika"></span><strong>Frederika</strong><span>Duša posádky. Posiela linky na cally a&nbsp;stráži, aby nikto nevypadol z&nbsp;paluby.</span></li>
+      <li><span class="osoba__foto" role="img" aria-label="Fotka: Milan"></span><strong>Milan</strong><span>Lodný kartograf. Pripravil väčšinu prezentácií k&nbsp;témam aj pozemkovú a&nbsp;potravinovú kalkulačku.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== ZAPOJTE SA ===================== -->
+<section class="sekcia tma spojme" id="zapojte-sa" data-tma aria-labelledby="n-zapojte">
+  <div class="obal dvojica">
+    <div data-rast>
+      <p class="stitok">Zapojte sa</p>
+      <h2 id="n-zapojte">Ako sa pridať</h2>
+      <ol class="program kroky-pridania">
+        <li><span class="program__cas">1 · Úvodný call</span><span>Raz za mesiac. Spoznáte nás, dozviete sa, ako projekt funguje, a&nbsp;až potom sa rozhodnete.</span></li>
+        <li><span class="program__cas">2 · Zavoláme si</span><span>Pošleme vám prezentáciu a&nbsp;nahrávky z&nbsp;minulých stretnutí.</span></li>
+        <li><span class="program__cas">3 · Komunitný call</span><span>Každý druhý štvrtok od 18:00 do 19:30. Tému si vopred prečítate.</span></li>
+        <li><span class="program__cas">4 · Hodina týždenne</span><span>Toľko približne daruje projektu každý člen. Raz za dva až tri mesiace si vezmete na starosť jednu tému.</span></li>
+      </ol>
+      <div class="tlacidla">
+        <a class="tl tl--hlavne" href="mailto:michal@kompasregeneracie.sk?subject=%C3%9Avodn%C3%BD%20call%20ekodediny">Prihlásiť sa na úvodný call</a>
+      </div>
+    </div>
+    <div data-rast>
+      <h3>Pomôcť môžete aj inak</h3>
+      <ul class="program">
+        <li><span class="program__cas">Pošlite tip na pozemok</span><span>Poznáte statok alebo pozemok, ktorý by mohol sedieť?</span></li>
+        <li><span class="program__cas">Venujte nám mentorský deň</span><span>Prejdite s&nbsp;nami projekt a&nbsp;pomôžte nám vyhnúť sa chybám, ktoré už poznáte.</span></li>
+        <li><span class="program__cas">Prepojte nás s&nbsp;firmami</span><span>Zo stavebníctva a&nbsp;príbuzných odborov, ktoré by chceli byť v&nbsp;sieti partnerov.</span></li>
+        <li><span class="program__cas">Podporte nás darom</span><span>Dar pre Kruh Zeme, o.z. pôjde na platené hodiny manažérskeho tímu a&nbsp;spustenie vzdelávania na jar.</span></li>
+      </ul>
+      <!-- DAR: doplniť číslo účtu alebo platobný odkaz (D3) -->
+      <p class="paticka__kontakt"><a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a> · <a href="tel:+421911830903">0911&nbsp;830&nbsp;903</a></p>
+    </div>
+  </div>
+
+  <footer class="paticka">
+    <div class="obal">
+      <a class="logo" href="../"><img src="../assets/logo-svetle.png?v=2" alt="Kompas Regenerácie" width="705" height="96"></a>
+      <p class="tagline">Smerom k&nbsp;regeneratívnej budúcnosti a&nbsp;vnútornej rovnováhe.</p>
+      <p class="semienko no-js-skry">Podhubie na tejto stránke vyrastie pri každej návšteve trochu inak, ako v&nbsp;lese.</p>
+      <!-- PRÁVNY SUBJEKT: sídlo podľa registra (Zvolen) -->
+      <p class="paticka__kontakt"><a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a> · <a href="tel:+421911830903">0911&nbsp;830&nbsp;903</a></p>
+      <p class="paticka__subjekt">Kompas Regenerácie je projekt občianskeho združenia Kruh Zeme, IČO 53772270, J.&nbsp;Bánika 1990/14, 960&nbsp;01 Zvolen.</p>
+      <p class="paticka__hranice">Naše podujatia, kurzy a&nbsp;komunita sú priestor na inšpiráciu, učenie a&nbsp;stretnutia. Nie sú terapiou ani náhradou odbornej pomoci. Ak prežívate náročné obdobie, obráťte sa na psychológa alebo lekára. V&nbsp;kríze volajte Linku dôvery Nezábudka <a href="tel:0800800566">0800&nbsp;800&nbsp;566</a> (nonstop).</p>
+    </div>
+    <!-- ODKAZY NA STARÝ WEB · podstránky, ktoré zatiaľ bežia na WordPresse -->
+    <div class="obal paticka__odkazy">
+      <nav aria-label="Ďalšie stránky">
+        <a href="https://kompasregeneracie.sk/blog/">Blog</a>
+        <a href="https://kompasregeneracie.sk/gabor-mate/">Záznam konferencie s&nbsp;Gaborom Matém</a>
+        <a href="https://kompasregeneracie.sk/telo-ako-kompas/">Telo ako kompas</a>
+        <a href="https://kompasregeneracie.sk/projekty/compassionate-inquiry/">Compassionate Inquiry</a>
+        <a href="https://kompasregeneracie.sk/podporte-nas/">Podporte nás</a>
+        <a href="../#spojme-sa">Pre firmy a&nbsp;partnerov</a>
+      </nav>
+      <nav class="paticka__pravne" aria-label="Právne informácie">
+        <a href="https://kompasregeneracie.sk/ochrana-sukromia/">Ochrana súkromia</a>
+        <a href="https://kompasregeneracie.sk/vseobecne-obchodne-podmienky/">Obchodné podmienky</a>
+        <a href="https://kompasregeneracie.sk/reklamacny-poriadok/">Reklamačný poriadok</a>
+      </nav>
+    </div>
+  </footer>
+</section>
+
+</section>
+
+</main>
+<script src="../assets/kompas.js?v=2ab6d752"></script>
+</body>
+</html>
