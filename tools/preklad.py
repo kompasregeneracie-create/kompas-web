@@ -487,7 +487,7 @@ PREKLADY_GABOR = [
     ('Prostredníctvom terapie, koučingu a&nbsp;mentoringu sprevádza ženy na ceste z&nbsp;korporátu k&nbsp;vlastnej značke, v&nbsp;Prahe aj online. Vychádza z&nbsp;prístupu Compassionate Inquiry® Gabora Matého, z&nbsp;NLP a&nbsp;zo skúseností z&nbsp;korporátneho prostredia.',
      'Prostřednictvím terapie, koučinku a&nbsp;mentoringu provází ženy na cestě z&nbsp;korporátu k&nbsp;vlastní značce, v&nbsp;Praze i&nbsp;online. Vychází z&nbsp;přístupu Compassionate Inquiry® Gabora Matého, z&nbsp;NLP a&nbsp;ze zkušeností z&nbsp;korporátního prostředí.'),
     ('>profil na webe</a>', '>profil na webu</a>'),
-    ('>profil na Kompase Regenerácie</a>', '>profil na Kompasu Regenerácie</a>', 2),
+    ('>profil na Kompase Regenerácie</a>', '>profil na Kompasu Regenerácie</a>', 1),
     ('<h3>Čo kruh je a&nbsp;čo nie je</h3>', '<h3>Co kruh je a&nbsp;co není</h3>'),
     ('Kruh je priestor na zdieľanie a&nbsp;počúvanie. Nie je to terapia, diagnostika ani náhrada odbornej pomoci. Môžete hovoriť, alebo len počúvať, a&nbsp;kedykoľvek odísť. Ak sa vo vás počas večera otvorí niečo náročné, povedzte to facilitátorovi. Pomôže vám nájsť ďalšiu podporu.',
      'Kruh je prostor pro sdílení a&nbsp;naslouchání. Není to terapie, diagnostika ani náhrada odborné pomoci. Můžete mluvit, nebo jen poslouchat, a&nbsp;kdykoli odejít. Pokud se ve vás během večera otevře něco náročného, řekněte to facilitátorovi. Pomůže vám najít další podporu.'),
