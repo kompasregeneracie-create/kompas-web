@@ -340,11 +340,11 @@ section[id],div[id]{scroll-margin-top:84px}
    ========================================================= */
 .dvojica{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:1fr}
 @media (min-width:900px){.dvojica{grid-template-columns:1fr 1fr}}
-.cesta{--faza:1;list-style:none;padding:0;margin:clamp(40px,6vw,64px) 0;position:relative;display:grid;gap:26px}
+.cesta{--faza:1;--krokov:5;list-style:none;padding:0;margin:clamp(40px,6vw,64px) 0;position:relative;display:grid;gap:26px}
 .cesta[data-faza="2"]{--faza:2}.cesta[data-faza="3"]{--faza:3}.cesta[data-faza="4"]{--faza:4}.cesta[data-faza="5"]{--faza:5}
 .cesta::before,.cesta::after{content:"";position:absolute;left:10px;top:10px;width:2px;border-radius:2px}
 .cesta::before{bottom:10px;background:var(--salvia-hlbsia)}
-.cesta::after{height:calc((var(--faza) - .5)*20%);background:var(--les)}
+.cesta::after{height:calc((var(--faza) - .5)*100%/var(--krokov));background:var(--les)}
 .cesta li{position:relative;padding-left:40px;font-size:.95rem;line-height:1.5}
 .cesta strong{display:block;font-family:var(--pismo-nadpis);font-size:1.2rem;line-height:1.2;margin-bottom:2px}
 .cesta__uzol{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--pozadie);border:2px solid var(--salvia);z-index:1}
@@ -366,13 +366,15 @@ section[id],div[id]{scroll-margin-top:84px}
 .cesta[data-faza="5"] li:nth-child(5) .cesta__uzol::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px solid rgba(255,156,0,.5);
   animation:dych-mierka var(--dych) ease-in-out infinite;animation-delay:var(--dych-posun);--dych-max:1.22}
 @media (min-width:900px){
-  .cesta{grid-template-columns:repeat(5,1fr);gap:18px}
+  .cesta{grid-template-columns:repeat(var(--krokov),1fr);gap:18px}
   .cesta::before,.cesta::after{left:10px;top:10px;height:2px;bottom:auto}
-  .cesta::before{right:10%;width:auto}
-  .cesta::after{width:calc((var(--faza) - .5)*20%)}
+  .cesta::before{right:calc(50%/var(--krokov));width:auto}
+  .cesta::after{width:calc((var(--faza) - .5)*100%/var(--krokov))}
   .cesta li{padding:38px 0 0}
   .cesta li:nth-child(even){transform:translateY(10px)}
 }
+.cesta--3{--krokov:3}
+.cesta__cela{margin:-12px 0 clamp(36px,5vw,52px)}
 .blueprint{margin-top:clamp(36px,5vw,56px)}
 .blueprint h3{font-size:clamp(1.45rem,2.8vw,2rem);max-width:22ch;margin-bottom:16px}
 .blueprint .uvodny{max-width:60ch}
