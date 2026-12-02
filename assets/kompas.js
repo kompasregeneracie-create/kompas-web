@@ -928,7 +928,7 @@
   try{ stoji = localStorage.getItem('kompas-svetla-stop') === '1'; }catch(e){}
   var nahoda = K.nahoda || function(a){ return function(){ a=(a*16807)%2147483647; return a/2147483647; }; };
   var semienko = K.semienko || 4242;
-  var W=0,H=0,dpr=1,vlakna=null,ziara=null,body=[],pocet=0,zrod=[];
+  var W=0,H=0,dpr=1,vlakna=null,ziara=null,body=[],bodyCZ=[],bodySK=[],pocet=0,cz=0,sk=0,zrod=[];
 
   function rast(){
     var r = nahoda(semienko+313), seg=[]; body=[];
@@ -955,7 +955,7 @@
     });
     body = body.filter(function(p){ return p.x>4&&p.x<W-4&&p.y>4&&p.y<H-4; });
     for(var i=body.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)), q=body[i]; body[i]=body[j]; body[j]=q; }
-    var A=body.filter(function(p){return !p.s;}), B=body.filter(function(p){return p.s;}); body=[];
+    var A=body.filter(function(p){return !p.s;}), B=body.filter(function(p){return p.s;}); body=[]; bodyCZ=A; bodySK=B;
     for(i=0;i<Math.max(A.length,B.length);i++){ if(A[i]) body.push(A[i]); if(B[i]) body.push(B[i]); }
     body.forEach(function(p){ p.f=r()*6.283; p.per=6+r()*6; p.v=.7+r()*.6; });
 
@@ -982,9 +982,13 @@
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
     ctx.globalAlpha = pokoj ? 1 : .85+.15*Math.sin(t*Math.PI/5);
     ctx.drawImage(vlakna,0,0,W,H);
-    var n = Math.min(pocet, body.length*3), vel = Math.max(10,Math.min(26,W/45))*(pocet>body.length?.8:1);
+    // Česko svieti vľavo, Slovensko vpravo, bez krajiny striedavo po celej sieti
+    var zoz=[], ost=Math.max(0,pocet-cz-sk);
+    function pridaj(arr,k){ if(!arr.length) return; for(var j=0;j<k;j++) zoz.push([arr[j%arr.length], Math.floor(j/arr.length)]); }
+    pridaj(bodyCZ,cz); pridaj(bodySK,sk); pridaj(body,ost);
+    var n = Math.min(zoz.length, body.length*3), vel = Math.max(10,Math.min(26,W/45))*(pocet>body.length?.8:1);
     for(var i=0;i<n;i++){
-      var p = body[i%body.length], o = Math.floor(i/body.length);
+      var p = zoz[i][0], o = zoz[i][1];
       var x = p.x+(o?((i*7)%11-5):0), y = p.y+(o?((i*13)%9-4):0);
       var a = pokoj ? .75 : .55+.35*Math.sin(t*6.283/p.per+p.f);
       if(zrod[i]!==undefined){ var k=Math.min(1,(teraz-zrod[i])/3500); a*=k*k; if(k<1&&pokoj) requestAnimationFrame(kresli); }
@@ -1003,8 +1007,8 @@
     W=r.width; H=r.height; dpr=Math.min(2,window.devicePixelRatio||1);
     cv.width=W*dpr; cv.height=H*dpr; rast(); requestAnimationFrame(kresli);
   }
-  function nastavPocet(v, plynulo){
-    v = Math.max(0, v|0);
+  function nastavPocet(v, plynulo, c, s){
+    v = Math.max(0, v|0); cz = Math.max(0, c|0); sk = Math.max(0, s|0);
     if(plynulo) for(var i=pocet;i<v;i++) zrod[i]=performance.now();
     pocet = v;
     pocetB.textContent = v.toLocaleString('sk-SK');
@@ -1026,9 +1030,9 @@
   // počet: ?ukazka=N na náhľad, inak zo súboru
   var ukazka = parseInt(new URLSearchParams(location.search).get('ukazka'), 10);
   if(ukazka>0) nastavPocet(ukazka, false);
-  else fetch(siet.getAttribute('data-zdroj'), {cache:'no-store'})
+  else fetch(siet.getAttribute('data-zdroj')+'?t='+Date.now(), {cache:'no-store'})
     .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(d){ if(d && d.pocet>0) nastavPocet(d.pocet, true); })
+    .then(function(d){ if(d && d.pocet>0) nastavPocet(d.pocet, true, d.cz, d.sk); })
     .catch(function(){});
   chod();
 })();

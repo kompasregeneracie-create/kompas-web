@@ -15,6 +15,8 @@ declare(strict_types=1);
 
 const ZOZNAM_VSETCI = 117;
 const ZOZNAM_KRUH   = 120;
+const POCITADLO     = __DIR__ . '/registracie.json';   // svetielka na stránke: {"pocet":N,"cz":c,"sk":s}
+const ODTLACKY      = __DIR__ . '/odtlacky.dat';       // odtlačky e-mailov (sha256), aby sa nikto nerátal dvakrát
 const API_URL       = 'https://app.smartemailing.cz/api/v3/import';
 const LIMIT_POCET   = 8;     // max. registrácií z jednej IP adresy…
 const LIMIT_OKNO    = 600;   // …za 10 minút
@@ -69,6 +71,7 @@ if (trim((string)($_POST['web'] ?? '')) !== '') koniec(true, 'ok');
 $meno   = trim(preg_replace('/\s+/u', ' ', (string)($_POST['meno'] ?? '')) ?? '');
 $email  = trim((string)($_POST['email'] ?? ''));
 $kruh   = ($_POST['kruh'] ?? '') === 'ano';
+$krajina = ($_POST['krajina'] ?? '') === 'cz' ? 'cz' : (($_POST['krajina'] ?? '') === 'sk' ? 'sk' : '');
 $suhlas = ($_POST['suhlas'] ?? '') === '1';
 
 if ($meno === '' || mb_strlen($meno) > 120)                        koniec(false, 'meno', 422);
@@ -123,7 +126,10 @@ $stav    = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
 $chyba   = curl_error($ch);
 curl_close($ch);
 
-if ($stav === 200 || $stav === 201) koniec(true, 'ok');
+if ($stav === 200 || $stav === 201) {
+    pripocitaj($email, $krajina);
+    koniec(true, 'ok');
+}
 
 // do logu hostingu len stav a správu od SmartEmailingu, bez osobných údajov
 $sprava = '';
@@ -133,3 +139,29 @@ if (is_string($odpoved)) {
 }
 error_log('[kompas registracia] SmartEmailing ' . $stav . ' ' . $chyba . ' ' . $sprava);
 koniec(false, $stav === 422 ? 'email' : 'server', 502);
+
+// Pripočíta jedno svetielko (každý e-mail len raz). Chyba tu nesmie pokaziť registráciu.
+function pripocitaj(string $email, string $krajina): void {
+    try {
+        $odtlacok = hash('sha256', 'kompas-gabor|' . mb_strtolower(trim($email)));
+        $f = fopen(POCITADLO, 'c+');
+        if (!$f) return;
+        flock($f, LOCK_EX);
+        $videne = is_file(ODTLACKY) ? (string)file_get_contents(ODTLACKY) : '';
+        if (strpos($videne, $odtlacok) === false) {
+            $d = json_decode((string)stream_get_contents($f), true);
+            if (!is_array($d)) $d = ['pocet' => 0];
+            $d['pocet'] = (int)($d['pocet'] ?? 0) + 1;
+            $d['cz'] = (int)($d['cz'] ?? 0) + ($krajina === 'cz' ? 1 : 0);
+            $d['sk'] = (int)($d['sk'] ?? 0) + ($krajina === 'sk' ? 1 : 0);
+            ftruncate($f, 0); rewind($f);
+            fwrite($f, json_encode($d));
+            fflush($f);
+            file_put_contents(ODTLACKY, $odtlacok . "\n", FILE_APPEND);
+        }
+        flock($f, LOCK_UN);
+        fclose($f);
+    } catch (\Throwable $e) {
+        error_log('[kompas registracia] pocitadlo: ' . $e->getMessage());
+    }
+}

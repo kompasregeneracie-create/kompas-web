@@ -32,7 +32,7 @@ with zipfile.ZipFile(CIEL, 'w', zipfile.ZIP_DEFLATED) as z:
                 plna = os.path.join(kde, meno)
                 rel = os.path.relpath(plna, KOREN)
                 if priecinok == '' and meno != 'index.html': continue
-                if meno in ('se-config.php', 'se-config.example.php', '.DS_Store'): continue  # kľúč ide na hosting zvlášť
+                if meno in ('se-config.php', 'se-config.example.php', '.DS_Store', 'registracie.json', 'odtlacky.dat'): continue  # kľúč ide na hosting zvlášť
                 if FRAUNCES and os.sep + 'fonts' + os.sep in os.sep + rel: continue
                 if rel == os.path.join('assets', 'kompas.css'):
                     z.writestr(rel, css()); continue

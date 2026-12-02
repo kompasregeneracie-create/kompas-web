@@ -899,3 +899,7 @@ html.pohyb-stoj .zavoj,html.pohyb-stoj .klesnutie{display:none}
 .pasca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .formular--hotovo>:not(.formular__sprava){display:none}
 .formular--hotovo .formular__sprava{margin:0;font-family:var(--pismo-nadpis);font-size:1.35rem;line-height:1.35}
+.formular .krajina{border:0;padding:0;margin:4px 0 18px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.formular .krajina legend{font-size:.85rem;font-weight:600;padding:0;margin:0 0 8px;width:100%}
+.formular .krajina label{display:flex;gap:8px;align-items:center;font-size:.95rem;font-weight:400;margin:0}
+.formular .krajina input{width:20px;height:20px;margin:0;accent-color:var(--les)}

@@ -8,3 +8,14 @@
     Deny from all
   </IfModule>
 </Files>
+
+# Odtlačky e-mailov (len hashe) tiež nie sú pre verejnosť.
+<Files "odtlacky.dat">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</Files>
