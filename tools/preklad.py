@@ -55,6 +55,9 @@ PREKLADY = [
 
     # ---- úvod ----
     ('Sme prepojení ako les. Len sme na to zabudli.', 'Jsme propojení jako les. Jen jsme na to zapomněli.', 'We are connected like a forest. We just forgot.', 2),
+    ('Podujatia, vzdelávanie a&nbsp;komunita pre život v&nbsp;súlade so sebou, s&nbsp;druhými a&nbsp;s&nbsp;prírodou.',
+     'Akce, vzdělávání a&nbsp;komunita pro život v&nbsp;souladu se sebou, s&nbsp;druhými a&nbsp;s&nbsp;přírodou.',
+     'Events, learning and community for living in harmony with yourself, with others and with nature.'),
     ('Inšpirujeme ľudí žiť v&nbsp;súlade so sebou, s&nbsp;druhými a&nbsp;s&nbsp;prírodou, rozumom aj srdcom.',
      'Inspirujeme lidi žít v&nbsp;souladu se sebou, s&nbsp;druhými a&nbsp;s&nbsp;přírodou, rozumem i&nbsp;srdcem.',
      'We inspire people to live in harmony with themselves, with others and with nature, with both head and heart.'),
