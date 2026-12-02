@@ -894,3 +894,8 @@ html.pohyb-stoj .zavoj,html.pohyb-stoj .klesnutie{display:none}
   /* tlačidlo v rovine so štítkom „Čo pripravujeme“, nie v samostatnom riadku */
   .pohyb-stop{top:calc(clamp(36px,3vw,44px) + 13px)}
 }
+
+/* ===== Registrácia: pasca na roboty a poďakovanie priamo vo formulári ===== */
+.pasca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.formular--hotovo>:not(.formular__sprava){display:none}
+.formular--hotovo .formular__sprava{margin:0;font-family:var(--pismo-nadpis);font-size:1.35rem;line-height:1.35}

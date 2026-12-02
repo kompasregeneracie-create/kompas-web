@@ -820,6 +820,31 @@
     if(sp) sp.textContent = this.getAttribute('data-sprava') || '';
   });
 
+  // REGISTRÁCIA · odošle sa na pozadí, človek ostáva na stránke v našom dizajne.
+  // Bez JavaScriptu sa formulár odošle normálne a skript ho vráti späť s ?registracia=…
+  var reg = document.querySelectorAll('form[data-registracia]');
+  function hotovo(f, ok, kod){
+    var sp = f.querySelector('.formular__sprava');
+    if(ok){ f.classList.add('formular--hotovo'); if(sp) sp.textContent = f.getAttribute('data-ok'); }
+    else if(sp) sp.textContent = f.getAttribute(kod === 'email' ? 'data-email' : 'data-chyba');
+  }
+  for(var ri=0; ri<reg.length; ri++){
+    var vysl = /[?&]registracia=([a-z]+)/.exec(location.search);
+    if(vysl) hotovo(reg[ri], vysl[1] === 'ok', vysl[1]);
+    if(!window.fetch || !window.FormData) continue;
+    reg[ri].addEventListener('submit', function(e){
+      e.preventDefault();
+      var f = this, tl = f.querySelector('button[type=submit]'), sp = f.querySelector('.formular__sprava');
+      if(tl.disabled) return;
+      tl.disabled = true; if(sp) sp.textContent = f.getAttribute('data-caka');
+      fetch(f.action, {method:'POST', body:new FormData(f), headers:{'Accept':'application/json'}})
+        .then(function(r){ return r.json(); })
+        .then(function(d){ hotovo(f, d && d.ok, d && d.kod); })
+        .catch(function(){ hotovo(f, false, 'server'); })
+        .then(function(){ tl.disabled = false; });
+    });
+  }
+
 })();
 
 /* =========================================================

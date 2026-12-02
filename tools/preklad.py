@@ -498,7 +498,12 @@ PREKLADY_GABOR = [
     # registrácia
     ('<p class="stitok">Registrácia</p>', '<p class="stitok">Registrace</p>'),
     ('Odkaz na pripojenie aj záznam vám pošleme na e-mail, ktorý tu zadáte.', 'Odkaz na připojení i&nbsp;záznam vám pošleme na e-mail, který tu zadáte.'),
-    ('data-sprava="Registrácia sa spúšťa v najbližších dňoch. Ďakujeme za trpezlivosť."', 'data-sprava="Registrace se spouští v nejbližších dnech. Děkujeme za trpělivost."'),
+    ('action="registracia.php"', 'action="../../gabor-qa/registracia.php"'),
+    ('<input type="hidden" name="jazyk" value="sk">', '<input type="hidden" name="jazyk" value="cz">'),
+    ('data-ok="Ďakujeme, registrácia prebehla. Odkaz na pripojenie vám pošleme e-mailom v predstihu."', 'data-ok="Děkujeme, registrace proběhla. Odkaz na připojení vám pošleme e-mailem s předstihem."'),
+    ('data-chyba="Registráciu sa nepodarilo odoslať. Skúste to prosím o chvíľu znova alebo nám napíšte na michal@kompasregeneracie.sk."', 'data-chyba="Registraci se nepodařilo odeslat. Zkuste to prosím za chvíli znovu nebo nám napište na michal@kompasregeneracie.sk."'),
+    ('data-email="Skontrolujte prosím e-mailovú adresu."', 'data-email="Zkontrolujte prosím e-mailovou adresu."'),
+    ('data-caka="Odosielam…"', 'data-caka="Odesílám…"'),
     ('<label for="f-meno">Meno</label>', '<label for="f-meno">Jméno</label>'),
     ('Chcem ostať aj na kruhu zdieľania (19:30 – 21:00). Počet miest je obmedzený.', 'Chci zůstat i&nbsp;na sdílecím kruhu (19:30 – 21:00). Počet míst je omezený.'),
     ('Súhlasím so spracovaním údajov na účely tohto podujatia.', 'Souhlasím se zpracováním údajů pro účely této akce.'),

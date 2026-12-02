@@ -30,11 +30,10 @@
   PODSTRÁNKA PODUJATIA · Gabor Maté o ADHD, 17. 12. 2026
   Zdroj je táto slovenská stránka. Česká verzia cz/gabor-qa/ sa vyrába cez tools/preklad.py (PREKLADY_GABOR).
   Štýly a živá vrstva sú spoločné s úvodnou stránkou.
-  REGISTRÁCIA: formulár zatiaľ nič neodosiela (id="formular" + data-sprava).
-  Keď bude formulár v SmartEmailingu: action nastaviť na jeho adresu, názvy polí podľa SmartEmailingu,
-  id="formular" a data-sprava odstrániť, aby sa formulár naozaj odoslal.
+  REGISTRÁCIA: formulár posiela údaje na registracia.php (na hostingu), ten ich uloží do SmartEmailingu
+  (zoznam 117 všetci, 120 kruh zdieľania). API kľúč je len na hostingu v gabor-qa/se-config.php.
 -->
-<link rel="stylesheet" href="../assets/kompas.css?v=ac4437aa">
+<link rel="stylesheet" href="../assets/kompas.css?v=aa030633">
 </head>
 <body class="stranka-podujatia">
 <div class="pasik-hore" aria-hidden="true"></div>
@@ -244,7 +243,9 @@
       <h2 id="n-registracia">Zaregistrujte sa zadarmo</h2>
       <p class="uvodny">Odkaz na pripojenie aj záznam vám pošleme na e-mail, ktorý tu zadáte.</p>
     </div>
-    <form class="formular" id="formular" action="#" method="post" data-rast data-sprava="Registrácia sa spúšťa v najbližších dňoch. Ďakujeme za trpezlivosť.">
+    <form class="formular" action="registracia.php" method="post" data-rast data-registracia data-ok="Ďakujeme, registrácia prebehla. Odkaz na pripojenie vám pošleme e-mailom v predstihu." data-chyba="Registráciu sa nepodarilo odoslať. Skúste to prosím o chvíľu znova alebo nám napíšte na michal@kompasregeneracie.sk." data-email="Skontrolujte prosím e-mailovú adresu." data-caka="Odosielam…">
+      <input type="hidden" name="jazyk" value="sk">
+      <div class="pasca" aria-hidden="true"><label>Web <input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
       <label for="f-meno">Meno</label>
       <input id="f-meno" name="meno" type="text" autocomplete="name" required>
       <label for="f-mail">E-mail</label>
@@ -277,6 +278,6 @@
 </section>
 
 </main>
-<script src="../assets/kompas.js?v=693371f9"></script>
+<script src="../assets/kompas.js?v=da07cbec"></script>
 </body>
 </html>

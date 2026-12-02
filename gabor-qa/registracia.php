@@ -1,0 +1,116 @@
+<?php
+/*
+ * Registrácia na online večer s Gaborom Matém (17. 12. 2026) → SmartEmailing.
+ *
+ * Formulár na stránke ostáva v dizajne Kompasu; tento skript prijme údaje
+ * a uloží kontakt do SmartEmailingu cez API (POST /import).
+ *
+ *   všetci registrovaní  → zoznam 117
+ *   kruh zdieľania       → navyše zoznam 120
+ *
+ * Prihlasovacie údaje k API NIE SÚ v repozitári (je verejný). Ležia len na hostingu
+ * v súbore se-config.php vedľa tohto skriptu, podľa vzoru se-config.example.php.
+ */
+declare(strict_types=1);
+
+const ZOZNAM_VSETCI = 117;
+const ZOZNAM_KRUH   = 120;
+const API_URL       = 'https://app.smartemailing.cz/api/v3/import';
+const LIMIT_POCET   = 8;     // max. registrácií z jednej IP adresy…
+const LIMIT_OKNO    = 600;   // …za 10 minút
+
+header('X-Content-Type-Options: nosniff');
+header('Cache-Control: no-store');
+
+$jazyk  = (($_POST['jazyk'] ?? '') === 'cz') ? 'cz' : 'sk';
+$spat   = $jazyk === 'cz' ? '/cz/gabor-qa/' : '/gabor-qa/';
+$chceJs = stripos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false;
+
+function koniec(bool $ok, string $kod, int $http = 200): void {
+    global $chceJs, $spat;
+    if ($chceJs) {
+        http_response_code($http);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['ok' => $ok, 'kod' => $kod]);
+    } else {
+        // bez JavaScriptu: späť na stránku, výsledok ukáže stránka podľa ?registracia=
+        header('Location: ' . $spat . '?registracia=' . ($ok ? 'ok' : $kod) . '#registracia', true, 303);
+    }
+    exit;
+}
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    header('Location: /gabor-qa/', true, 303);
+    exit;
+}
+
+// pasca na roboty: pole „web“ je pre ľudí skryté
+if (trim((string)($_POST['web'] ?? '')) !== '') koniec(true, 'ok');
+
+$meno   = trim(preg_replace('/\s+/u', ' ', (string)($_POST['meno'] ?? '')) ?? '');
+$email  = trim((string)($_POST['email'] ?? ''));
+$kruh   = ($_POST['kruh'] ?? '') === 'ano';
+$suhlas = ($_POST['suhlas'] ?? '') === '1';
+
+if ($meno === '' || mb_strlen($meno) > 120)                        koniec(false, 'meno', 422);
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 200) koniec(false, 'email', 422);
+if (!$suhlas)                                                      koniec(false, 'suhlas', 422);
+
+// jednoduché obmedzenie počtu pokusov z jednej adresy
+$subor = sys_get_temp_dir() . '/kompas-reg-' . hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . 'kompas');
+$teraz = time();
+$pokusy = [];
+if (is_file($subor)) {
+    $pokusy = array_filter(
+        array_map('intval', explode(',', (string)@file_get_contents($subor))),
+        fn($t) => $t > $teraz - LIMIT_OKNO
+    );
+}
+if (count($pokusy) >= LIMIT_POCET) koniec(false, 'limit', 429);
+$pokusy[] = $teraz;
+@file_put_contents($subor, implode(',', $pokusy), LOCK_EX);
+
+$nastavenia = is_file(__DIR__ . '/se-config.php') ? require __DIR__ . '/se-config.php' : null;
+if (!is_array($nastavenia) || empty($nastavenia['email']) || empty($nastavenia['api_kluc'])) {
+    error_log('[kompas registracia] chyba: chýba se-config.php alebo údaje v ňom');
+    koniec(false, 'server', 500);
+}
+
+$zoznamy = [['id' => ZOZNAM_VSETCI, 'status' => 'confirmed']];
+if ($kruh) $zoznamy[] = ['id' => ZOZNAM_KRUH, 'status' => 'confirmed'];
+
+$telo = json_encode([
+    'settings' => ['update' => true, 'skip_invalid_emails' => false],
+    'data' => [[
+        'emailaddress' => $email,
+        'name'         => $meno,
+        'language'     => $jazyk === 'cz' ? 'cs_CZ' : 'sk_SK',
+        'contactlists' => $zoznamy,
+    ]],
+], JSON_UNESCAPED_UNICODE);
+
+$ch = curl_init($nastavenia['api_url'] ?? API_URL);
+curl_setopt_array($ch, [
+    CURLOPT_POST           => true,
+    CURLOPT_POSTFIELDS     => $telo,
+    CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'Accept: application/json'],
+    CURLOPT_USERPWD        => $nastavenia['email'] . ':' . $nastavenia['api_kluc'],
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CONNECTTIMEOUT => 5,
+    CURLOPT_TIMEOUT        => 15,
+]);
+$odpoved = curl_exec($ch);
+$stav    = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+$chyba   = curl_error($ch);
+curl_close($ch);
+
+if ($stav === 200 || $stav === 201) koniec(true, 'ok');
+
+// do logu hostingu len stav a správu od SmartEmailingu, bez osobných údajov
+$sprava = '';
+if (is_string($odpoved)) {
+    $j = json_decode($odpoved, true);
+    $sprava = is_array($j) ? (string)($j['message'] ?? '') : substr($odpoved, 0, 200);
+}
+error_log('[kompas registracia] SmartEmailing ' . $stav . ' ' . $chyba . ' ' . $sprava);
+koniec(false, $stav === 422 ? 'email' : 'server', 502);

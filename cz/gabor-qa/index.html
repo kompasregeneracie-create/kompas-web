@@ -30,11 +30,10 @@
   PODSTRÁNKA PODUJATIA · Gabor Maté o ADHD, 17. 12. 2026
   Zdroj je táto slovenská stránka. Česká verzia cz/gabor-qa/ sa vyrába cez tools/preklad.py (PREKLADY_GABOR).
   Štýly a živá vrstva sú spoločné s úvodnou stránkou.
-  REGISTRÁCIA: formulár zatiaľ nič neodosiela (id="formular" + data-sprava).
-  Keď bude formulár v SmartEmailingu: action nastaviť na jeho adresu, názvy polí podľa SmartEmailingu,
-  id="formular" a data-sprava odstrániť, aby sa formulár naozaj odoslal.
+  REGISTRÁCIA: formulár posiela údaje na registracia.php (na hostingu), ten ich uloží do SmartEmailingu
+  (zoznam 117 všetci, 120 kruh zdieľania). API kľúč je len na hostingu v gabor-qa/se-config.php.
 -->
-<link rel="stylesheet" href="../../assets/kompas.css?v=ac4437aa">
+<link rel="stylesheet" href="../../assets/kompas.css?v=aa030633">
 </head>
 <body class="stranka-podujatia">
 <div class="pasik-hore" aria-hidden="true"></div>
@@ -244,7 +243,9 @@
       <h2 id="n-registracia">Zaregistrujte se zdarma</h2>
       <p class="uvodny">Odkaz na připojení i&nbsp;záznam vám pošleme na e-mail, který tu zadáte.</p>
     </div>
-    <form class="formular" id="formular" action="#" method="post" data-rast data-sprava="Registrace se spouští v nejbližších dnech. Děkujeme za trpělivost.">
+    <form class="formular" action="../../gabor-qa/registracia.php" method="post" data-rast data-registracia data-ok="Děkujeme, registrace proběhla. Odkaz na připojení vám pošleme e-mailem s předstihem." data-chyba="Registraci se nepodařilo odeslat. Zkuste to prosím za chvíli znovu nebo nám napište na michal@kompasregeneracie.sk." data-email="Zkontrolujte prosím e-mailovou adresu." data-caka="Odesílám…">
+      <input type="hidden" name="jazyk" value="cz">
+      <div class="pasca" aria-hidden="true"><label>Web <input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
       <label for="f-meno">Jméno</label>
       <input id="f-meno" name="meno" type="text" autocomplete="name" required>
       <label for="f-mail">E-mail</label>
@@ -277,6 +278,6 @@
 </section>
 
 </main>
-<script src="../../assets/kompas.js?v=693371f9"></script>
+<script src="../../assets/kompas.js?v=da07cbec"></script>
 </body>
 </html>

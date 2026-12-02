@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Zabalí web na nahratie na hosting: kompas-novy-web.zip (index.html, cz, en, gabor-qa, assets).
+Zabalí web na nahratie na hosting: kompas-novy-web.zip (index.html, cz, en, gabor-qa, komunita, pod-povrchom, assets).
 
   python3 tools/balik.py            # s písmom Blazeface (len ak je overená webová licencia)
   python3 tools/balik.py fraunces   # bez Blazeface, nadpisy v náhradnom písme Fraunces
@@ -23,17 +23,20 @@ def css():
     return s
 
 with zipfile.ZipFile(CIEL, 'w', zipfile.ZIP_DEFLATED) as z:
-    for priecinok in ('', 'cz', 'en', 'gabor-qa', os.path.join('cz', 'gabor-qa'), 'assets', os.path.join('assets', 'fonts')):
-        cesta = os.path.join(KOREN, priecinok)
-        for meno in sorted(os.listdir(cesta)):
-            plna = os.path.join(cesta, meno)
-            rel = os.path.join(priecinok, meno)
-            if os.path.isdir(plna): continue
-            if priecinok == '' and meno != 'index.html': continue
-            if priecinok.endswith('fonts') and FRAUNCES: continue
-            if rel == os.path.join('assets', 'kompas.css'):
-                z.writestr(rel, css()); continue
-            z.write(plna, rel)
+    for priecinok in ('', 'cz', 'en', 'gabor-qa', 'komunita', 'pod-povrchom', 'assets'):
+        koren_p = os.path.join(KOREN, priecinok)
+        for kde, podpriecinky, subory in os.walk(koren_p):
+            if priecinok == '': podpriecinky[:] = []      # z koreňa len index.html
+            podpriecinky.sort()
+            for meno in sorted(subory):
+                plna = os.path.join(kde, meno)
+                rel = os.path.relpath(plna, KOREN)
+                if priecinok == '' and meno != 'index.html': continue
+                if meno in ('se-config.php', 'se-config.example.php', '.DS_Store'): continue  # kľúč ide na hosting zvlášť
+                if FRAUNCES and os.sep + 'fonts' + os.sep in os.sep + rel: continue
+                if rel == os.path.join('assets', 'kompas.css'):
+                    z.writestr(rel, css()); continue
+                z.write(plna, rel)
 
 print('hotovo:', CIEL, '(písmo Fraunces)' if FRAUNCES else '(písmo Blazeface)')
 for n in zipfile.ZipFile(CIEL).namelist(): print('  ', n)
