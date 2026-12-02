@@ -811,3 +811,6 @@ body.pod{background:linear-gradient(to bottom,#21423d 0%,#183533 28%,#122b29 62%
     font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--salvia);transition:top 1.4s var(--krivka)}
 }
 @media (prefers-reduced-motion:reduce){.prichod .zavoj,.klesnutie{display:none}}
+/* Safari a iOS nekreslia prechod nadpisu (background-clip:text) do odkazu s position:relative, slovo by zmizlo.
+   Preto má „les“ v nadpise vlastnú plnú farbu, odtieň zo stredu prechodu. */
+.uvod h1 .vstup-les{color:#2c5248;-webkit-text-fill-color:#2c5248}
