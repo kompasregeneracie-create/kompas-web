@@ -863,3 +863,4 @@ body.pod{background:linear-gradient(to bottom,#21423d 0%,#183533 28%,#122b29 62%
 .rozbal+.rozbal{margin-top:0;border-top:0}
 .rozbal .kapitoly{margin-top:4px}
 .pridat .kroky-pridania{margin-bottom:26px}
+.osoby__dalsi{margin-top:18px;font-weight:600;color:var(--salvia-text)}
