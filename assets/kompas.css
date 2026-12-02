@@ -684,3 +684,7 @@ img.osoba__foto{display:block}
 .stranka-komunity .spojme h3{margin-bottom:12px}
 .tabulka td{white-space:nowrap}
 .nahliadnite{margin-bottom:20px}
+.odcudzenia .dnes,.odcudzenia .v-komunite{margin:0}
+.odcudzenia .dnes{color:var(--salvia-text);margin-bottom:12px}
+.odcudzenia .dnes span,.odcudzenia .v-komunite span{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.odcudzenia .v-komunite{font-weight:600}
