@@ -509,6 +509,7 @@ PREKLADY_GABOR = [
     ('data-email="Skontrolujte prosím e-mailovú adresu."', 'data-email="Zkontrolujte prosím e-mailovou adresu."'),
     ('data-caka="Odosielam…"', 'data-caka="Odesílám…"'),
     ('<label for="f-meno">Meno</label>', '<label for="f-meno">Jméno</label>'),
+    ('data-1="Zostáva ešte posledné voľné miesto." data-2="Zostávajú ešte {n} voľné miesta." data-5="Zostáva ešte {n} voľných miest." data-plne="Kruhy sú už plné. Na rozhovor s&nbsp;Gaborom sa registrovať môžete."', 'data-1="Zbývá ještě poslední volné místo." data-2="Zbývají ještě {n} volná místa." data-5="Zbývá ještě {n} volných míst." data-plne="Kruhy jsou už plné. Na rozhovor s&nbsp;Gaborem se registrovat můžete."'),
     ('<legend>Odkiaľ ste?</legend>', '<legend>Odkud jste?</legend>'),
     ('value="sk" checked required> Slovensko</label><label><input type="radio" name="krajina" value="cz" required> Česko', 'value="sk" required> Slovensko</label><label><input type="radio" name="krajina" value="cz" checked required> Česko'),
     ('Chcem ostať aj na kruhu (19:30 – 21:00). Počet miest je obmedzený.', 'Chci zůstat i&nbsp;na kruhu (19:30 – 21:00). Počet míst je omezený.'),

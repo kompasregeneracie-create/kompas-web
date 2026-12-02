@@ -33,7 +33,7 @@
   REGISTRÁCIA: formulár posiela údaje na registracia.php (na hostingu), ten ich uloží do SmartEmailingu
   (zoznam 117 všetci, 120 kruh zdieľania). API kľúč je len na hostingu v gabor-qa/se-config.php.
 -->
-<link rel="stylesheet" href="../assets/kompas.css?v=456ef761">
+<link rel="stylesheet" href="../assets/kompas.css?v=9645b6e5">
 </head>
 <body class="stranka-podujatia">
 <div class="pasik-hore" aria-hidden="true"></div>
@@ -251,6 +251,7 @@
       <input id="f-mail" name="email" type="email" autocomplete="email" required>
       <fieldset class="krajina"><legend>Odkiaľ ste?</legend><label><input type="radio" name="krajina" value="sk" checked required> Slovensko</label><label><input type="radio" name="krajina" value="cz" required> Česko</label></fieldset>
       <label class="suhlas"><input type="checkbox" name="kruh" value="ano"> Chcem ostať aj na kruhu (19:30 – 21:00). Počet miest je obmedzený.</label>
+      <p class="kruh-miesta" data-max="85" data-1="Zostáva ešte posledné voľné miesto." data-2="Zostávajú ešte {n} voľné miesta." data-5="Zostáva ešte {n} voľných miest." data-plne="Kruhy sú už plné. Na rozhovor s&nbsp;Gaborom sa registrovať môžete." hidden></p>
       <label class="suhlas"><input type="checkbox" name="suhlas" value="1" required> Súhlasím so spracovaním údajov na účely tohto podujatia.</label>
       <p class="gdpr">Viac v&nbsp;<a href="https://kompasregeneracie.sk/ochrana-sukromia/">ochrane súkromia</a>.</p>
       <button class="tl tl--hlavne" type="submit">Zaregistrovať sa</button>
@@ -278,6 +279,6 @@
 </section>
 
 </main>
-<script src="../assets/kompas.js?v=39ad58bd"></script>
+<script src="../assets/kompas.js?v=759d7b10"></script>
 </body>
 </html>

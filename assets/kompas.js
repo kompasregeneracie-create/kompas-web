@@ -828,6 +828,18 @@
     if(ok){ f.classList.add('formular--hotovo'); if(sp) sp.textContent = f.getAttribute('data-ok'); }
     else if(sp) sp.textContent = f.getAttribute(kod === 'email' ? 'data-email' : 'data-chyba');
   }
+  // voľné miesta v kruhoch: max z data-max mínus kruh z registracie.json
+  var km = document.querySelector('.kruh-miesta');
+  if(km && window.fetch){
+    var zdroj = (document.querySelector('.svetla__siet')||{getAttribute:function(){return 'registracie.json';}}).getAttribute('data-zdroj');
+    fetch(zdroj+'?t='+Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if(!d) return;
+      var ost = Math.max(0, (+km.getAttribute('data-max')) - ((d.kruh|0)));
+      var txt = ost===0 ? km.getAttribute('data-plne') : (km.getAttribute(ost===1?'data-1':(ost<5?'data-2':'data-5'))||'').replace('{n}', ost);
+      km.innerHTML = txt; km.hidden = false;
+      if(ost===0){ var ch = km.parentNode.querySelector('input[name=kruh]'); if(ch){ ch.checked=false; ch.disabled=true; } }
+    }).catch(function(){});
+  }
   for(var ri=0; ri<reg.length; ri++){
     var vysl = /[?&]registracia=([a-z]+)/.exec(location.search);
     if(vysl) hotovo(reg[ri], vysl[1] === 'ok', vysl[1]);

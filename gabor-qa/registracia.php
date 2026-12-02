@@ -15,6 +15,7 @@ declare(strict_types=1);
 
 const ZOZNAM_VSETCI = 117;
 const ZOZNAM_KRUH   = 120;
+const KRUH_MAX      = 85;                              // miest v kruhoch spolu
 const POCITADLO     = __DIR__ . '/registracie.json';   // svetielka na stránke: {"pocet":N,"cz":c,"sk":s}
 const ODTLACKY      = __DIR__ . '/odtlacky.dat';       // odtlačky e-mailov (sha256), aby sa nikto nerátal dvakrát
 const API_URL       = 'https://app.smartemailing.cz/api/v3/import';
@@ -98,6 +99,10 @@ if (!is_array($nastavenia) || empty($nastavenia['email']) || empty($nastavenia['
     koniec(false, 'server', 500);
 }
 
+if ($kruh) {
+    $p = is_file(POCITADLO) ? json_decode((string)@file_get_contents(POCITADLO), true) : null;
+    if (is_array($p) && (int)($p['kruh'] ?? 0) >= KRUH_MAX) $kruh = false;
+}
 $zoznamy = [['id' => ZOZNAM_VSETCI, 'status' => 'confirmed']];
 if ($kruh) $zoznamy[] = ['id' => ZOZNAM_KRUH, 'status' => 'confirmed'];
 
@@ -127,7 +132,7 @@ $chyba   = curl_error($ch);
 curl_close($ch);
 
 if ($stav === 200 || $stav === 201) {
-    pripocitaj($email, $krajina);
+    pripocitaj($email, $krajina, $kruh);
     koniec(true, 'ok');
 }
 
@@ -141,7 +146,7 @@ error_log('[kompas registracia] SmartEmailing ' . $stav . ' ' . $chyba . ' ' . $
 koniec(false, $stav === 422 ? 'email' : 'server', 502);
 
 // Pripočíta jedno svetielko (každý e-mail len raz). Chyba tu nesmie pokaziť registráciu.
-function pripocitaj(string $email, string $krajina): void {
+function pripocitaj(string $email, string $krajina, bool $kruh): void {
     try {
         $odtlacok = hash('sha256', 'kompas-gabor|' . mb_strtolower(trim($email)));
         $f = fopen(POCITADLO, 'c+');
@@ -154,6 +159,7 @@ function pripocitaj(string $email, string $krajina): void {
             $d['pocet'] = (int)($d['pocet'] ?? 0) + 1;
             $d['cz'] = (int)($d['cz'] ?? 0) + ($krajina === 'cz' ? 1 : 0);
             $d['sk'] = (int)($d['sk'] ?? 0) + ($krajina === 'sk' ? 1 : 0);
+            $d['kruh'] = (int)($d['kruh'] ?? 0) + ($kruh ? 1 : 0);
             ftruncate($f, 0); rewind($f);
             fwrite($f, json_encode($d));
             fflush($f);
