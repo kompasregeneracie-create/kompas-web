@@ -25,6 +25,11 @@
 <link rel="stylesheet" href="../assets/kompas.css?v=aa030633">
 </head>
 <body class="stranka-podujatia stranka-komunity">
+<!-- OZNAM · lišta úplne hore nad hlavičkou; po podujatí celý blok odstrániť -->
+<div class="oznam" id="oznam" data-oznam="gabor-1712">
+  <p><a href="../gabor-qa/"><span class="oznam__svetlo dych-jas" aria-hidden="true"></span><strong>17. 12.</strong> Online večer s&nbsp;Gaborom Matém o&nbsp;ADHD. <span class="oznam__cta">Zaregistrujte sa zadarmo</span></a></p>
+  <button class="oznam__zavri" type="button" aria-label="Zavrieť oznam" hidden>×</button>
+</div>
 <div class="pasik-hore" aria-hidden="true"></div>
 <a class="preskoc" href="#obsah">Preskočiť na obsah</a>
 <canvas id="podhubie" class="dych-jas" aria-hidden="true"></canvas>
@@ -40,7 +45,12 @@
         <a href="../#ludia">O nás</a>
         <a class="menu__hlavny" href="../#spojme-sa">Kontakt</a>
       </nav>
-      
+      <nav class="jazyky" aria-label="Jazyk"><a href="./" lang="sk" hreflang="sk" aria-current="page">SK</a><a href="../cz/" lang="cs" hreflang="cs">CZ</a><a href="../en/" lang="en" hreflang="en">EN</a></nav>
+      <a class="tl tl--hlavne tl--male hlavicka__cta" href="../gabor-qa/">Gabor Maté · 17. 12.</a>
+      <div class="jazyk-volba">
+        <button class="jazyk-tl" type="button" aria-expanded="false" aria-controls="jazyk-panel" aria-label="Jazyk: slovenčina"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5M12 3.5C9.6 5.9 8.4 8.7 8.4 12s1.2 6.1 3.6 8.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div class="jazyk-panel" id="jazyk-panel" hidden><nav class="jazyky" aria-label="Jazyk"><a href="./" lang="sk" hreflang="sk" aria-current="page">SK</a><a href="../cz/" lang="cs" hreflang="cs">CZ</a><a href="../en/" lang="en" hreflang="en">EN</a></nav></div>
+      </div>
       <button class="menu-tl" type="button" aria-expanded="false" aria-controls="mobilne-menu" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -52,6 +62,7 @@
       <a href="../#ludia">O nás</a>
       <a href="../#spojme-sa">Kontakt</a>
     </nav>
+    <a class="tl tl--hlavne" href="../gabor-qa/">Gabor Maté · 17. 12.</a>
   </div>
 </header>
 
