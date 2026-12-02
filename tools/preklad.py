@@ -68,10 +68,9 @@ PREKLADY = [
      'Pomáháme jim objevit jejich plný potenciál a&nbsp;propojujeme je s&nbsp;lidmi, kteří mají podobné hodnoty.',
      'We help them discover their full potential and connect them with people who share similar values.'),
     ('Komunita a&nbsp;ekodedina', 'Komunita a&nbsp;ekovesnice', 'Community and ecovillage', 3),
-    ('najblizsie__stitok">Pozývame<', 'najblizsie__stitok">Zveme<', 'najblizsie__stitok">Join us<'),
-    ('<strong>17. 12.</strong> Gabor Maté o ADHD, online', '<strong>17. 12.</strong> Gabor Maté o ADHD, online', '<strong>17 Dec</strong> Gabor Maté on ADHD, online'),
-    ('najblizsie__akcia">Viac →<', 'najblizsie__akcia">Více →<', 'najblizsie__akcia">More →<'),
     ('href="gabor-qa/"', 'href="gabor-qa/"', 'href="../gabor-qa/"', 4),
+    ('<strong>17. 12.</strong> Online večer s&nbsp;Gaborom Matém o&nbsp;ADHD. <span class="oznam__cta">Zaregistrujte sa zadarmo</span>', '<strong>17. 12.</strong> Online večer s&nbsp;Gaborem Matém o&nbsp;ADHD. <span class="oznam__cta">Zaregistrujte se zdarma</span>', '<strong>17 Dec</strong> An online evening with Gabor Maté on ADHD. <span class="oznam__cta">Register for free</span>'),
+    ('aria-label="Zavrieť oznam"', 'aria-label="Zavřít oznámení"', 'aria-label="Close announcement"'),
     ('>Gabor Maté · 17. 12.</a>', '>Gabor Maté · 17. 12.</a>', '>Gabor Maté · 17 Dec</a>', 2),
 
     # ---- čomu sa venujeme ----

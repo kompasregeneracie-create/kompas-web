@@ -634,3 +634,14 @@ h1,h2,h3,.h3{letter-spacing:-.005em}
   .najblizsie--hore{flex-wrap:wrap;justify-content:center;border-radius:22px;row-gap:4px;padding:10px 16px}
   .najblizsie--hore .najblizsie__text{white-space:normal;text-align:center}
 }
+
+/* ===== Oznam: lišta úplne hore (aktuálne podujatie) ===== */
+.oznam{display:flex;align-items:center;gap:12px;background:var(--les);color:var(--krem);padding:10px max(5vw,16px);font-size:.92rem;line-height:1.4;position:relative;z-index:31}
+.oznam p{margin:0 auto;max-width:1200px;flex:1;text-align:center}
+.oznam a{color:inherit;text-decoration:none}
+.oznam__cta{text-decoration:underline;text-underline-offset:3px;font-weight:600;white-space:nowrap}
+.oznam a:hover .oznam__cta{color:var(--oranz)}
+.oznam a:focus-visible{outline:2px solid var(--oranz);outline-offset:3px;border-radius:4px}
+.oznam__zavri{flex:none;width:40px;height:40px;margin:-8px -10px -8px 0;border:0;background:transparent;color:inherit;font-size:1.5rem;line-height:1;cursor:pointer;border-radius:8px}
+.oznam__zavri:focus-visible{outline:2px solid var(--oranz)}
+@media (max-width:520px){.oznam{font-size:.86rem;padding:9px 12px 9px 16px}.oznam p{text-align:left}}

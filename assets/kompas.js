@@ -1125,3 +1125,15 @@
     obal.addEventListener('pointerup',function(e){ if(e.pointerType!=='mouse') dotyk.ciel=0; });
   }
 })();
+
+/* =========================================================
+   OZNAM · lišta hore; po zatvorení ostane skrytá (pre tento oznam)
+   ========================================================= */
+(function(){
+  var o = document.getElementById('oznam'); if(!o) return;
+  var kluc = 'kompas-oznam-' + (o.getAttribute('data-oznam')||'');
+  try{ if(localStorage.getItem(kluc)==='zavrety'){ o.remove(); return; } }catch(e){}
+  var b = o.querySelector('.oznam__zavri'); if(!b) return;
+  b.hidden = false;
+  b.addEventListener('click', function(){ o.remove(); try{ localStorage.setItem(kluc,'zavrety'); }catch(e){} });
+})();
