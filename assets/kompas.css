@@ -612,9 +612,10 @@ h1,h2,h3,.h3{letter-spacing:-.005em}
 .svetla__stop:focus-visible{outline:2px solid #ffcf8a;outline-offset:2px}
 
 /* ===== Logo (obrázok z Canvy) ===== */
-.logo img{display:block;height:34px;width:auto}
-.paticka .logo img{height:30px}
-@media (max-width:400px){.logo img{height:29px}}
+.logo img{display:block;height:30px;width:auto}
+.paticka .logo img{height:28px}
+@media (max-width:600px){.logo img{height:26px}}
+@media (max-width:400px){.logo img{height:24px}}
 
 /* ===== Pôda v úvode: podhubie vyrastie pod textom ===== */
 .poda{position:relative;height:clamp(120px,18vw,230px);margin:clamp(4px,1.5vw,16px) calc(50% - 50vw) clamp(4px,1.5vw,12px);width:100vw;pointer-events:auto;touch-action:pan-y}
