@@ -619,8 +619,10 @@ h1,h2,h3,.h3{letter-spacing:-.005em}
 @media (max-width:600px){.logo img{height:26px}}
 @media (max-width:400px){.logo img{height:24px}}
 
-/* ===== Pôda v úvode: podhubie vyrastie pod textom ===== */
-.poda{position:relative;height:clamp(120px,18vw,230px);margin:clamp(4px,1.5vw,16px) calc(50% - 50vw) clamp(4px,1.5vw,12px);width:100vw;pointer-events:auto;touch-action:pan-y}
+/* ===== Pôda v úvode: les v reze, pohľad spredu do zeme (kmene, korene, podhubie) ===== */
+.poda{position:relative;height:clamp(200px,22vw,300px);margin:clamp(4px,1.5vw,16px) calc(50% - 50vw) clamp(4px,1.5vw,12px);width:100vw;pointer-events:auto;touch-action:pan-y;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 90%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 90%,transparent)}
 .poda canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .poda+.tlacidla{margin-top:6px}
 
@@ -825,3 +827,24 @@ body.pod{background:linear-gradient(to bottom,#21423d 0%,#183533 28%,#122b29 62%
 .osoba--prazdna .osoba__foto{background:var(--salvia-jemna)!important}
 .osoba--prazdna strong{display:block;height:.9em;width:45%;background:var(--salvia-jemna);border-radius:4px}
 .osoba--prazdna>span:last-child{display:block;height:.8em;width:75%;background:var(--salvia-jemna);border-radius:4px;margin-top:6px}
+
+/* vchod pod povrch: po kliknutí na „les“ zem z úvodu narastie cez celú obrazovku */
+.vchod-zem{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden;
+  background:linear-gradient(to bottom,#2a4a43 0%,#1f3d39 30%,#183533 60%,#122b29 100%)}
+.vchod-zem canvas{position:absolute;left:0;transform-origin:50% 0;will-change:transform,opacity}
+/* slovo „les“: keď po zemi prebehne svetielko, prebehne aj po čiare pod slovom a čiara sa jemne rozžiari */
+.uvod .vstup-les.svieti::before{
+  animation:dych-jas var(--dych) ease-in-out infinite,slovo-ciara 2.6s ease-in-out 1;
+  animation-delay:var(--dych-posun),0s}
+.uvod .vstup-les.svieti::after{animation:slovo-svit 1.9s cubic-bezier(.45,0,.3,1) 1 both}
+@keyframes slovo-ciara{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,156,0,0);filter:none}
+  35%,60%{box-shadow:0 0 10px 1px rgba(255,156,0,.4);filter:sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(1.08)}
+}
+@keyframes slovo-svit{
+  0%{left:-10%;opacity:0}
+  12%{opacity:1}
+  85%{left:92%;opacity:.95}
+  100%{left:92%;opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.uvod .vstup-les.svieti::before,.uvod .vstup-les.svieti::after{animation:none}}

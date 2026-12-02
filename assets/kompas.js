@@ -989,140 +989,630 @@
 })();
 
 /* =========================================================
-   KOMPONENT: PÔDA V ÚVODE
-   Pod textom úvodu raz vyrastie podhubie zo stredu do strán (2–3 s),
-   potom už len dýcha v rytme webu a pod prstom jemne uhne.
-   Na uzloch sa rozsvietia teplé bodky. Rastie zo semienka návštevy.
+   KOMPONENT: PÔDA V ÚVODE · les v reze
+   Pohľad spredu do zeme: hore povrch s trávou a spodkami kmeňov,
+   pod ním korene a podhubie, ktoré ich prepája.
+   Pri načítaní rastú korene, z ich koncov sa rozbehne podhubie,
+   prepojí susedné stromy a na povrchu vyrastú malé huby.
+   Potom z času na čas (nepravidelne) prejde teplé svetlo
+   od koreňov jedného stromu cez podhubie ku koreňom druhého.
+   Dotyk: tráva uhne pod prstom, ťuknutie pošle svetlo celým lesom.
+   Dve farby zeme: data-zem="tmava" (predvolená) alebo "svetla".
+   prefers-reduced-motion: hotový obraz bez pohybu.
    ========================================================= */
 (function(){
   var K = window.Kompas || {};
   var obal = document.querySelector('.poda');
   if(!obal) return;
   var cv = obal.querySelector('canvas'), ctx = cv.getContext('2d');
+  var zad = document.createElement('canvas');
+  zad.className = 'poda__zem'; zad.setAttribute('aria-hidden','true');
+  obal.insertBefore(zad, cv);
+  var zctx = zad.getContext('2d');
+  var koren = document.documentElement;
+  var volba = obal.getAttribute('data-zem') || 'tmava';
+  var TMAVA = volba !== 'svetla';
+  obal.classList.add(TMAVA ? 'poda--tmava' : 'poda--svetla');
   var ticho = !!K.menejPohybu;
+  var sp = navigator.connection && navigator.connection.saveData;
+  var slaby = !!(sp || (navigator.deviceMemory && navigator.deviceMemory<=2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency<=2));
   var nahoda = K.nahoda || function(a){ return function(){ a=(a*16807)%2147483647; return a/2147483647; }; };
-  var W=0,H=0,dpr=1, vlakna=[], uzly=[], start=0, koniec=0, bezi=false, vidno=true, hotove=null;
-  var RYCHLOST=260, KROK=7;
+
+  var F = TMAVA ? {
+    zemHore:'#2a4a43', zemStred:'#1f3d39', zemDole:'#173230', humus:'rgba(142,170,147,.35)',
+    zrno:'255,251,246', zrnoA:.07, kamen:'rgba(255,251,246,.07)', kmen:'24,53,51',
+    koren:'110,94,73', korenA:1, hyfa:'244,238,220', hyfaA:.74, trava:'85,115,89'
+  } : {
+    zemHore:'#ece0cd', zemStred:'#f1e7da', zemDole:'#f6efe6', humus:'rgba(120,100,76,.35)',
+    zrno:'110,90,66', zrnoA:.09, kamen:'rgba(120,100,76,.1)', kmen:'112,98,80',
+    koren:'176,157,131', korenA:1, hyfa:'86,122,98', hyfaA:.72, trava:'85,115,89'
+  };
+  var CIAP='rgb(196,128,86)', NOHA='rgb(246,237,222)', TEPLA='255,166,60';
+
+  var W=0, H=0, dpr=1, G=0, f1=0, f2=0, start=0, koniec=0, bezi=false, vidno=true, posl=0, dalsi=0;
+  var stromy=[], uzly=[], korene=[], hyfy=[], trasy=[], trava=[], huby=[], pulzy=[];
+  var hotove=null, hg=null, hotoveH=null, hgH=null, upecene=0, vlnaId=0, poslednaVlna=0, naraz=0, narazCiel=0, dalsiNaraz=0;
+  var VEL=28, CHVOST=60, RPULZ=80, svetlo=1, ziara=null;
   var dotyk={x:-999,y:-999,s:0,ciel:0};
-  var vl='142,170,147';
+  // slovo „les“ a podhubie patria k sebe
+  var slovo=document.querySelector('.uvod a.vstup-les'), svit=0, svitCiel=0, svitR=0, svitX=0, teply=null, svitC=null, posledneSlovo=-1e9;
 
-  function farby(){ var c=getComputedStyle(document.documentElement).getPropertyValue('--vlakno'); if(c&&c.trim()) vl=c.trim(); }
+  function gy(x){ return G + Math.sin(x*.0043+f1)*2.4 + Math.sin(x*.0117+f2)*1.1; }
+  function farby(){
+    var cas = koren.getAttribute('data-cas');
+    svetlo = cas==='noc' ? 1.3 : cas==='vecer' ? 1.15 : cas==='rano' ? .95 : 1;
+  }
 
-  function rast(){
+  /* ---------- rast lesa zo semienka ---------- */
+  function postav(){
     var r = nahoda((K.semienko||777)+521);
-    vlakna=[]; uzly=[]; koniec=0;
-    RYCHLOST = Math.max(85, W/4.4);   // hlavné vlákna dorastú k okrajom asi za 2,2 s
-    function vetva(x,y,a,dlzka,hr,t,hlbka,kHrane){
-      var b=[{x:x,y:y,t:t}], i, n=Math.max(2,Math.round(dlzka/KROK));
-      for(i=0;i<n;i++){
-        if(kHrane){ var ciel = kHrane<0 ? Math.PI : 0; var d=ciel-a; while(d>Math.PI)d-=6.283; while(d<-Math.PI)d+=6.283; a+=d*0.06; if(Math.abs(x-(kHrane<0?0:W))<W*.12) a+= (kHrane<0?-1:1)*0.05; }
-        a += (r()-.5)*0.45;
-        x += Math.cos(a)*KROK; y += Math.sin(a)*KROK*0.8;
-        if(y<H*0.14) a += (Math.cos(a)>0?1:-1)*0.12; else if(y>H*0.88) a -= (Math.cos(a)>0?1:-1)*0.12;   // mäkko odbočí od okraja pásu
-        if(y<2||y>H-2) break;
-        t += KROK/RYCHLOST*1000;
+    stromy=[]; uzly=[]; korene=[]; hyfy=[]; trasy=[]; trava=[]; huby=[]; pulzy=[];
+    var mier = Math.min(1.2, Math.max(.75, W/1000));
+    var hust = slaby ? .6 : 1;
+    G = H*.25; f1=r()*6.283; f2=r()*6.283;
+    var D = H-G, RR = D/1.45, i, j, k;
+
+    // stromy
+    var nt = W<600 ? 3 : W<1000 ? 4 : 5;
+    for(i=0;i<nt;i++){
+      var x = (i+.5)/nt*W + (r()-.5)*W/nt*.28;
+      stromy.push({x:x, tw:Math.max(15,Math.min(30,W/52))*(.82+r()*.36), tipy:[], t:Infinity});
+    }
+
+    // korene: hlavné do strán aj nadol, ťahá ich to jemne k hĺbke
+    function korenik(s, x, y, a, dl, w, t, hl, rodic, pi){
+      var b=[{x:x,y:y,t:t}], da=0, KR=4, n=Math.max(3,Math.round(dl/KR)), idx=korene.length;
+      var l={b:b, w0:w, w1:Math.max(.55,w*.2), a0:F.korenA, rodic:rodic, pi:pi, typ:0};
+      korene.push(l);
+      var deti=[];
+      for(var q=0;q<n;q++){
+        da += (r()-.5)*.16; da *= .85; a += da;
+        var o=Math.PI/2-a; while(o>Math.PI)o-=6.283; while(o<-Math.PI)o+=6.283;
+        a += o*(hl===0?.01:.018);
+        x += Math.cos(a)*KR; y += Math.sin(a)*KR;
+        var g=gy(x);
+        if(y<g+4){ y=g+4; a += (Math.cos(a)>0?1:-1)*.15; }
+        if(y>H*.9){ y=H*.9; a -= (Math.cos(a)>0?1:-1)*.15; }
+        t += KR/RR*1000*(1+hl*.45);
         b.push({x:x,y:y,t:t});
-        if(x<-10||x>W+10) break;
-        if(hlbka<3 && i>3 && r()<0.075*Math.min(1,520/W)){
-          var na = a + (r()<.5?-1:1)*(0.5+r()*0.6);
-          vetva(x,y,na,dlzka*(0.25+r()*0.3),hr*0.62,t,hlbka+1,0);
-          if(r()<0.5) uzly.push({x:x,y:y,t:t+300,f:r()*6.283,per:6+r()*6,v:.7+r()*.6});
+        if(x<-6 || x>W+6) break;
+        if(hl<3 && q>2 && r()<(hl===0?.085:.07)*hust){
+          var f=q/n, wt=(w+(l.w1-w)*f)*.55;
+          deti.push([x,y,a+(r()<.5?-1:1)*(.4+r()*.55), dl*(.3+r()*.28), wt, t, hl+1, idx, b.length-1]);
         }
       }
-      vlakna.push({b:b,hr:hr});
-      if(t>koniec) koniec=t;
-      if(!kHrane && r()<.6) uzly.push({x:x,y:y,t:t+200,f:r()*6.283,per:6+r()*6,v:.6+r()*.5});
+      for(q=0;q<deti.length;q++){ var d=deti[q]; korenik(s,d[0],d[1],d[2],d[3],d[4],d[5],d[6],d[7],d[8]); }
+      var p=b[b.length-1];
+      s.tipy.push({x:p.x, y:p.y, t:p.t, br:idx, pi:b.length-1, hl:hl});
     }
-    var cx=W/2, cy=H*0.42;
-    // hlavné vlákna k obom okrajom (pokračujú do podhubia po stranách webu)
-    [-1,1].forEach(function(st){
-      for(var k=0;k<3;k++){
-        var a = (st<0?Math.PI:0) + (k-1)*0.35*st + (r()-.5)*.2;
-        vetva(cx+(r()-.5)*12, cy+(k-1)*10, a, W*0.75, 2.2-k*0.4, k*140, 0, st);
+    for(i=0;i<nt;i++){
+      var s=stromy[i], gx=gy(s.x), nr=4+(r()*2|0);
+      s.t = 300;
+      for(k=0;k<nr;k++){
+        var roz = -1.15 + 2.3*(k+.5)/nr + (r()-.5)*.25, a=Math.PI/2+roz, lat=Math.abs(roz);
+        var dl = lat>.7 ? (W/nt)*(.42+r()*.22) : D*(.5+r()*.3);
+        var x0 = s.x + Math.cos(a)*s.tw*.55;
+        korenik(s, x0, gy(x0)+2, a, dl, s.tw*(.3-lat*.09), 400+r()*250, 0, -1, 0);
       }
+    }
+
+    // podhubie: chumáče na koncoch koreňov (tak huba obaľuje korene)
+    function hyfa(x, y, a, dl, w, t, hl, rch){
+      var b=[{x:x,y:y,t:t}], da=0, n=Math.max(2,Math.round(dl/3));
+      for(var q=0;q<n;q++){
+        da += (r()-.5)*.26; da *= .6; a += da;
+        x += Math.cos(a)*3; y += Math.sin(a)*3;
+        var g=gy(x); if(y<g+3){ y=g+3; a += (Math.cos(a)>0?1:-1)*.3; }
+        t += 3/rch*1000;
+        b.push({x:x,y:y,t:t});
+        if(y>H-2 || x<-4 || x>W+4) break;
+        if(hl<3 && q>1 && r()<.2*hust) hyfa(x, y, a+(r()<.5?-1:1)*(.5+r()*.6), dl*(.45+r()*.25), w*.75, t, hl+1, rch*.9);
+      }
+      hyfy.push({b:b, w0:w, w1:w*.6, a0:F.hyfaA*Math.max(.45,1-hl*.17), typ:1});
+    }
+    var rch0 = 46*mier;
+    for(i=0;i<nt;i++){
+      s=stromy[i];
+      for(j=0;j<s.tipy.length;j++){
+        var tp=s.tipy[j]; if(r()>.92) continue;
+        var m=5+(r()*6|0), smer=Math.atan2(tp.y-gy(s.x), tp.x-s.x);
+        for(k=0;k<m;k++) hyfa(tp.x, tp.y, smer+(r()-.5)*2.8, (12+r()*34)*mier, .75, tp.t+150+r()*300, 1, rch0);
+      }
+    }
+
+    for(i=0;i<korene.length;i++){
+      var kl=korene[i]; if(kl.rodic<0) continue;
+      for(var e2=6+r()*10; e2<kl.b.length-2; e2+=(6+r()*7)/hust){
+        var c0=kl.b[Math.floor(e2)], c1=kl.b[Math.floor(e2)+1], ka=Math.atan2(c1.y-c0.y,c1.x-c0.x);
+        hyfa(c0.x, c0.y, ka+(r()<.5?-1:1)*(.7+r()*.8), (6+r()*16)*mier, .55, c0.t+300, 2, rch0);
+      }
+    }
+    // spojenia medzi susednými stromami: podhubie rastie z oboch strán a stretne sa
+    function cesta(br, pi){
+      var l=korene[br], pts=l.b.slice(0,pi+1);
+      return l.rodic<0 ? pts : cesta(l.rodic, l.pi).concat(pts.slice(1));
+    }
+    function krokuj(P, Q){
+      var b=[{x:P.x,y:P.y}], x=P.x, y=P.y, a=Math.atan2(Q.y-y,Q.x-x)+(r()-.5)*.8, da=0;
+      for(var q=0;q<3000;q++){
+        var dx=Q.x-x, dy=Q.y-y, d=Math.hypot(dx,dy);
+        if(d<14){                                         // posledný kúsok rovno, aby vlákno nekrúžilo okolo cieľa
+          for(var z=1;z<=3;z++) b.push({x:x+dx*z/3, y:y+dy*z/3});
+          break;
+        }
+        var o=Math.atan2(dy,dx)-a; while(o>Math.PI)o-=6.283; while(o<-Math.PI)o+=6.283;
+        da += (r()-.5)*.38; da *= .8; a += da + o*Math.min(.3, .06+8/d);
+        x += Math.cos(a)*3; y += Math.sin(a)*3;
+        var g=gy(x); if(y<g+3) y=g+3; if(y>H-3) y=H-3;
+        b.push({x:x,y:y});
+      }
+      return b;
+    }
+    function vlakno(b, t0, hs){                       // rastie od oboch koncov k stredu
+      var L=0, q; b[0].d=0;
+      for(q=1;q<b.length;q++){ L+=Math.hypot(b[q].x-b[q-1].x, b[q].y-b[q-1].y); b[q].d=L; }
+      var pol=Math.floor(b.length/2), A=[], B=[];
+      for(q=0;q<=pol;q++) A.push({x:b[q].x, y:b[q].y, t:t0+b[q].d/hs*1000});
+      for(q=b.length-1;q>=pol;q--) B.push({x:b[q].x, y:b[q].y, t:t0+(L-b[q].d)/hs*1000});
+      hyfy.push({b:A, w0:.9, w1:.7, a0:F.hyfaA, typ:1}); hyfy.push({b:B, w0:.9, w1:.7, a0:F.hyfaA, typ:1});
+      for(var e=8+r()*10; e<b.length*3-6; e+=(9+r()*12)/hust){       // chĺpky do strán
+        var qi=Math.min(b.length-2,Math.round(e/3)), p0=b[qi], p1=b[qi+1], aa=Math.atan2(p1.y-p0.y,p1.x-p0.x);
+        var tt=t0+Math.min(p0.d, L-p0.d)/hs*1000;
+        hyfa(p0.x, p0.y, aa+(r()<.5?-1:1)*(.6+r()*.8), (6+r()*18)*mier, .55, tt, 2, rch0);
+      }
+      return L;
+    }
+    function trasa(a, kk, body){
+      var L=0; body[0].d=0;
+      for(var q=1;q<body.length;q++){ L+=Math.hypot(body[q].x-body[q-1].x, body[q].y-body[q-1].y); body[q].d=L; }
+      var id=trasy.length; trasy.push({b:body, L:L, a:a, k:kk});
+      uzly[a].sus.push({c:id, k:kk}); uzly[kk].sus.push({c:id, k:a});
+    }
+    // uzly: okraj vľavo, stromy, okraj vpravo
+    uzly.push({okraj:true, sus:[]});
+    for(i=0;i<nt;i++){ stromy[i].sus=[]; stromy[i].zar=0; stromy[i].kruh=1; stromy[i].vlna=0; uzly.push(stromy[i]); }
+    uzly.push({okraj:true, sus:[]});
+    var hs = 60*mier;
+    for(i=0;i<nt-1;i++){
+      var A=stromy[i], B=stromy[i+1], par=[];
+      for(j=0;j<A.tipy.length;j++) if(A.tipy[j].x>A.x+4) for(k=0;k<B.tipy.length;k++) if(B.tipy[k].x<B.x-4){
+        var ta=A.tipy[j], tb=B.tipy[k]; par.push([Math.hypot(ta.x-tb.x, ta.y-tb.y), ta, tb]);
+      }
+      par.sort(function(p,q){ return p[0]-q[0]; });
+      var vybrane=[];
+      for(j=0;j<par.length && vybrane.length<(W<600?2:3);j++){
+        var ok=true; for(k=0;k<vybrane.length;k++) if(Math.abs(vybrane[k][1].y-par[j][1].y)<D*.18) ok=false;
+        if(ok) vybrane.push(par[j]);
+      }
+      for(j=0;j<vybrane.length;j++){
+        var pa=vybrane[j][1], pb=vybrane[j][2], t0=Math.max(pa.t,pb.t)+250+r()*300, prva=null;
+        for(k=0;k<3;k++){ var bb=krokuj(pa,pb); vlakno(bb, t0+k*180, hs); if(!prva) prva=bb; }
+        if(j===0) trasa(i+1, i+2, cesta(pa.br,pa.pi).concat(prva.slice(1), cesta(pb.br,pb.pi).reverse().slice(1)));
+      }
+    }
+    // podhubie pokračuje za okraj obrazovky (ďalej do sveta)
+    [[0,-1],[nt-1,1]].forEach(function(o){
+      var s=stromy[o[0]], best=null;
+      for(var q=0;q<s.tipy.length;q++){ var tp=s.tipy[q]; if(!best || tp.x*o[1] > best.x*o[1]) best=tp; }
+      if(!best) return;
+      var ciel={x: o[1]<0 ? -14 : W+14, y: Math.max(gy(0)+D*.2, Math.min(H*.85, best.y+(r()-.5)*D*.3))};
+      var t0=best.t+300, prva=null;
+      for(var k2=0;k2<2;k2++){
+        var bb=krokuj(best,ciel), L=0; bb[0].d=0;
+        for(var q2=1;q2<bb.length;q2++){ L+=Math.hypot(bb[q2].x-bb[q2-1].x, bb[q2].y-bb[q2-1].y); bb[q2].d=L; }
+        hyfy.push({b:bb.map(function(p){ return {x:p.x,y:p.y,t:t0+k2*200+p.d/hs*1000}; }), w0:.9, w1:.6, a0:F.hyfaA, typ:1});
+        if(!prva) prva=bb;
+      }
+      trasa(o[0]+1, o[1]<0 ? 0 : nt+1, cesta(best.br,best.pi).concat(prva.slice(1)));
     });
-    // pár koreňov smerom dole
-    for(var k=0;k<4;k++) vetva(cx+(r()-.5)*W*.3, cy, Math.PI/2+(r()-.5)*1.2, H*0.6, 1, 300+k*120, 1, 0);
-    uzly.unshift({x:cx,y:cy,t:200,f:0,per:9,v:1.15});
-    if(uzly.length>20){ var ost=uzly.slice(1).filter(function(){ return r()<19/(uzly.length-1); }); uzly=[uzly[0]].concat(ost); }
+
+    koniec=0;
+    for(i=0;i<korene.length;i++){ var lb=korene[i].b; korene[i].tk=lb[lb.length-1].t; if(korene[i].tk>koniec) koniec=korene[i].tk; }
+    for(i=0;i<hyfy.length;i++){ lb=hyfy[i].b; hyfy[i].tk=lb[lb.length-1].t; if(hyfy[i].tk>koniec) koniec=hyfy[i].tk; }
+
+    // tráva a machy na povrchu, v trsoch
+    var n=Math.round(W/6*hust), px=r()*W;
+    for(i=0;i<n;i++){
+      px = r()<.65 ? px+(r()-.5)*14 : r()*W;
+      var blizko=false; for(j=0;j<nt;j++) if(Math.abs(px-stromy[j].x)<stromy[j].tw*.75) blizko=true;
+      if(blizko || px<0 || px>W) continue;
+      trava.push({x:px, h:2+r()*r()*9, nak:(r()-.5)*.7, f:r()*6.283, a:.35+r()*.45});
+    }
+    // huby: keď sa podhubie rozrastie, na povrchu vykuknú plodnice
+    var nh = W<600 ? 2 : 3;
+    for(i=0;i<nh;i++){
+      var gi=Math.floor(r()*(nt-1)), hx=stromy[gi].x+(stromy[gi+1].x-stromy[gi].x)*(.25+r()*.5);
+      var vel=(6.5+r()*4)*Math.min(1.15,mier+.1), tm=koniec*.8+r()*900;
+      huby.push({x:hx, s:vel, t:tm, nak:(r()-.5)*.25});
+      if(r()<.6) huby.push({x:hx+vel*(1.1+r()*.6)*(r()<.5?-1:1), s:vel*(.5+r()*.25), t:tm+300+r()*500, nak:(r()-.5)*.35});
+    }
   }
 
-  function ohyb(p){
-    if(dotyk.s<0.01) return p;
-    var dx=p.x-dotyk.x, dy=p.y-dotyk.y, d2=dx*dx+dy*dy, R=110;
-    if(d2>R*R) return p;
-    var d=Math.sqrt(d2)||1, k=(1-d/R)*18*dotyk.s;
-    return {x:p.x+dx/d*k, y:p.y+dy/d*k*0.6};
+  /* ---------- zem (statická vrstva) ---------- */
+  function kresliZem(){
+    var g=zctx, r=nahoda((K.semienko||777)+313), i, x;
+    g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+    // spodky kmeňov nad zemou: rozšírená päta prechádza do koreňov, smerom hore sa strácajú
+    for(i=0;i<stromy.length;i++){
+      var s=stromy[i], gx=gy(s.x), hw=s.tw/2, v=Math.min(G+6, 96), j2, yy2;
+      var gr=g.createLinearGradient(0,gx,0,gx-v);
+      gr.addColorStop(0,'rgba('+F.kmen+',1)'); gr.addColorStop(.4,'rgba('+F.kmen+',.92)'); gr.addColorStop(1,'rgba('+F.kmen+',0)');
+      g.fillStyle=gr; g.beginPath();
+      g.moveTo(s.x-hw*2.6, gx+4);
+      g.bezierCurveTo(s.x-hw*1.35, gx+1, s.x-hw*1.1, gx-hw*.4, s.x-hw*1.04, gx-hw*1.1);
+      for(j2=1;j2<=8;j2++){ yy2=gx-hw*1.1-(v-hw*1.1)*j2/8; g.lineTo(s.x-hw*(1.04-.1*j2/8)+(r()-.5)*.9, yy2); }
+      for(j2=8;j2>=1;j2--){ yy2=gx-hw*1.1-(v-hw*1.1)*j2/8; g.lineTo(s.x+hw*(1.04-.1*j2/8)+(r()-.5)*.9, yy2); }
+      g.lineTo(s.x+hw*1.04, gx-hw*1.1);
+      g.bezierCurveTo(s.x+hw*1.1, gx-hw*.4, s.x+hw*1.35, gx+1, s.x+hw*2.6, gx+4);
+      g.closePath(); g.fill();
+      // kôra: pár jemných pozdĺžnych rýh
+      var kr=g.createLinearGradient(0,gx,0,gx-v*.8);
+      kr.addColorStop(0, TMAVA?'rgba(255,251,246,.09)':'rgba(40,30,20,.12)'); kr.addColorStop(1,'rgba(0,0,0,0)');
+      g.strokeStyle=kr; g.lineWidth=.8;
+      for(j2=0;j2<3;j2++){
+        var bx=s.x+(j2-1)*hw*.55+(r()-.5)*hw*.2, ff=r()*6.283;
+        g.beginPath(); g.moveTo(bx, gx-hw*.6);
+        for(var q3=1;q3<=10;q3++) g.lineTo(bx+Math.sin(q3*.9+ff)*.8, gx-hw*.6-(v*.8)*q3/10);
+        g.stroke();
+      }
+    }
+    // pôda
+    g.beginPath(); g.moveTo(-2, gy(-2));
+    for(x=4;x<=W+6;x+=6) g.lineTo(x, gy(x));
+    g.lineTo(W+6,H+2); g.lineTo(-2,H+2); g.closePath();
+    var zg=g.createLinearGradient(0,G,0,H);
+    zg.addColorStop(0,F.zemHore); zg.addColorStop(.45,F.zemStred); zg.addColorStop(1,F.zemDole);
+    g.fillStyle=zg; g.fill();
+    // humus: tenká svetlejšia vrstva pod povrchom
+    g.save(); g.clip();
+    g.strokeStyle=F.humus; g.lineWidth=3; g.beginPath(); g.moveTo(-2,gy(-2)+1.5);
+    for(x=4;x<=W+6;x+=6) g.lineTo(x, gy(x)+1.5);
+    g.stroke();
+    // vrstvy pôdy, ledva viditeľné
+    for(var v2=0;v2<2;v2++){
+      var yy=G+(H-G)*(.42+v2*.28), ff=r()*6.283;
+      g.strokeStyle='rgba('+F.zrno+','+(F.zrnoA*.6)+')'; g.lineWidth=1; g.beginPath();
+      for(x=-2;x<=W+6;x+=8){ var y=yy+Math.sin(x*.006+ff)*5+Math.sin(x*.017+ff*2)*2; if(x<0) g.moveTo(x,y); else g.lineTo(x,y); }
+      g.stroke();
+    }
+    // zrno a kamienky
+    var nz=Math.round(W*(H-G)/260);
+    for(i=0;i<nz;i++){
+      x=r()*W; var y2=G+r()*(H-G);
+      g.globalAlpha=F.zrnoA*(.4+r()); g.fillStyle='rgb('+F.zrno+')';
+      g.beginPath(); g.arc(x,y2,.4+r()*.9,0,6.283); g.fill();
+    }
+    g.globalAlpha=1; g.fillStyle=F.kamen;
+    var nk=Math.round(W/55);
+    for(i=0;i<nk;i++){
+      x=r()*W; var y3=G+8+r()*(H-G-10), rx=1.6+r()*3.2;
+      g.beginPath(); g.ellipse(x,y3,rx,rx*(.55+r()*.3),r()*3,0,6.283); g.fill();
+    }
+    g.restore();
   }
-  function kresliVlakna(g, cas, sOhybom){
-    g.lineCap='round'; g.lineJoin='round';
-    for(var i=0;i<vlakna.length;i++){
-      var v=vlakna[i], b=v.b; if(b[0].t>cas) continue;
-      g.strokeStyle='rgba('+vl+','+Math.min(.85,.35+v.hr*.22)+')';
-      g.lineWidth=Math.max(.6,v.hr*.75);
-      g.beginPath(); var p=sOhybom?ohyb(b[0]):b[0]; g.moveTo(p.x,p.y);
-      for(var j=1;j<b.length;j++){
-        var q=b[j];
-        if(q.t>cas){ var pr=b[j-1], f=(cas-pr.t)/(q.t-pr.t); g.lineTo(pr.x+(q.x-pr.x)*f, pr.y+(q.y-pr.y)*f); break; }
-        p=sOhybom?ohyb(q):q; g.lineTo(p.x,p.y);
+
+  /* ---------- kreslenie vlákien ---------- */
+  function ciara(g, l, cas, zakl, hroty){
+    var b=l.b, n=b.length; if(b[0].t>cas) return;
+    var CH=3, i, j, q;
+    for(i=0;i<n-1;i+=CH){
+      var e=Math.min(n-1,i+CH), f=Math.min(1,(i+CH*.5)/(n-1));
+      g.lineWidth = l.w0+(l.w1-l.w0)*f;
+      g.globalAlpha = l.a0*(l.typ?1-.35*f:1)*zakl;
+      g.beginPath(); g.moveTo(b[i].x,b[i].y);
+      for(j=i+1;j<=e;j++){
+        q=b[j];
+        if(q.t>cas){
+          var pr=b[j-1], k=(cas-pr.t)/(q.t-pr.t), hx=pr.x+(q.x-pr.x)*k, hy=pr.y+(q.y-pr.y)*k;
+          g.lineTo(hx,hy); g.stroke();
+          if(hroty && l.typ) hroty.push(hx,hy);
+          return;
+        }
+        g.lineTo(q.x,q.y);
       }
       g.stroke();
     }
   }
-  var ziara=null;
+  function skupina(g, zoz, farba, cas, zakl, hroty, len){
+    g.strokeStyle='rgb('+farba+')';
+    for(var i=0;i<zoz.length;i++){
+      var l=zoz[i];
+      if(len===1 && (l.hot || l.tk>cas)) continue;      // do pečenia len hotové
+      if(len===2 && l.hot) continue;                     // naživo len rastúce
+      ciara(g, l, cas, zakl, hroty);
+      if(len===1) l.hot=true;
+    }
+  }
+  function pec(cas){                                     // hotové vlákna sa raz zapečú, ďalej sa už nekreslia
+    if(!hotove){
+      hotove=document.createElement('canvas'); hotove.width=W*dpr; hotove.height=H*dpr;
+      hg=hotove.getContext('2d'); hg.scale(dpr,dpr); hg.lineCap='round'; hg.lineJoin='round';
+      for(var i=0;i<korene.length;i++) korene[i].hot=false;
+      for(i=0;i<hyfy.length;i++) hyfy[i].hot=false;
+      hotoveH=null;
+    }
+    if(!hotoveH){
+      hotoveH=document.createElement('canvas'); hotoveH.width=W*dpr; hotoveH.height=H*dpr;
+      hgH=hotoveH.getContext('2d'); hgH.scale(dpr,dpr); hgH.lineCap='round'; hgH.lineJoin='round';
+    }
+    skupina(hg, korene, F.koren, cas, 1, null, 1);
+    hg.strokeStyle=hgH.strokeStyle='rgb('+F.hyfa+')';
+    for(var j=0;j<hyfy.length;j++){
+      var l=hyfy[j]; if(l.hot || l.tk>cas) continue;
+      ciara(hg, l, cas, 1, null); ciara(hgH, l, cas, 1, null); l.hot=true; teplyStary=true;
+    }
+    hg.globalAlpha=hgH.globalAlpha=1;
+  }
+
+  /* ---------- rozsvietené podhubie (keď je myš nad slovom „les“) ---------- */
+  var ziaraP=null, teplyStary=true;
+  function pecTeply(){
+    if(!hotoveH) return;
+    if(!teply){ teply=document.createElement('canvas'); teply.width=W*dpr; teply.height=H*dpr; }
+    var g=teply.getContext('2d');
+    g.globalCompositeOperation='source-over'; g.clearRect(0,0,teply.width,teply.height);
+    g.drawImage(hotoveH,0,0);
+    g.globalCompositeOperation='source-in'; g.fillStyle='rgb(255,214,150)'; g.fillRect(0,0,teply.width,teply.height);
+    g.globalCompositeOperation='source-over';
+    if(!ziaraP){ ziaraP=document.createElement('canvas'); ziaraP.width=Math.max(1,Math.round(W/4)); ziaraP.height=Math.max(1,Math.round(H/4)); }
+    var z=ziaraP.getContext('2d'); z.clearRect(0,0,ziaraP.width,ziaraP.height);
+    z.drawImage(teply,0,0,ziaraP.width,ziaraP.height);
+  }
+  function kresliSvit(dt){
+    if(svit<.003 && !svitCiel) return;
+    svit += (svitCiel-svit)*Math.min(1, dt*(svitCiel>svit?2.4:1.5));
+    if(svitCiel) svitR=Math.min(W*1.3, svitR+dt*W*.6); else if(svit<.01) svitR=0;
+    if(!teply || teplyStary){ pecTeply(); teplyStary=false; }
+    if(!teply) return;
+    if(!svitC){ svitC=document.createElement('canvas'); svitC.width=W*dpr; svitC.height=H*dpr; }
+    var sg=svitC.getContext('2d');
+    sg.globalCompositeOperation='source-over'; sg.clearRect(0,0,svitC.width,svitC.height);
+    sg.globalAlpha=.9; sg.drawImage(ziaraP,0,0,svitC.width,svitC.height);   // mäkká žiara okolo vlákien
+    sg.globalAlpha=1; sg.drawImage(teply,0,0);
+    sg.globalCompositeOperation='destination-in';
+    var rg=sg.createRadialGradient(svitX*dpr,G*dpr,0,svitX*dpr,G*dpr,Math.max(1,svitR*dpr));
+    rg.addColorStop(0,'rgba(0,0,0,1)'); rg.addColorStop(.7,'rgba(0,0,0,.8)'); rg.addColorStop(1,'rgba(0,0,0,0)');
+    sg.fillStyle=rg; sg.fillRect(0,0,svitC.width,svitC.height);
+    sg.globalCompositeOperation='source-over';
+    ctx.globalAlpha=Math.min(1,svit*.9); ctx.drawImage(svitC,0,0,W,H);
+  }
+
+  /* ---------- svetlo, tráva, huby ---------- */
   function pripravZiaru(){
     ziara=document.createElement('canvas'); ziara.width=ziara.height=64;
     var z=ziara.getContext('2d'), gr=z.createRadialGradient(32,32,0,32,32,32);
-    gr.addColorStop(0,'rgba(255,236,200,1)'); gr.addColorStop(.14,'rgba(255,180,80,.85)');
-    gr.addColorStop(.45,'rgba(255,156,0,.18)'); gr.addColorStop(1,'rgba(255,156,0,0)');
+    gr.addColorStop(0,'rgba(255,238,205,1)'); gr.addColorStop(.12,'rgba(255,186,90,.9)');
+    gr.addColorStop(.42,'rgba(255,156,0,.2)'); gr.addColorStop(1,'rgba(255,156,0,0)');
     z.fillStyle=gr; z.fillRect(0,0,64,64);
   }
-  function kresliUzly(cas, t){
-    var vel=Math.max(14,Math.min(26,W/40));
-    for(var i=0;i<uzly.length;i++){
-      var u=uzly[i]; if(u.t>cas) continue;
-      var k=Math.min(1,(cas-u.t)/1500), a=ticho?.7:.5+.3*Math.sin(t*6.283/u.per+u.f);
-      var p=ohyb(u);
-      ctx.globalAlpha=a*k*k; var s=vel*u.v; ctx.drawImage(ziara,p.x-s/2,p.y-s/2,s,s);
+  function bodNa(p, d){
+    var b=p.b, lo=0, hi=b.length-1;
+    if(d<=0) return b[0]; if(d>=p.L) return b[hi];
+    while(hi-lo>1){ var m=(lo+hi)>>1; if(b[m].d<d) lo=m; else hi=m; }
+    var k=(d-b[lo].d)/((b[hi].d-b[lo].d)||1);
+    return {x:b[lo].x+(b[hi].x-b[lo].x)*k, y:b[lo].y+(b[hi].y-b[lo].y)*k};
+  }
+  function rozsvietSlovo(){
+    if(!slovo || ticho) return;
+    var n=performance.now(); if(n-posledneSlovo<5000) return; posledneSlovo=n;
+    slovo.classList.remove('svieti'); void slovo.offsetWidth; slovo.classList.add('svieti');
+  }
+  if(slovo) slovo.addEventListener('animationend', function(e){ if(e.animationName==='slovo-svit') slovo.classList.remove('svieti'); });
+  function vysli(iu, odkial, vlna, skokov){
+    if(!skokov && odkial<0) rozsvietSlovo();
+    var u=uzly[iu], moz=[];
+    for(var i=0;i<u.sus.length;i++) if(u.sus[i].k!==odkial) moz.push(u.sus[i]);
+    if(!moz.length) return;
+    if(!vlna) moz=[moz[Math.floor(Math.random()*moz.length)]];
+    for(i=0;i<moz.length;i++){
+      var p=trasy[moz[i].c];
+      pulzy.push({p:p, dop:p.a===iu, s:0, v:RPULZ*(vlna?1.3:1)*(.85+Math.random()*.3), z:iu, k:moz[i].k, vlna:vlna, skokov:skokov||0});
     }
-    ctx.globalAlpha=1;
   }
-  function zapec(){
-    hotove=document.createElement('canvas'); hotove.width=W*dpr; hotove.height=H*dpr;
-    var g=hotove.getContext('2d'); g.scale(dpr,dpr); kresliVlakna(g,1e12,false);
+  function spontanny(){
+    if(pulzy.length>=3) return;
+    vysli(1+Math.floor(Math.random()*stromy.length), -1, 0, 0);
   }
+  function pohniPulzy(dt){
+    for(var i=pulzy.length-1;i>=0;i--){
+      var q=pulzy[i]; q.s += q.v*dt;
+      if(!q.dorazil && q.s>=q.p.L){
+        q.dorazil=true; var u=uzly[q.k];
+        if(!u.okraj){ u.zar=Math.min(1.2,u.zar+(q.vlna?.85:1)); u.kruh=0; }
+        if(q.vlna){ if(u.vlna!==q.vlna){ u.vlna=q.vlna; if(!u.okraj) vysli(q.k, q.z, q.vlna); } }
+        else if(!u.okraj && q.skokov<3 && Math.random()<.5) vysli(q.k, q.z, 0, q.skokov+1);
+      }
+      if(q.s >= q.p.L+CHVOST) pulzy.splice(i,1);
+    }
+  }
+  function kresliPulz(q){
+    var hl=Math.min(q.s,q.p.L), ch=Math.max(0,q.s-CHVOST), KR=16, prev=null;
+    if(hl<=ch) return;
+    ctx.strokeStyle='rgb('+TEPLA+')'; ctx.lineCap='round';
+    for(var i=0;i<=KR;i++){
+      var d=ch+(hl-ch)*i/KR, pt=bodNa(q.p, q.dop?d:q.p.L-d);
+      if(prev){
+        var f=(d-(q.s-CHVOST))/CHVOST;
+        ctx.globalAlpha=Math.max(0,f*f)*.85*Math.min(1,svetlo); ctx.lineWidth=1+1.4*f;
+        ctx.beginPath(); ctx.moveTo(prev.x,prev.y); ctx.lineTo(pt.x,pt.y); ctx.stroke();
+      }
+      prev=pt;
+    }
+    if(q.s<=q.p.L){
+      var sz=VEL*.55; ctx.globalAlpha=Math.min(1,.95*svetlo);
+      ctx.drawImage(ziara, prev.x-sz/2, prev.y-sz/2, sz, sz);
+      ctx.globalAlpha=.9; ctx.fillStyle='rgb(255,248,232)';
+      ctx.beginPath(); ctx.arc(prev.x, prev.y, 1.4, 0, 6.283); ctx.fill();
+    }
+  }
+  function kresliStromy(cas, dych, dt){
+    for(var i=0;i<stromy.length;i++){
+      var s=stromy[i], o=Math.min(1,Math.max(0,(cas-1200)/1500));
+      s.zar *= Math.exp(-dt/2.2);
+      var z=s.zar, x=s.x, y=gy(x)+4, sz=VEL*(1.1+.8*z);
+      var sv=svit*Math.max(0,Math.min(1,1.3-Math.abs(x-svitX)/Math.max(1,svitR)));
+      sz*=1+.5*sv;
+      ctx.globalAlpha=Math.min(1,((TMAVA?.22:.14)+.08*dych+.7*z+.5*sv)*o*svetlo);
+      ctx.drawImage(ziara, x-sz/2, y-sz/2, sz, sz);
+      if(s.kruh<1){
+        s.kruh=Math.min(1,s.kruh+dt/1.8);
+        var kk=1-Math.pow(1-s.kruh,3);
+        ctx.globalAlpha=.3*(1-s.kruh)*(1-s.kruh)*svetlo; ctx.strokeStyle='rgb('+TEPLA+')'; ctx.lineWidth=1;
+        ctx.beginPath(); ctx.ellipse(x, y, 5+VEL*1.1*kk, (5+VEL*1.1*kk)*.5, 0, 0, 6.283); ctx.stroke();
+      }
+    }
+  }
+  function kresliTravu(t, dt){
+    if(naraz<narazCiel) naraz+=Math.min(narazCiel-naraz, dt*.5); else naraz+=(narazCiel-naraz)*Math.min(1,dt*.35);
+    if(!ticho && t>dalsiNaraz){ narazCiel = narazCiel>.1 ? 0 : .5+Math.random()*.5; dalsiNaraz = t+(narazCiel>.1 ? 2+Math.random()*3 : 8+Math.random()*14); }
+    ctx.strokeStyle='rgb('+F.trava+')'; ctx.lineCap='round'; ctx.lineWidth=.9;
+    for(var i=0;i<trava.length;i++){
+      var b=trava[i], by=gy(b.x)+.5;
+      var vietor = ticho ? 0 : Math.sin(t*.9+b.x*.021+b.f)*.08 + naraz*.22*(.7+.3*Math.sin(t*2.1+b.x*.05));
+      var tlak=0;
+      if(dotyk.s>.01){ var dx=b.x-dotyk.x; if(Math.abs(dx)<46 && dotyk.y<by+40) tlak=(dx>0?1:-1)*(1-Math.abs(dx)/46)*.9*dotyk.s; }
+      var u=b.nak+vietor+tlak, tx=b.x+Math.sin(u)*b.h, ty=by-Math.cos(u)*b.h;
+      ctx.globalAlpha=b.a; ctx.beginPath(); ctx.moveTo(b.x,by);
+      ctx.quadraticCurveTo(b.x+(tx-b.x)*.25, by-b.h*.6, tx, ty); ctx.stroke();
+    }
+  }
+  function kresliHuby(cas){
+    for(var i=0;i<huby.length;i++){
+      var h=huby[i], k=ticho?1:Math.max(0,Math.min(1,(cas-h.t)/1400)); if(k<=0) continue;
+      k=1-Math.pow(1-k,3);
+      var by=gy(h.x)+1, vy=h.s*1.05*k, sir=h.s*k, x=h.x, tx=x+Math.sin(h.nak)*vy;
+      ctx.globalAlpha=.95;
+      ctx.strokeStyle=NOHA; ctx.lineWidth=Math.max(1.1,h.s*.26*k); ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(x,by); ctx.quadraticCurveTo(x, by-vy*.5, tx, by-vy); ctx.stroke();
+      ctx.fillStyle=CIAP; ctx.beginPath();
+      ctx.ellipse(tx, by-vy, sir*.62, sir*.42, h.nak, Math.PI, 2*Math.PI); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha=.35; ctx.strokeStyle='rgb(24,53,51)'; ctx.lineWidth=.6;
+      ctx.beginPath(); ctx.moveTo(tx-sir*.6, by-vy+.3); ctx.lineTo(tx+sir*.6, by-vy+.3); ctx.stroke();
+    }
+  }
+  function kresliHroty(h){
+    for(var i=0;i<h.length;i+=2){ var sz=VEL*.2; ctx.globalAlpha=.8; ctx.drawImage(ziara, h[i]-sz/2, h[i+1]-sz/2, sz, sz); }
+  }
+
+  /* ---------- slučka ---------- */
   function snimka(teraz){
     if(!W){ bezi=false; return; }
-    var cas = ticho ? 1e12 : teraz-start, t=teraz/1000;
-    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
-    var dych = ticho ? 1 : .82+.18*(0.5+0.5*Math.sin(t*Math.PI/5));
-    if(dotyk.ciel===0) dotyk.s*=0.94; else dotyk.s+=(1-dotyk.s)*0.15;
-    ctx.globalAlpha=dych;
-    if(cas>koniec && dotyk.s<0.01){ if(!hotove) zapec(); ctx.drawImage(hotove,0,0,W,H); }
-    else kresliVlakna(ctx,cas,true);
+    var cas=teraz-start, rastie=cas<=koniec+1500, dotyka=dotyk.s>.01 || dotyk.ciel;
+    if(!rastie && !dotyka && posl && teraz-posl<30){ if(vidno && !document.hidden) requestAnimationFrame(snimka); else bezi=false; return; }
+    var dt=posl ? Math.min(.06,(teraz-posl)/1000) : .016, t=teraz/1000; posl=teraz;
+    if(dotyk.ciel===0) dotyk.s *= Math.pow(.93, dt*60); else dotyk.s += (1-dotyk.s)*Math.min(1,.15*dt*60);
+    var dych=.5-.5*Math.cos(6.283*(Date.now()%10000)/10000);
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H); ctx.lineCap='round'; ctx.lineJoin='round';
+    pec(cas);
+    ctx.globalAlpha=.9+.1*dych; ctx.drawImage(hotove,0,0,W,H);
+    if(cas<=koniec){
+      var hroty=[];
+      skupina(ctx, korene, F.koren, cas, 1, null, 2);
+      skupina(ctx, hyfy, F.hyfa, cas, 1, hroty, 2);
+      kresliHroty(hroty);
+    }
+    kresliSvit(dt);
+    if(cas>koniec && teraz>dalsi){ spontanny(); dalsi=teraz+3000+Math.random()*4500; }
+    pohniPulzy(dt);
+    for(var i=0;i<pulzy.length;i++) kresliPulz(pulzy[i]);
+    kresliStromy(cas, dych, dt);
+    kresliHuby(cas);
+    kresliTravu(t, dt);
     ctx.globalAlpha=1;
-    kresliUzly(cas,t);
-    if(bezi && !ticho && vidno && !document.hidden) requestAnimationFrame(snimka); else bezi=false;
+    if(vidno && !document.hidden) requestAnimationFrame(snimka); else bezi=false;
   }
-  function chod(){ if(!bezi && vidno && !document.hidden){ bezi=true; requestAnimationFrame(snimka); } }
+  function staticky(){
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H); ctx.lineCap='round'; ctx.lineJoin='round';
+    hotove=null; pec(1e12); ctx.drawImage(hotove,0,0,W,H);
+    for(var i=0;i<stromy.length;i++) stromy[i].zar = i%2 ? .45 : .1;
+    kresliStromy(1e12, .5, 0); kresliHuby(1e12); kresliTravu(0, 0);
+    ctx.globalAlpha=1;
+  }
+  function chod(){
+    if(ticho || bezi || !vidno || document.hidden || !W) return;
+    bezi=true; posl=0; requestAnimationFrame(snimka);
+  }
   function rozmer(){
-    var r=obal.getBoundingClientRect(); if(!r.width) return;
-    var noveW=Math.round(r.width), noveH=Math.round(r.height);
-    if(noveW===W && noveH===H) return;
-    W=noveW; H=noveH; dpr=Math.min(2,window.devicePixelRatio||1);
-    cv.width=W*dpr; cv.height=H*dpr; farby(); rast(); hotove=null;
-    if(!start) start=performance.now();
+    var rc=obal.getBoundingClientRect(); if(!rc.width) return;
+    var nW=Math.round(rc.width), nH=Math.round(rc.height);
+    if(Math.abs(nW-W)<2 && nH===H) return;
+    var prvy=!W;
+    W=nW; H=nH; dpr=Math.min(2, window.devicePixelRatio||1);
+    cv.width=zad.width=W*dpr; cv.height=zad.height=H*dpr;
+    VEL=Math.max(22,Math.min(38,W/34)); CHVOST=Math.max(40,Math.min(90,W*.06)); RPULZ=Math.max(55,Math.min(110,W/10));
     if(!ziara) pripravZiaru();
-    if(ticho) requestAnimationFrame(snimka); else chod();
+    farby(); postav(); hotove=null; hotoveH=null; teply=null; svitC=null; ziaraP=null; kresliZem();
+    if(ticho){ staticky(); return; }
+    var teraz=performance.now();
+    start = prvy ? teraz : teraz-koniec-1600;
+    dalsi = start+koniec+600; dalsiNaraz = teraz/1000+6;
+    chod();
   }
-  if(window.ResizeObserver) new ResizeObserver(rozmer).observe(obal); else { rozmer(); window.addEventListener('resize',rozmer); }
+  if(window.ResizeObserver) new ResizeObserver(rozmer).observe(obal); else { rozmer(); window.addEventListener('resize', rozmer); }
   if(window.IntersectionObserver) new IntersectionObserver(function(e){ vidno=e[0].isIntersecting; chod(); }).observe(obal);
   document.addEventListener('visibilitychange', chod);
+  if(window.MutationObserver) new MutationObserver(function(){ if(W){ farby(); if(ticho) staticky(); } })
+    .observe(koren, {attributes:true, attributeFilter:['data-cas']});
+
+  // VCHOD POD POVRCH · po kliknutí na „les“ (keď je zem v úvode na obrazovke) zem narastie cez celú obrazovku
+  // a človek do nej klesne. Riadené cez requestAnimationFrame, aby to bolo v rytme ostatného pohybu.
+  K.podaVchod = function(hotovo){
+    if(!TMAVA || ticho || !W) return false;
+    var rc=obal.getBoundingClientRect(), vh=window.innerHeight;
+    if(rc.bottom<40 || rc.top>vh-40) return false;
+    var hore=rc.top+G, dole=Math.min(vh, rc.top+H*.82);
+    var v=document.createElement('div'); v.className='vchod-zem'; v.setAttribute('aria-hidden','true');
+    var sn=document.createElement('canvas'); sn.width=W*dpr; sn.height=(H-G)*dpr;
+    var sg=sn.getContext('2d');
+    sg.drawImage(zad, 0, G*dpr, W*dpr, (H-G)*dpr, 0, 0, W*dpr, (H-G)*dpr);
+    sg.drawImage(cv, 0, G*dpr, W*dpr, (H-G)*dpr, 0, 0, W*dpr, (H-G)*dpr);
+    sn.style.width=W+'px'; sn.style.height=(H-G)+'px'; sn.style.top=hore+'px'; sn.style.left=rc.left+'px';
+    v.appendChild(sn); document.body.appendChild(v);
+    var t0=performance.now(), DL=1500, main=document.querySelector('main');
+    function krok(teraz){
+      var k=Math.min(1,(teraz-t0)/DL), e=k<.5 ? 4*k*k*k : 1-Math.pow(-2*k+2,3)/2;
+      var ch='inset('+(hore*(1-e)).toFixed(1)+'px 0 '+((vh-dole)*(1-e)).toFixed(1)+'px 0)';
+      v.style.clipPath=ch; v.style.webkitClipPath=ch;
+      // kamera klesá: zem sa priblíži a posúva nahor, stránka nad ňou odchádza hore
+      sn.style.transform='translateY('+(-(hore-vh*.08)*e).toFixed(1)+'px) scale('+(1+1.6*e).toFixed(3)+')';
+      sn.style.opacity=(1-.55*e).toFixed(3);
+      if(main) main.style.transform='translateY('+(-vh*.12*e).toFixed(1)+'px)';
+      if(k<1) requestAnimationFrame(krok); else hotovo();
+    }
+    requestAnimationFrame(krok);
+    return true;
+  };
+  // po návrate tlačidlom Späť (stránka z pamäte prehliadača) zem odstrániť a stránku vrátiť na miesto
+  window.addEventListener('pageshow', function(){
+    var v=document.querySelectorAll('.vchod-zem');
+    for(var i=0;i<v.length;i++) v[i].parentNode.removeChild(v[i]);
+    var m=document.querySelector('main'); if(m) m.style.transform='';
+  });
+
+  if(slovo && !ticho){
+    var zapni=function(){
+      var rl=slovo.getBoundingClientRect(), ro=obal.getBoundingClientRect();
+      svitX=rl.left+rl.width/2-ro.left; if(svit<.05) svitR=0; svitCiel=1; chod();
+    };
+    var vypni=function(){ svitCiel=0; chod(); };
+    slovo.addEventListener('mouseenter', zapni); slovo.addEventListener('mouseleave', vypni);
+    slovo.addEventListener('focus', zapni); slovo.addEventListener('blur', vypni);
+  }
   if(!ticho){
-    var pohyb=function(e){ var r=obal.getBoundingClientRect(); dotyk.x=e.clientX-r.left; dotyk.y=e.clientY-r.top; dotyk.ciel=1; chod(); };
-    obal.addEventListener('pointermove',pohyb); obal.addEventListener('pointerdown',pohyb);
-    obal.addEventListener('pointerleave',function(){ dotyk.ciel=0; });
-    obal.addEventListener('pointerup',function(e){ if(e.pointerType!=='mouse') dotyk.ciel=0; });
+    var pohyb=function(e){ var rc=obal.getBoundingClientRect(); dotyk.x=e.clientX-rc.left; dotyk.y=e.clientY-rc.top; dotyk.ciel=1; chod(); };
+    obal.addEventListener('pointermove', pohyb);
+    obal.addEventListener('pointerdown', function(e){
+      pohyb(e);
+      var teraz=performance.now(); if(teraz-start<koniec || teraz-poslednaVlna<1400) return;
+      poslednaVlna=teraz;
+      var best=1, bd=1e12;
+      for(var i=1;i<=stromy.length;i++){ var d=Math.abs(uzly[i].x-dotyk.x); if(d<bd){ bd=d; best=i; } }
+      vlnaId++; uzly[best].vlna=vlnaId; uzly[best].zar=1.2; uzly[best].kruh=0;
+      vysli(best, -1, vlnaId);                      // ťuknutie pošle svetlo celým lesom
+    });
+    obal.addEventListener('pointerleave', function(){ dotyk.ciel=0; });
+    obal.addEventListener('pointerup', function(e){ if(e.pointerType!=='mouse') dotyk.ciel=0; });
+    obal.addEventListener('pointercancel', function(){ dotyk.ciel=0; });
   }
 })();
 
@@ -1159,6 +1649,8 @@
       zem.className = 'klesnutie'; zem.setAttribute('aria-hidden','true');
       document.body.appendChild(zem);
       try{ sessionStorage.setItem('kompas-pod','1'); }catch(err){}
+      // keď je v úvode na obrazovke zem, vchod vedie cez ňu (KOMPONENT: PÔDA V ÚVODE)
+      if(K.podaVchod && K.podaVchod(function(){ location.href = ciel; })){ zem.parentNode.removeChild(zem); return; }
       zem.getBoundingClientRect();
       requestAnimationFrame(function(){ zem.classList.add('ide'); });
       setTimeout(function(){ location.href = ciel; }, 1350);
