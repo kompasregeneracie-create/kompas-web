@@ -39,9 +39,9 @@ PREKLADY = [
     ('href="assets/kompas.css', 'href="../assets/kompas.css', 'href="../assets/kompas.css'),
     ('src="assets/kompas.js', 'src="../assets/kompas.js', 'src="../assets/kompas.js'),
     ('<img src="assets/logo', '<img src="../assets/logo', '<img src="../assets/logo', 2),
-    ('src="obrazky/', 'src="../obrazky/', 'src="../obrazky/', 7),
-    ('srcset="obrazky/', 'srcset="../obrazky/', 'srcset="../obrazky/', 6),
-    (', obrazky/', ', ../obrazky/', ', ../obrazky/', 6),
+    ('src="obrazky/', 'src="../obrazky/', 'src="../obrazky/', 8),
+    ('srcset="obrazky/', 'srcset="../obrazky/', 'srcset="../obrazky/', 7),
+    (', obrazky/', ', ../obrazky/', ', ../obrazky/', 7),
 
     # ---- menu ----
     ('Preskočiť na obsah', 'Přeskočit na obsah', 'Skip to content'),
@@ -196,8 +196,7 @@ PREKLADY = [
     ('Turné s&nbsp;filmom o&nbsp;životnom diele Stanislava Grofa a&nbsp;s&nbsp;filmom Civilizácia Petra Horkého a&nbsp;egyptológa Miroslava Bártu. Prednášky a&nbsp;diskusie s&nbsp;tvorcom, spolu okolo 800 ľudí.',
      'Turné s&nbsp;filmem o&nbsp;celoživotním díle Stanislava Grofa a&nbsp;s&nbsp;filmem Civilizace Petra Horkého a&nbsp;egyptologa Miroslava Bárty. Přednášky a&nbsp;diskuse s&nbsp;tvůrcem, celkem kolem 800 lidí.',
      "A tour with a film about Stanislav Grof's life's work and the film Civilizace by Petr Horký and Egyptologist Miroslav Bárta. Talks and discussions with the filmmaker, around 800 people in total."),
-    ('aria-label="Diskusia po filme Viliama Poltikoviča"', 'aria-label="Diskuse po filmu Viliama Poltikoviče"', "aria-label=\"Discussion after Viliam Poltikovič's film\""),
-    ('>Fotka: Poltikovič<', '>Fotka: Poltikovič<', '>Photo: Poltikovič<'),
+    ('alt="Viliam Poltikovič, Michal Marguš, Alma Indira a Natália Puklušová, podujatie Smrť ako brána"', 'alt="Viliam Poltikovič, Michal Marguš, Alma Indira a Natália Puklušová, akce Smrť ako brána"', 'alt="Viliam Poltikovič, Michal Marguš, Alma Indira and Natália Puklušová, the event Death as a Gateway"'),
     ('<h3>Nový prístup k&nbsp;smrti</h3>', '<h3>Nový přístup ke smrti</h3>', '<h3>A new approach to death</h3>'),
     ('Premietania filmu Viliama Poltikoviča o&nbsp;téme, ktorej sa bežne vyhýbame. Prišlo okolo 400 ľudí.',
      'Promítání filmu Viliama Poltikoviče o&nbsp;tématu, kterému se běžně vyhýbáme. Přišlo kolem 400 lidí.',
