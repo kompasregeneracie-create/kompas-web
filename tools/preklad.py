@@ -39,9 +39,9 @@ PREKLADY = [
     ('href="assets/kompas.css', 'href="../assets/kompas.css', 'href="../assets/kompas.css'),
     ('src="assets/kompas.js', 'src="../assets/kompas.js', 'src="../assets/kompas.js'),
     ('<img src="assets/logo', '<img src="../assets/logo', '<img src="../assets/logo', 2),
-    ('src="obrazky/', 'src="../obrazky/', 'src="../obrazky/', 9),
-    ('srcset="obrazky/', 'srcset="../obrazky/', 'srcset="../obrazky/', 8),
-    (', obrazky/', ', ../obrazky/', ', ../obrazky/', 8),
+    ('src="obrazky/', 'src="../obrazky/', 'src="../obrazky/', 10),
+    ('srcset="obrazky/', 'srcset="../obrazky/', 'srcset="../obrazky/', 9),
+    (', obrazky/', ', ../obrazky/', ', ../obrazky/', 9),
 
     # ---- menu ----
     ('Preskočiť na obsah', 'Přeskočit na obsah', 'Skip to content'),
@@ -295,8 +295,7 @@ PREKLADY = [
     # ---- ľudia ----
     ('<p class="stitok">Ľudia za Kompasom</p>', '<p class="stitok">Lidé za Kompasem</p>', '<p class="stitok">The people behind Kompas</p>'),
     ('<h2 id="n-ludia">Kto za tým stojí</h2>', '<h2 id="n-ludia">Kdo za tím stojí</h2>', '<h2 id="n-ludia">Who is behind it</h2>'),
-    ('aria-label="Michal Marguš, zakladateľ Kompasu Regenerácie"', 'aria-label="Michal Marguš, zakladatel Kompasu Regenerácie"', 'aria-label="Michal Marguš, founder of Kompas Regenerácie"'),
-    ('>Fotka: Michal<', '>Fotka: Michal<', '>Photo: Michal<'),
+    ('alt="Michal Marguš, zakladateľ Kompasu Regenerácie"', 'alt="Michal Marguš, zakladatel Kompasu Regenerácie"', 'alt="Michal Marguš, founder of Kompas Regenerácie"'),
     ('<p class="stitok">Zakladateľ</p>', '<p class="stitok">Zakladatel</p>', '<p class="stitok">Founder</p>'),
     ('Iniciatívu založil spolu s&nbsp;priateľmi, najprv pod menom Kruh Zeme. Neskôr z&nbsp;nej vyrástol Kompas Regenerácie ako pokračovanie vízie sveta, v&nbsp;ktorom nikto nie je sám, keď potrebuje druhého, a&nbsp;v&nbsp;ktorom žijeme v&nbsp;súlade s&nbsp;prírodou. Organizuje podujatia aj vzdelávanie. Žil v&nbsp;štyroch komunitách.',
      'Iniciativu založil spolu s&nbsp;přáteli, nejprve pod jménem Kruh Zeme. Později z&nbsp;ní vyrostl Kompas Regenerácie jako pokračování vize světa, ve kterém nikdo není sám, když potřebuje druhého, a&nbsp;ve kterém žijeme v&nbsp;souladu s&nbsp;přírodou. Organizuje akce i&nbsp;vzdělávání. Žil ve čtyřech komunitách.',
