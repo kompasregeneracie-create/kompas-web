@@ -1137,3 +1137,51 @@
   b.hidden = false;
   b.addEventListener('click', function(){ o.remove(); try{ localStorage.setItem(kluc,'zavrety'); }catch(e){} });
 })();
+
+/* =========================================================
+   KOMPONENT: POD POVRCHOM · vstup cez „les“, klesnutie, hĺbkomer
+   Vstup: <a class="vstup-les" data-pod-povrch href="pod-povrchom/">les</a>
+   Bez JS je to obyčajný odkaz. Pri prefers-reduced-motion sa ide rovno, bez klesnutia.
+   ========================================================= */
+(function(){
+  var K = window.Kompas || {};
+  var vstupy = document.querySelectorAll('a[data-pod-povrch]');
+  for(var i=0;i<vstupy.length;i++){
+    var a = vstupy[i];
+    // svetielko po vlákne: každý návštevník ho uvidí v inom rytme, ako list vo vetre
+    a.style.setProperty('--svetlo', (22+Math.random()*16).toFixed(1)+'s');
+    a.style.setProperty('--svetlo-start', (5+Math.random()*9).toFixed(1)+'s');
+    a.addEventListener('click', function(e){
+      if(K.menejPohybu || e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var ciel = this.href;
+      var zem = document.createElement('div');
+      zem.className = 'klesnutie'; zem.setAttribute('aria-hidden','true');
+      document.body.appendChild(zem);
+      try{ sessionStorage.setItem('kompas-pod','1'); }catch(err){}
+      zem.getBoundingClientRect();
+      requestAnimationFrame(function(){ zem.classList.add('ide'); });
+      setTimeout(function(){ location.href = ciel; }, 1350);
+    });
+  }
+  // po návrate tlačidlom Späť (stránka z pamäte prehliadača) zem odstrániť
+  window.addEventListener('pageshow', function(){
+    var z = document.querySelectorAll('.klesnutie');
+    for(var j=0;j<z.length;j++) z[j].parentNode.removeChild(z[j]);
+  });
+
+  // hĺbkomer na podstránke
+  var meter = document.querySelector('.hlbkomer');
+  var vrstvy = document.querySelectorAll('[data-hlbka]');
+  if(!meter || !vrstvy.length || !('IntersectionObserver' in window)) return;
+  var text = meter.querySelector('.hlbkomer__text');
+  var io = new IntersectionObserver(function(zaznamy){
+    zaznamy.forEach(function(z){
+      if(!z.isIntersecting) return;
+      var idx = Array.prototype.indexOf.call(vrstvy, z.target);
+      text.textContent = z.target.getAttribute('data-hlbka');
+      meter.style.setProperty('--hlbka-y', (idx/(vrstvy.length-1)*100).toFixed(1)+'%');
+    });
+  }, {rootMargin:'-45% 0px -45% 0px'});
+  for(var k=0;k<vrstvy.length;k++) io.observe(vrstvy[k]);
+})();

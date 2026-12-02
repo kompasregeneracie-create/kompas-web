@@ -57,7 +57,10 @@ PREKLADY = [
     ('href="#pripravujeme">Najbližšie podujatia</a>', 'href="#pripravujeme">Nejbližší akce</a>', 'href="#pripravujeme">Upcoming events</a>', 2),
 
     # ---- úvod ----
-    ('Sme prepojení ako les. Len sme na to zabudli.', 'Jsme propojení jako les. Jen jsme na to zapomněli.', 'We are connected like a forest. We just forgot.', 2),
+    ('<h1 id="n-uvod">Sme prepojení ako <a class="vstup-les" data-pod-povrch href="pod-povrchom/">les</a>. Len sme na to zabudli.</h1>',
+     '<h1 id="n-uvod">Jsme propojení jako <a class="vstup-les" data-pod-povrch href="../pod-povrchom/">les</a>. Jen jsme na to zapomněli.</h1>',
+     '<h1 id="n-uvod">We are connected like a forest. We just forgot.</h1>'),
+    ('Sme prepojení ako les. Len sme na to zabudli.', 'Jsme propojení jako les. Jen jsme na to zapomněli.', 'We are connected like a forest. We just forgot.'),
     ('Podujatia, vzdelávanie a&nbsp;komunita pre život v&nbsp;súlade so sebou, s&nbsp;druhými a&nbsp;s&nbsp;prírodou.',
      'Akce, vzdělávání a&nbsp;komunita pro život v&nbsp;souladu se sebou, s&nbsp;druhými a&nbsp;s&nbsp;přírodou.',
      'Events, learning and community for living in harmony with yourself, with others and with nature.'),
@@ -314,8 +317,8 @@ PREKLADY = [
 
     # ---- pätička ----
     ('Smerom k&nbsp;regeneratívnej budúcnosti a&nbsp;vnútornej rovnováhe.', 'Směrem k&nbsp;regenerativní budoucnosti a&nbsp;vnitřní rovnováze.', 'Towards a regenerative future and inner balance.'),
-    ('Podhubie na tejto stránke vyrastie pri každej návšteve trochu inak, ako v&nbsp;lese.',
-     'Podhoubí na této stránce vyroste při každé návštěvě trochu jinak, jako v&nbsp;lese.',
+    ('Podhubie na tejto stránke vyrastie pri každej návšteve trochu inak, ako v&nbsp;<a class="vstup-les" data-pod-povrch href="pod-povrchom/">lese</a>.',
+     'Podhoubí na této stránce vyroste při každé návštěvě trochu jinak, jako v&nbsp;<a class="vstup-les" data-pod-povrch href="../pod-povrchom/">lese</a>.',
      'The mycelium on this page grows a little differently with every visit, just like in a forest.'),
     ('Kompas Regenerácie je projekt občianskeho združenia Kruh Zeme, IČO 53772270, J.&nbsp;Bánika 1990/14, 960&nbsp;01 Zvolen.',
      'Kompas Regenerácie je projekt občanského sdružení Kruh Zeme (Slovensko), IČO 53772270, J.&nbsp;Bánika 1990/14, 960&nbsp;01 Zvolen.',
@@ -363,7 +366,7 @@ def znacka_verzie():
     """Za odkaz na kompas.css a kompas.js pridá ?v=… podľa obsahu súboru,
     aby prehliadače po zmene nenačítali starú verziu z pamäte."""
     import hashlib, re
-    for subor in ('index.html', os.path.join('gabor-qa', 'index.html')):
+    for subor in ('index.html', os.path.join('gabor-qa', 'index.html'), os.path.join('pod-povrchom', 'index.html')):
         cesta = os.path.join(KOREN, subor)
         if not os.path.exists(cesta): continue
         s = open(cesta, encoding='utf-8').read()
