@@ -436,6 +436,7 @@ PREKLADY_GABOR = [
     ('Prvé svetielka sa rozsvietia, keď sa spustí registrácia.', 'První světýlka se rozsvítí, až se spustí registrace.'),
     ('data-zdroj="registracie.json"', 'data-zdroj="../../gabor-qa/registracie.json"'),
     ('data-stoj="Zastaviť svetlá" data-pusti="Pustiť svetlá" hidden>Zastaviť svetlá</button>', 'data-stoj="Zastavit světla" data-pusti="Pustit světla" hidden>Zastavit světla</button>'),
+    ('Organizuje Kompas Regenerácie v&nbsp;spolupráci s&nbsp;', 'Pořádá Kompas Regenerácie ve spolupráci s&nbsp;'),
     # program, pre koho
     ('Štvrtok 17. decembra', 'Čtvrtek 17. prosince'),
     ('<strong>Kruhy zdieľania.</strong> Pre tých, ktorí sa na ne prihlásia vopred.', '<strong>Sdílecí kruhy.</strong> Pro ty, kdo se na ně přihlásí předem.'),
