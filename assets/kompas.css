@@ -645,3 +645,8 @@ h1,h2,h3,.h3{letter-spacing:-.005em}
 .oznam__zavri{flex:none;width:40px;height:40px;margin:-8px -10px -8px 0;border:0;background:transparent;color:inherit;font-size:1.5rem;line-height:1;cursor:pointer;border-radius:8px}
 .oznam__zavri:focus-visible{outline:2px solid var(--oranz)}
 @media (max-width:520px){.oznam{font-size:.86rem;padding:9px 12px 9px 16px}.oznam p{text-align:left}}
+/* oznam = zelený prechod Kompasu; tenký pásik pod ním sa skryje */
+.oznam{background:var(--prechod)}
+.oznam + .pasik-hore{display:none}
+.oznam__svetlo{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:10px;vertical-align:1px;
+  background:#ffcf8a;box-shadow:0 0 0 3px rgba(255,156,0,.25),0 0 12px 3px rgba(255,180,80,.55)}
