@@ -693,8 +693,9 @@ img.osoba__foto{display:block}
 .workshopy h3{font-size:1.3rem;margin-bottom:10px}
 .workshopy>p{max-width:62ch;margin-bottom:16px}
 .workshopy .mriezka{margin-bottom:16px}
-.fotky-workshop{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin-top:8px}
-@media (max-width:640px){.fotky-workshop{grid-template-columns:1fr 1fr}.fotky-workshop .foto:first-child{grid-column:1/-1}}
+.fotky-workshop{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:8px}
+.fotky-workshop .foto--siroka{grid-column:1/-1;--pomer:21/9}
+@media (max-width:640px){.fotky-workshop .foto:first-child{grid-column:1/-1}.fotky-workshop .foto--siroka{--pomer:16/9}}
 .fotky-workshop .foto:not(:has(img)){background:var(--salvia-jemna);border:1.5px dashed var(--salvia);display:grid;place-items:center}
 .fotky-workshop .foto:not(:has(img)) .foto__popis{display:block;position:static;font-size:.85rem;color:var(--salvia-text);background:none;padding:8px;text-align:center}
 .stretnutia{margin-top:clamp(36px,5vw,56px)}
@@ -708,3 +709,6 @@ img.osoba__foto{display:block}
 .fotky-workshop .foto__obraz{width:100%;height:100%;object-fit:cover;display:block}
 .fotky-workshop .foto{--pomer:3/2}
 .fotky-workshop .foto:first-child{--pomer:3/2}
+.fotky-workshop .foto.foto--siroka{--pomer:21/9}
+@media (max-width:640px){.fotky-workshop .foto.foto--siroka{--pomer:16/9}}
+@media (max-width:640px){.fotky-workshop .foto:nth-child(4){grid-column:1/-1;--pomer:16/9}}
