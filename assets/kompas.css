@@ -877,3 +877,10 @@ body.pod{background:linear-gradient(to bottom,#21423d 0%,#183533 28%,#122b29 62%
 /* voľba návštevníka Zastaviť pohyb: rovnako ako systémové obmedzenie pohybu */
 html.pohyb-stoj *,html.pohyb-stoj *::before,html.pohyb-stoj *::after{animation:none!important}
 html.pohyb-stoj .zavoj,html.pohyb-stoj .klesnutie{display:none}
+
+/* ===== Úvod na mobile viac dýcha (2. 12. 2026): les nižšie, viac vzduchu nad ním ===== */
+@media (max-width:760px){
+  .uvod .uvodny--hlavny{margin-top:32px}
+  .uvod .poda{margin-top:48px}
+  .uvod{padding-bottom:6px}
+}
