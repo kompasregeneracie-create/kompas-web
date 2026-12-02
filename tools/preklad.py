@@ -128,7 +128,7 @@ PREKLADY = [
     ('<span class="cip">Zatiaľ na pozvanie</span>', '<span class="cip">Zatím na pozvání</span>', '<span class="cip">Invitation only for now</span>'),
     ('>Chcem pozvánku</a>', '>Chci pozvánku</a>', '>I want an invitation</a>'),
     ('<h3>Vzdelávajte sa</h3>', '<h3>Vzdělávejte se</h3>', '<h3>Learn</h3>'),
-    ('Kurzy a&nbsp;stretnutia, na ktorých sa naučíte lepšie rozumieť sebe, svojmu telu aj ľuďom okolo seba. Od práce s&nbsp;telom cez Compassionate Inquiry až po to, ako založiť a&nbsp;udržať komunitu.', 'Kurzy a&nbsp;setkání, na kterých se naučíte lépe rozumět sobě, svému tělu i&nbsp;lidem kolem sebe. Od práce s&nbsp;tělem přes Compassionate Inquiry až po to, jak založit a&nbsp;udržet komunitu.', 'Courses and gatherings where you learn to understand yourself, your body and the people around you better. From bodywork through Compassionate Inquiry to how to start and sustain a community.'),
+    ('Kurzy a&nbsp;stretnutia, na ktorých sa naučíte lepšie rozumieť sebe, svojmu telu aj ľuďom okolo seba.', 'Kurzy a&nbsp;setkání, na kterých se naučíte lépe rozumět sobě, svému tělu i&nbsp;lidem kolem sebe.', 'Courses and gatherings where you learn to understand yourself, your body and the people around you better.'),
     ('Telo ako kompas s&nbsp;Dorothe Trassl', 'Tělo jako kompas s&nbsp;Dorothe Trassl', 'Body as a Compass with Dorothe Trassl'),
     ('<h3>Žite to</h3>', '<h3>Žijte to</h3>', '<h3>Live it</h3>'),
     ('Ekodedina, rodinné a&nbsp;komunitné bývanie. Pre tých, ktorých zaujíma komunitný život, či už v&nbsp;komunite chcú bývať, alebo chcú najprv zistiť, ako to funguje.',
