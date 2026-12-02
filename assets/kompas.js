@@ -1023,7 +1023,7 @@
         t += KROK/RYCHLOST*1000;
         b.push({x:x,y:y,t:t});
         if(x<-10||x>W+10) break;
-        if(hlbka<3 && i>3 && r()<0.075){
+        if(hlbka<3 && i>3 && r()<0.075*Math.min(1,520/W)){
           var na = a + (r()<.5?-1:1)*(0.5+r()*0.6);
           vetva(x,y,na,dlzka*(0.25+r()*0.3),hr*0.62,t,hlbka+1,0);
           if(r()<0.5) uzly.push({x:x,y:y,t:t+300,f:r()*6.283,per:6+r()*6,v:.7+r()*.6});
@@ -1044,6 +1044,7 @@
     // pár koreňov smerom dole
     for(var k=0;k<4;k++) vetva(cx+(r()-.5)*W*.3, cy, Math.PI/2+(r()-.5)*1.2, H*0.6, 1, 300+k*120, 1, 0);
     uzly.unshift({x:cx,y:cy,t:200,f:0,per:9,v:1.15});
+    if(uzly.length>20){ var ost=uzly.slice(1).filter(function(){ return r()<19/(uzly.length-1); }); uzly=[uzly[0]].concat(ost); }
   }
 
   function ohyb(p){
