@@ -33,7 +33,7 @@
   REGISTRÁCIA: formulár posiela údaje na registracia.php (na hostingu), ten ich uloží do SmartEmailingu
   (zoznam 117 všetci, 120 kruh zdieľania). API kľúč je len na hostingu v gabor-qa/se-config.php.
 -->
-<link rel="stylesheet" href="../assets/kompas.css?v=9645b6e5">
+<link rel="stylesheet" href="../assets/kompas.css?v=65e0e1c5">
 </head>
 <body class="stranka-podujatia">
 <div class="pasik-hore" aria-hidden="true"></div>
@@ -249,6 +249,11 @@
       <input id="f-meno" name="meno" type="text" autocomplete="name" required>
       <label for="f-mail">E-mail</label>
       <input id="f-mail" name="email" type="email" autocomplete="email" required>
+      <label for="f-mesto">Mesto <span class="nepovinne">(nepovinné)</span></label>
+      <input id="f-mesto" name="mesto" type="text" autocomplete="address-level2" maxlength="80">
+      <label for="f-tel">Telefón <span class="nepovinne">(nepovinné)</span></label>
+      <input id="f-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="f-tel-pozn">
+      <p class="pole-pozn" id="f-tel-pozn">Pošleme vám SMS pripomienku v&nbsp;deň večera.</p>
       <fieldset class="krajina"><legend>Odkiaľ ste?</legend><label><input type="radio" name="krajina" value="sk" checked required> Slovensko</label><label><input type="radio" name="krajina" value="cz" required> Česko</label></fieldset>
       <label class="suhlas"><input type="checkbox" name="kruh" value="ano"> Chcem ostať aj na kruhu (19:30 – 21:00). Počet miest je obmedzený.</label>
       <p class="kruh-miesta" data-max="85" data-1="Zostáva ešte posledné voľné miesto." data-2="Zostávajú ešte {n} voľné miesta." data-5="Zostáva ešte {n} voľných miest." data-plne="Kruhy sú už plné. Na rozhovor s&nbsp;Gaborom sa registrovať môžete." hidden></p>

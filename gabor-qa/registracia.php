@@ -72,6 +72,7 @@ if (trim((string)($_POST['web'] ?? '')) !== '') koniec(true, 'ok');
 $meno   = trim(preg_replace('/\s+/u', ' ', (string)($_POST['meno'] ?? '')) ?? '');
 $email  = trim((string)($_POST['email'] ?? ''));
 $kruh   = ($_POST['kruh'] ?? '') === 'ano';
+$mesto  = mb_substr(trim(preg_replace('/\s+/u', ' ', (string)($_POST['mesto'] ?? '')) ?? ''), 0, 80);
 $krajina = ($_POST['krajina'] ?? '') === 'cz' ? 'cz' : (($_POST['krajina'] ?? '') === 'sk' ? 'sk' : '');
 $suhlas = ($_POST['suhlas'] ?? '') === '1';
 
@@ -104,32 +105,25 @@ if ($kruh) {
     if (is_array($p) && (int)($p['kruh'] ?? 0) >= KRUH_MAX) $kruh = false;
 }
 $zoznamy = [['id' => ZOZNAM_VSETCI, 'status' => 'confirmed']];
+$telefon = upravTelefon((string)($_POST['telefon'] ?? ''), $krajina);
 if ($kruh) $zoznamy[] = ['id' => ZOZNAM_KRUH, 'status' => 'confirmed'];
 
-$telo = json_encode([
-    'settings' => ['update' => true, 'skip_invalid_emails' => false],
-    'data' => [[
-        'emailaddress' => $email,
-        'name'         => $meno,
-        'language'     => $jazyk === 'cz' ? 'cs_CZ' : 'sk_SK',
-        'contactlists' => $zoznamy,
-    ]],
-], JSON_UNESCAPED_UNICODE);
+$kontakt = [
+    'emailaddress' => $email,
+    'name'         => $meno,
+    'language'     => $jazyk === 'cz' ? 'cs_CZ' : 'sk_SK',
+    'contactlists' => $zoznamy,
+];
+$navyse = [];
+if ($mesto !== '')   $navyse['town'] = $mesto;
+if ($telefon !== '') $navyse['cellphone'] = $telefon;
 
-$ch = curl_init($nastavenia['api_url'] ?? API_URL);
-curl_setopt_array($ch, [
-    CURLOPT_POST           => true,
-    CURLOPT_POSTFIELDS     => $telo,
-    CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'Accept: application/json'],
-    CURLOPT_USERPWD        => trim((string)$nastavenia['email']) . ':' . trim((string)$nastavenia['api_kluc']),
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_CONNECTTIMEOUT => 5,
-    CURLOPT_TIMEOUT        => 15,
-]);
-$odpoved = curl_exec($ch);
-$stav    = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
-$chyba   = curl_error($ch);
-curl_close($ch);
+[$stav, $odpoved, $chyba] = posli($nastavenia, $kontakt + $navyse);
+// ak SmartEmailing odmietne mesto alebo telefón, registráciu nestratíme: pošleme bez nich
+if ($stav === 422 && $navyse) {
+    error_log('[kompas registracia] SmartEmailing odmietol mesto/telefón, posielam bez nich');
+    [$stav, $odpoved, $chyba] = posli($nastavenia, $kontakt);
+}
 
 if ($stav === 200 || $stav === 201) {
     pripocitaj($email, $krajina, $kruh);
@@ -170,4 +164,36 @@ function pripocitaj(string $email, string $krajina, bool $kruh): void {
     } catch (\Throwable $e) {
         error_log('[kompas registracia] pocitadlo: ' . $e->getMessage());
     }
+}
+
+function posli(array $nastavenia, array $kontakt): array {
+    $telo = json_encode([
+        'settings' => ['update' => true, 'skip_invalid_emails' => false],
+        'data'     => [$kontakt],
+    ], JSON_UNESCAPED_UNICODE);
+    $ch = curl_init($nastavenia['api_url'] ?? API_URL);
+    curl_setopt_array($ch, [
+        CURLOPT_POST           => true,
+        CURLOPT_POSTFIELDS     => $telo,
+        CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'Accept: application/json'],
+        CURLOPT_USERPWD        => trim((string)$nastavenia['email']) . ':' . trim((string)$nastavenia['api_kluc']),
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT        => 15,
+    ]);
+    $odpoved = curl_exec($ch);
+    $stav    = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $chyba   = curl_error($ch);
+    curl_close($ch);
+    return [$stav, $odpoved, $chyba];
+}
+
+// Telefón do tvaru +421… / +420…; ak sa nedá rozumne upraviť, nepošle sa.
+function upravTelefon(string $t, string $krajina): string {
+    $t = preg_replace('/[^\d+]/', '', $t) ?? '';
+    if ($t === '') return '';
+    if (strpos($t, '00') === 0) $t = '+' . substr($t, 2);
+    if ($t[0] === '0') $t = ($krajina === 'cz' ? '+420' : '+421') . substr($t, 1);
+    elseif ($t[0] !== '+' && strlen($t) === 9) $t = ($krajina === 'cz' ? '+420' : '+421') . $t;
+    return preg_match('/^\+\d{9,14}$/', $t) ? $t : '';
 }
