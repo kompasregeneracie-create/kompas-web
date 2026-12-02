@@ -237,7 +237,7 @@ PREKLADY = [
      'Projekt povstal z&nbsp;popela, když Michala kontaktovala Frederika a&nbsp;spolu se do toho znovu pustili. Skupina vznikla na prvním veřejném workshopu a&nbsp;od té doby se nerozešla.',
      'The project rose from the ashes when Frederika contacted Michal and the two of them took it up again. The group formed at our first public workshop and has stayed together ever since.'),
     ('„Konečne tu niekto realizuje sen, ktorý mám už dlho.“', '„Konečně tu někdo uskutečňuje sen, který mám už dlouho.“', '“Finally someone here is making real a dream I have had for a long time.”'),
-    ('<footer>člen skupiny</footer>', '<footer>člen skupiny</footer>', '<footer>group member</footer>'),
+    ('<footer>Matej, člen skupiny</footer>', '<footer>Matej, člen skupiny</footer>', '<footer>Matej, group member</footer>'),
     ('aria-label="Cesta k ekodedine po fázach"', 'aria-label="Cesta k ekovesnici po fázích"', 'aria-label="The path to the ecovillage, phase by phase"'),
     ('<span class="cesta__tu">Tu sme</span>', '<span class="cesta__tu">Tady jsme</span>', '<span class="cesta__tu">We are here</span>'),
     ('<strong>Základ skupiny</strong><span>Skupina sa stretáva a&nbsp;hľadá pozemok.</span>',
