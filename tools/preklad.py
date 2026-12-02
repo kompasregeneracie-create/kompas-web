@@ -75,7 +75,6 @@ PREKLADY = [
 
     # ---- čomu sa venujeme ----
     ('<p class="stitok">Štyri cesty, ako sa zapojiť</p>', '<p class="stitok">Čtyři cesty, jak se zapojit</p>', '<p class="stitok">Four ways to take part</p>'),
-    ('<span class="cip">Pripravujeme</span>', '<span class="cip">Připravujeme</span>', '<span class="cip">In preparation</span>', 1),
     ('">Záznam konferencie</a>', '">Záznam konference</a>', '">Conference recording</a>'),
     ('">Telo ako kompas</a>', '">Tělo jako kompas</a>', '">Body as a Compass</a>', 1),
 
@@ -131,9 +130,6 @@ PREKLADY = [
     ('<h3>Vzdelávajte sa</h3>', '<h3>Vzdělávejte se</h3>', '<h3>Learn</h3>'),
     ('Kurzy a&nbsp;stretnutia, na ktorých sa naučíte lepšie rozumieť sebe, svojmu telu aj ľuďom okolo seba. Od práce s&nbsp;telom cez Compassionate Inquiry až po to, ako založiť a&nbsp;udržať komunitu.', 'Kurzy a&nbsp;setkání, na kterých se naučíte lépe rozumět sobě, svému tělu i&nbsp;lidem kolem sebe. Od práce s&nbsp;tělem přes Compassionate Inquiry až po to, jak založit a&nbsp;udržet komunitu.', 'Courses and gatherings where you learn to understand yourself, your body and the people around you better. From bodywork through Compassionate Inquiry to how to start and sustain a community.'),
     ('Telo ako kompas s&nbsp;Dorothe Trassl', 'Tělo jako kompas s&nbsp;Dorothe Trassl', 'Body as a Compass with Dorothe Trassl'),
-    ('Komunitný blueprint, vzdelávacie stretnutia', 'Komunitní blueprint, vzdělávací setkání', 'Community blueprint, learning sessions'),
-    ('<li>Kruhy <span', '<li>Kruhy <span', '<li>Circles <span'),
-    ('Chcem vedieť o&nbsp;kruhoch', 'Chci vědět o&nbsp;kruzích', 'Tell me about the circles'),
     ('<h3>Žite to</h3>', '<h3>Žijte to</h3>', '<h3>Live it</h3>'),
     ('Ekodedina, rodinné a&nbsp;komunitné bývanie. Pre tých, ktorých zaujíma komunitný život, či už v&nbsp;komunite chcú bývať, alebo chcú najprv zistiť, ako to funguje.',
      'Ekovesnice, rodinné a&nbsp;komunitní bydlení. Pro ty, koho zajímá komunitní život, ať už v&nbsp;komunitě chtějí bydlet, nebo chtějí nejdřív zjistit, jak to funguje.',
