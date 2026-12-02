@@ -39,6 +39,25 @@ function koniec(bool $ok, string $kod, int $http = 200): void {
     exit;
 }
 
+// KONTROLA: kompasregeneracie.sk/gabor-qa/registracia.php?kontrola=1
+// povie, či je kľúč na mieste a či ho SmartEmailing prijíma (bez prezradenia kľúča)
+if (isset($_GET['kontrola'])) {
+    header('Content-Type: text/plain; charset=utf-8');
+    $c = is_file(__DIR__ . '/se-config.php') ? require __DIR__ . '/se-config.php' : null;
+    echo 'se-config.php nájdený: ' . (is_file(__DIR__ . '/se-config.php') ? 'áno' : 'NIE') . "\n";
+    $okC = is_array($c) && !empty($c['email']) && !empty($c['api_kluc']) && $c['api_kluc'] !== 'SEM-VLOZ-API-KLUC';
+    echo 'e-mail a kľúč vyplnené: ' . ($okC ? 'áno' : 'NIE') . "\n";
+    if (is_array($c) && isset($c['api_kluc'])) echo 'dĺžka kľúča: ' . strlen((string)$c['api_kluc']) . ' znakov, medzery na kraji: ' . (trim((string)$c['api_kluc']) !== (string)$c['api_kluc'] ? 'ÁNO' : 'nie') . "\n";
+    echo 'curl na serveri: ' . (function_exists('curl_init') ? 'áno' : 'NIE') . "\n";
+    if ($okC && function_exists('curl_init')) {
+        $ch = curl_init('https://app.smartemailing.cz/api/v3/check-credentials');
+        curl_setopt_array($ch, [CURLOPT_USERPWD => $c['email'] . ':' . trim((string)$c['api_kluc']), CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15]);
+        $o = curl_exec($ch); $k = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); $e = curl_error($ch); curl_close($ch);
+        echo 'SmartEmailing odpoveď: ' . $k . ($k === 200 ? ' (prihlásenie OK)' : ($k === 401 ? ' (zlý e-mail alebo kľúč)' : '')) . ($e ? ' chyba spojenia: ' . $e : '') . "\n";
+    }
+    exit;
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Location: /gabor-qa/', true, 303);
     exit;
@@ -94,7 +113,7 @@ curl_setopt_array($ch, [
     CURLOPT_POST           => true,
     CURLOPT_POSTFIELDS     => $telo,
     CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'Accept: application/json'],
-    CURLOPT_USERPWD        => $nastavenia['email'] . ':' . $nastavenia['api_kluc'],
+    CURLOPT_USERPWD        => trim((string)$nastavenia['email']) . ':' . trim((string)$nastavenia['api_kluc']),
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_CONNECTTIMEOUT => 5,
     CURLOPT_TIMEOUT        => 15,
