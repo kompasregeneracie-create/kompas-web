@@ -33,7 +33,7 @@
   REGISTRÁCIA: formulár posiela údaje na registracia.php (na hostingu), ten ich uloží do SmartEmailingu
   (zoznam 117 všetci, 120 kruh zdieľania). API kľúč je len na hostingu v gabor-qa/se-config.php.
 -->
-<link rel="stylesheet" href="../../assets/kompas.css?v=65e0e1c5">
+<link rel="stylesheet" href="../../assets/kompas.css?v=ab9b0d81">
 </head>
 <body class="stranka-podujatia">
 <div class="pasik-hore" aria-hidden="true"></div>
@@ -244,6 +244,7 @@
     </div>
     <form class="formular" action="../../gabor-qa/registracia.php" method="post" data-rast data-registracia data-ok="Děkujeme, registrace proběhla. Odkaz na připojení vám pošleme e-mailem s předstihem." data-chyba="Registraci se nepodařilo odeslat. Zkuste to prosím za chvíli znovu nebo nám napište na michal@kompasregeneracie.sk." data-email="Zkontrolujte prosím e-mailovou adresu." data-caka="Odesílám…">
       <input type="hidden" name="jazyk" value="cz">
+      <input type="hidden" name="ref" value="">
       <div class="pasca" aria-hidden="true"><label>Web <input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
       <label for="f-meno">Jméno</label>
       <input id="f-meno" name="meno" type="text" autocomplete="name" required>
@@ -257,6 +258,7 @@
       <fieldset class="krajina"><legend>Odkud jste?</legend><label><input type="radio" name="krajina" value="sk" required> Slovensko</label><label><input type="radio" name="krajina" value="cz" checked required> Česko</label></fieldset>
       <label class="suhlas"><input type="checkbox" name="kruh" value="ano"> Chci zůstat i&nbsp;na kruhu (19:30 – 21:00). Počet míst je omezený.</label>
       <p class="kruh-miesta" data-max="85" data-1="Zbývá ještě poslední volné místo." data-2="Zbývají ještě {n} volná místa." data-5="Zbývá ještě {n} volných míst." data-plne="Kruhy jsou už plné. Na rozhovor s&nbsp;Gaborem se registrovat můžete." hidden></p>
+      <label class="suhlas" data-partner="bmu" hidden><input type="checkbox" name="partner_novinky" value="ano"> Chci dostávat novinky i od Body Mind Unity Academy.</label>
       <label class="suhlas"><input type="checkbox" name="suhlas" value="1" required> Souhlasím se zpracováním údajů pro účely této akce.</label>
       <p class="gdpr">Více v&nbsp;<a href="https://kompasregeneracie.sk/ochrana-sukromia/">ochraně soukromí</a> (slovensky).</p>
       <button class="tl tl--hlavne" type="submit">Zaregistrovat se</button>
@@ -284,6 +286,6 @@
 </section>
 
 </main>
-<script src="../../assets/kompas.js?v=759d7b10"></script>
+<script src="../../assets/kompas.js?v=a694d0c9"></script>
 </body>
 </html>

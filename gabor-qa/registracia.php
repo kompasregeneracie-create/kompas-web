@@ -15,6 +15,11 @@ declare(strict_types=1);
 
 const ZOZNAM_VSETCI = 117;
 const ZOZNAM_KRUH   = 120;
+// Partneri s vlastným odkazom ?ref=…: zoznam = kto prišiel cez partnera, novinky = kto chce novinky od partnera.
+// ID zoznamov zo SmartEmailingu; 0 = zoznam ešte nie je, nič sa nepridá.
+const PARTNERI = [
+    'bmu' => ['zoznam' => 0, 'novinky' => 0],
+];
 const KRUH_MAX      = 85;                              // miest v kruhoch spolu
 const POCITADLO     = __DIR__ . '/registracie.json';   // svetielka na stránke: {"pocet":N,"cz":c,"sk":s}
 const ODTLACKY      = __DIR__ . '/odtlacky.dat';       // odtlačky e-mailov (sha256), aby sa nikto nerátal dvakrát
@@ -107,6 +112,12 @@ if ($kruh) {
 $zoznamy = [['id' => ZOZNAM_VSETCI, 'status' => 'confirmed']];
 $telefon = upravTelefon((string)($_POST['telefon'] ?? ''), $krajina);
 if ($kruh) $zoznamy[] = ['id' => ZOZNAM_KRUH, 'status' => 'confirmed'];
+$ref = strtolower(trim((string)($_POST['ref'] ?? '')));
+if (isset(PARTNERI[$ref])) {
+    if (PARTNERI[$ref]['zoznam'] > 0) $zoznamy[] = ['id' => PARTNERI[$ref]['zoznam'], 'status' => 'confirmed'];
+    if (($_POST['partner_novinky'] ?? '') === 'ano' && PARTNERI[$ref]['novinky'] > 0)
+        $zoznamy[] = ['id' => PARTNERI[$ref]['novinky'], 'status' => 'confirmed'];
+}
 
 $kontakt = [
     'emailaddress' => $email,

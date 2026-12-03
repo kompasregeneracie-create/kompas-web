@@ -906,3 +906,4 @@ html.pohyb-stoj .zavoj,html.pohyb-stoj .klesnutie{display:none}
 .formular .kruh-miesta{margin:-12px 0 18px 30px;font-size:.85rem;color:var(--salvia-text)}
 .formular .nepovinne{font-weight:400;color:var(--salvia-text)}
 .formular .pole-pozn{margin:-8px 0 18px;font-size:.82rem;color:var(--salvia-text)}
+.formular [hidden]{display:none}

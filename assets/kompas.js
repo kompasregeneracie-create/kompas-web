@@ -823,6 +823,17 @@
   // REGISTRÁCIA · odošle sa na pozadí, človek ostáva na stránke v našom dizajne.
   // Bez JavaScriptu sa formulár odošle normálne a skript ho vráti späť s ?registracia=…
   var reg = document.querySelectorAll('form[data-registracia]');
+  // partnerský odkaz (?ref=bmu): zapamätá sa, odošle s registráciou a ukáže políčko partnera
+  var ref = '';
+  try { ref = (new URLSearchParams(location.search).get('ref') || sessionStorage.getItem('kompas-ref') || '').toLowerCase(); } catch(e){}
+  if(!/^[a-z0-9-]{1,30}$/.test(ref)) ref = '';
+  if(ref){
+    try { sessionStorage.setItem('kompas-ref', ref); } catch(e){}
+    Array.prototype.forEach.call(reg, function(f){
+      var h = f.querySelector('input[name="ref"]'); if(h) h.value = ref;
+      var p = f.querySelector('[data-partner="'+ref+'"]'); if(p) p.hidden = false;
+    });
+  }
   function hotovo(f, ok, kod){
     var sp = f.querySelector('.formular__sprava');
     if(ok){ f.classList.add('formular--hotovo'); if(sp) sp.textContent = f.getAttribute('data-ok'); }

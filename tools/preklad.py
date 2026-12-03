@@ -512,6 +512,7 @@ PREKLADY_GABOR = [
     ('<label for="f-mesto">Mesto <span class="nepovinne">(nepovinné)</span></label>', '<label for="f-mesto">Město <span class="nepovinne">(nepovinné)</span></label>'),
     ('<label for="f-tel">Telefón <span class="nepovinne">(nepovinné)</span></label>', '<label for="f-tel">Telefon <span class="nepovinne">(nepovinné)</span></label>'),
     ('Pošleme vám SMS pripomienku v&nbsp;deň večera.', 'Pošleme vám SMS připomínku v&nbsp;den večera.'),
+    ('Chcem dostávať novinky aj od Body Mind Unity Academy.', 'Chci dostávat novinky i od Body Mind Unity Academy.'),
     ('data-1="Zostáva ešte posledné voľné miesto." data-2="Zostávajú ešte {n} voľné miesta." data-5="Zostáva ešte {n} voľných miest." data-plne="Kruhy sú už plné. Na rozhovor s&nbsp;Gaborom sa registrovať môžete."', 'data-1="Zbývá ještě poslední volné místo." data-2="Zbývají ještě {n} volná místa." data-5="Zbývá ještě {n} volných míst." data-plne="Kruhy jsou už plné. Na rozhovor s&nbsp;Gaborem se registrovat můžete."'),
     ('<legend>Odkiaľ ste?</legend>', '<legend>Odkud jste?</legend>'),
     ('value="sk" checked required> Slovensko</label><label><input type="radio" name="krajina" value="cz" required> Česko', 'value="sk" required> Slovensko</label><label><input type="radio" name="krajina" value="cz" checked required> Česko'),
