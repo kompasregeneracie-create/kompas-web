@@ -18,7 +18,7 @@ const ZOZNAM_KRUH   = 120;
 // Partneri s vlastným odkazom ?ref=…: zoznam = kto prišiel cez partnera, novinky = kto chce novinky od partnera.
 // ID zoznamov zo SmartEmailingu; 0 = zoznam ešte nie je, nič sa nepridá.
 const PARTNERI = [
-    'bmu' => ['zoznam' => 0, 'novinky' => 0],
+    'bmu' => ['zoznam' => 123, 'novinky' => 126],
 ];
 const KRUH_MAX      = 85;                              // miest v kruhoch spolu
 const POCITADLO     = __DIR__ . '/registracie.json';   // svetielka na stránke: {"pocet":N,"cz":c,"sk":s}
