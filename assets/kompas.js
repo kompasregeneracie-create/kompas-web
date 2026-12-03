@@ -836,7 +836,9 @@
   }
   function hotovo(f, ok, kod){
     var sp = f.querySelector('.formular__sprava');
-    if(ok){ f.classList.add('formular--hotovo'); if(sp) sp.textContent = f.getAttribute('data-ok'); }
+    if(ok){ f.classList.add('formular--hotovo'); if(sp) sp.textContent = f.getAttribute('data-ok');
+      var kr = f.querySelector('input[name="kruh"]'), rf = f.querySelector('input[name="ref"]');
+      meraj('registracia', {kruh: kr && kr.checked ? 'ano' : 'nie', zdroj: (rf && rf.value) || 'priamo', jazyk: document.documentElement.lang || ''}); }
     else if(sp) sp.textContent = f.getAttribute(kod === 'email' ? 'data-email' : 'data-chyba');
   }
   // voľné miesta v kruhoch: max z data-max mínus kruh z registracie.json
@@ -1790,4 +1792,40 @@
     });
   }, {rootMargin:'-45% 0px -45% 0px'});
   for(var k=0;k<vrstvy.length;k++) io.observe(vrstvy[k]);
+})();
+
+// MERANIE · Umami (bez cookies). Ak sa skript nenačíta, nič sa nedeje.
+function meraj(nazov, data){ try { if(window.umami && umami.track) umami.track(nazov, data); } catch(e){} }
+(function(){
+  // klik na odkaz na Gabora alebo na registráciu, odkazy mimo web, kontakty
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href]') : null; if(!a) return;
+    var h = a.getAttribute('href') || '', kde = location.pathname;
+    if(/gabor-qa\/?(#.*)?$|#registracia/.test(h)) meraj('klik-gabor', {odkial: kde, text: (a.textContent||'').trim().slice(0,60)});
+    else if(/^mailto:/.test(h)) meraj('klik-email', {odkial: kde});
+    else if(/^tel:/.test(h)) meraj('klik-telefon', {odkial: kde});
+    else if(/^https?:/.test(h) && a.hostname && a.hostname !== location.hostname) meraj('odchod-von', {kam: a.hostname, odkial: kde});
+  }, true);
+  // rozbalené sekcie
+  Array.prototype.forEach.call(document.querySelectorAll('details'), function(d){
+    d.addEventListener('toggle', function(){
+      if(!d.open) return;
+      var s = d.querySelector('summary');
+      meraj('rozbalenie', {stranka: location.pathname, sekcia: s ? (s.textContent||'').trim().slice(0,60) : ''});
+    });
+  });
+  // začatie vypĺňania formulára (raz za návštevu stránky)
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-registracia]'), function(f){
+    var raz = false;
+    f.addEventListener('focusin', function(){ if(!raz){ raz = true; meraj('formular-zaciatok', {stranka: location.pathname}); } });
+  });
+  // ako hlboko ľudia čítajú: 25 / 50 / 75 / 100 %
+  var hlbky = [25,50,75,100], hotove = {};
+  function skrol(){
+    var vyska = document.documentElement.scrollHeight - innerHeight; if(vyska <= 0) return;
+    var pct = (scrollY / vyska) * 100;
+    hlbky.forEach(function(h){ if(pct >= h - 2 && !hotove[h]){ hotove[h] = true; meraj('citanie-' + h, {stranka: location.pathname}); } });
+  }
+  var cakam = false;
+  addEventListener('scroll', function(){ if(cakam) return; cakam = true; setTimeout(function(){ cakam = false; skrol(); }, 400); }, {passive:true});
 })();
