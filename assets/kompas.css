@@ -907,3 +907,8 @@ html.pohyb-stoj .zavoj,html.pohyb-stoj .klesnutie{display:none}
 .formular .nepovinne{font-weight:400;color:var(--salvia-text)}
 .formular .pole-pozn{margin:-8px 0 18px;font-size:.82rem;color:var(--salvia-text)}
 .formular [hidden]{display:none}
+
+/* mobil-ticho (Gabor na mobile): pokojná verzia bez animácií, text hneď viditeľný */
+html.mobil-ticho *,html.mobil-ticho *::before,html.mobil-ticho *::after{animation:none!important;transition:none!important}
+html.mobil-ticho [data-rast],html.mobil-ticho [data-rast]>*{opacity:1!important;transform:none!important}
+html.mobil-ticho .zavoj,html.mobil-ticho .klesnutie{display:none}

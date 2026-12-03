@@ -10,6 +10,12 @@
   K.systemTicho = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   K.pouzivatelStoj = false;
   try{ K.pouzivatelStoj = localStorage.getItem('kompas-pohyb') === 'stoj'; }catch(e){}
+  // stránky s data-mobil-ticho (Gabor): na mobile vždy pokojná verzia. Staršie iPhony živú vrstvu nezvládali
+  // a Safari stránku zhodil („opakovane sa vyskytol problém“), kým ľudia nezapli Obmedziť pohyb.
+  if(koren.hasAttribute('data-mobil-ticho') && window.matchMedia &&
+     (matchMedia('(pointer: coarse)').matches || matchMedia('(max-width: 820px)').matches)){
+    K.systemTicho = true; koren.classList.add('mobil-ticho');
+  }
   K.menejPohybu = K.systemTicho || K.pouzivatelStoj;
   if(K.pouzivatelStoj) koren.classList.add('pohyb-stoj');
   K.nastavPohyb = function(stoj){
@@ -66,6 +72,8 @@
   var K = window.Kompas;
   var platno = document.getElementById('podhubie');
   if(!platno || !platno.getContext) return;
+  // pokojná verzia na mobile: podhubie vôbec nekreslíme (statické prekresľovanie celého lesa bolo pre slabšie telefóny príliš ťažké)
+  if(document.documentElement.classList.contains('mobil-ticho')){ platno.style.display='none'; return; }
   var ctx = platno.getContext('2d');
 
   var NASTAVENIA = {
@@ -797,6 +805,8 @@
     for(var j=0;j<prvky.length;j++) io.observe(prvky[j]);
   }
   sleduj(rast, 'vyrastene', '0px 0px -8% 0px');
+  // poistka: keby sa prehliadač zasekol a sledovanie nezabralo, text sa ukáže aj tak
+  setTimeout(function(){ for(var j=0;j<rast.length;j++) rast[j].classList.add('vyrastene'); }, 2500);
   sleduj(fotky, 'nadych', '0px 0px -12% 0px');
   var uzly = []; for(i=0;i<pasy.length;i++){ var u=pasy[i].querySelector('.uzol'); if(u) uzly.push(u); }
   sleduj(uzly, 'svieti', '0px 0px -35% 0px');
@@ -1003,7 +1013,7 @@
   }
   function kresli(teraz){
     if(!vlakna){ if(bezi) requestAnimationFrame(kresli); return; }
-    var t = teraz/1000, pokoj = ticho||stoji;
+    var t = teraz/1000, pokoj = ticho||stoji, dokresli = false;
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
     ctx.globalAlpha = pokoj ? 1 : .85+.15*Math.sin(t*Math.PI/5);
     ctx.drawImage(vlakna,0,0,W,H);
@@ -1016,11 +1026,12 @@
       var p = zoz[i][0], o = zoz[i][1];
       var x = p.x+(o?((i*7)%11-5):0), y = p.y+(o?((i*13)%9-4):0);
       var a = pokoj ? .75 : .55+.35*Math.sin(t*6.283/p.per+p.f);
-      if(zrod[i]!==undefined){ var k=Math.min(1,(teraz-zrod[i])/3500); a*=k*k; if(k<1&&pokoj) requestAnimationFrame(kresli); }
+      if(zrod[i]!==undefined){ var k=Math.min(1,(teraz-zrod[i])/3500); a*=k*k; if(k<1&&pokoj) dokresli=true; }
       ctx.globalAlpha=a; var s=vel*p.v; ctx.drawImage(ziara,x-s/2,y-s/2,s,s);
     }
     ctx.globalAlpha=1;
-    if(bezi) requestAnimationFrame(kresli);
+    // jedna ďalšia snímka, nie jedna za každé rozsvecujúce sa svetielko (inak sa snímky násobili a prehliadač zamrzol)
+    if(bezi || dokresli) requestAnimationFrame(kresli);
   }
   function chod(){
     var chce = vidno && !stoji && !ticho && !document.hidden;

@@ -381,7 +381,7 @@ JAZYKY_G_SK = '<!--JAZYKY-G--><nav class="jazyky" aria-label="Jazyk"><a href="./
 JAZYKY_G_CZ = '<!--JAZYKY-G--><nav class="jazyky" aria-label="Jazyk"><a href="../../gabor-qa/" lang="sk" hreflang="sk">SK</a><a href="./" lang="cs" hreflang="cs" aria-current="page">CZ</a></nav><!--/JAZYKY-G-->'
 PREKLADY_GABOR = [
     # hlava a cesty k súborom
-    ('<html lang="sk">', '<html lang="cs">'),
+    ('<html lang="sk" data-mobil-ticho>', '<html lang="cs" data-mobil-ticho>'),
     ('<title>Gabor Maté: Porozumieť ADHD · 17. 12. online · Kompas Regenerácie</title>',
      '<title>Gabor Maté: Porozumět ADHD · 17. 12. online · Kompas Regenerácie</title>'),
     ('content="Online večer s Gaborom Matém o ADHD, 17. 12. 2026 o 18:00. Zadarmo, v angličtine so simultánnym prekladom do slovenčiny. Po rozhovore kruhy s praktikmi Compassionate Inquiry."',
