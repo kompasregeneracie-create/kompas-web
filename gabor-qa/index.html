@@ -31,9 +31,9 @@
   Zdroj je táto slovenská stránka. Česká verzia cz/gabor-qa/ sa vyrába cez tools/preklad.py (PREKLADY_GABOR).
   Štýly a živá vrstva sú spoločné s úvodnou stránkou.
   REGISTRÁCIA: formulár posiela údaje na registracia.php (na hostingu), ten ich uloží do SmartEmailingu
-  (zoznam 117 všetci, 120 kruh zdieľania). API kľúč je len na hostingu v gabor-qa/se-config.php.
+  (zoznamy: 117 všetci, 153 čakacia listina na kruh, 147 súhlas s novinkami, 150 nechce pozvánky). API kľúč je len na hostingu v gabor-qa/se-config.php.
 -->
-<link rel="stylesheet" href="../assets/kompas.css?v=b37bfe85">
+<link rel="stylesheet" href="../assets/kompas.css?v=b8fb36d5">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b1449ffb-ae8c-48b8-b8af-92217741756c" data-domains="kompasregeneracie.sk,www.kompasregeneracie.sk"></script>
 </head>
 <body class="stranka-podujatia">
@@ -129,7 +129,7 @@
         <h2 id="n-program" class="h3">Štvrtok 17. decembra</h2>
         <ul class="program">
           <li><span class="program__cas">18:00 – 19:30</span><span><strong>Gabor Maté, rozhovor a&nbsp;otázky.</strong> V&nbsp;angličtine so simultánnym prekladom do slovenčiny.</span></li>
-          <li><span class="program__cas">19:30 – 21:00</span><span><strong>Kruhy.</strong> Pre tých, ktorí sa na ne prihlásia vopred.</span></li>
+          <li><span class="program__cas">19:30 – 21:00</span><span><strong>Kruhy.</strong> Miesta sú už obsadené, môžete sa zapísať na čakaciu listinu.</span></li>
         </ul>
       </div>
       <div class="karta karta--salvia">
@@ -231,7 +231,7 @@
       </ul>
     </div>
 
-    <p class="karta karta--broskyna kruhy-miesta">Počet miest v&nbsp;kruhoch je obmedzený. Ak chcete ostať, zaškrtnite to pri registrácii. Miesto vám potvrdíme e-mailom.</p>
+    <p class="karta karta--broskyna kruhy-miesta">Kruhy sú už plné. Pri registrácii sa môžete zapísať na čakaciu listinu. Ak sa miesto uvoľní, napíšeme vám e-mailom.</p>
   </div>
 </section>
 
@@ -257,11 +257,19 @@
       <input id="f-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="f-tel-pozn">
       <p class="pole-pozn" id="f-tel-pozn">Pošleme vám SMS pripomienku v&nbsp;deň večera.</p>
       <fieldset class="krajina"><legend>Odkiaľ ste?</legend><label><input type="radio" name="krajina" value="sk" checked required> Slovensko</label><label><input type="radio" name="krajina" value="cz" required> Česko</label></fieldset>
-      <label class="suhlas"><input type="checkbox" name="kruh" value="ano"> Chcem ostať aj na kruhu (19:30 – 21:00). Počet miest je obmedzený.</label>
-      <p class="kruh-miesta" data-max="85" data-1="Zostáva ešte posledné voľné miesto." data-2="Zostávajú ešte {n} voľné miesta." data-5="Zostáva ešte {n} voľných miest." data-plne="Kruhy sú už plné. Na rozhovor s&nbsp;Gaborom sa registrovať môžete." hidden></p>
-      <label class="suhlas" data-partner="bmu" hidden><input type="checkbox" name="partner_novinky" value="ano"> Chcem dostávať novinky aj od Body Mind Unity Academy.</label>
-      <label class="suhlas"><input type="checkbox" name="suhlas" value="1" required> Súhlasím so spracovaním údajov na účely tohto podujatia.</label>
-      <p class="gdpr">Viac v&nbsp;<a href="https://kompasregeneracie.sk/ochrana-sukromia/">ochrane súkromia</a>.</p>
+      <label class="suhlas"><input type="checkbox" name="kruh" value="ano"> Chcem sa zapísať na čakaciu listinu na kruh (19:30 – 21:00). Ak sa uvoľní miesto, napíšeme vám.</label>
+      <div class="odkaz">
+        <p class="odkaz__text" data-zakladny>Ak vám je blízke, čo robíme, budem rád, keď zaškrtnete políčko nižšie. Sme nezisková iniciatíva a&nbsp;priamy kontakt s&nbsp;vami je pre nás to najcennejšie, čo máme. Vďaka nemu nemusíme toľko platiť za reklamu a&nbsp;viac síl môžeme dať do toho, aby sa myšlienky, ktoré považujeme za dôležité, dostali k&nbsp;ďalším ľuďom.</p>
+        <p class="odkaz__text" data-partner="bmu" hidden>Ak vám je blízke, čo robíme my aj Body Mind Unity, budeme radi, keď zaškrtnete políčka nižšie. Priamy kontakt s&nbsp;vami je pre nás to najcennejšie, čo máme. Vďaka nemu nemusíme toľko platiť za reklamu a&nbsp;viac síl môžeme dať do toho, aby sa myšlienky, ktoré považujeme za dôležité, dostali k&nbsp;ďalším ľuďom.</p>
+        <div class="odkaz__podpis">
+          <img src="../obrazky/michal-540.jpg" alt="" width="44" height="44" loading="lazy">
+          <p><span class="odkaz__meno">Michal</span><span class="odkaz__rola">zakladateľ Kompasu Regenerácie</span></p>
+        </div>
+        <label class="suhlas suhlas--hlavny"><input type="checkbox" name="novinky" value="ano"> <span>Chcem dostávať aj novinky, ponuky kurzov a&nbsp;programov Kompasu Regenerácie a&nbsp;tipy na podujatia spriatelených organizácií. <span class="suhlas__pozn">Súhlas môžem kedykoľvek odvolať.</span></span></label>
+        <label class="suhlas suhlas--hlavny" data-partner="bmu" hidden><input type="checkbox" name="partner_novinky" value="ano"> <span>Chcem dostávať novinky od Body Mind Unity Academy. <span class="suhlas__pozn">Súhlasím s&nbsp;odovzdaním svojho mena a&nbsp;e-mailu Body Mind Unity Academy na tento účel.</span></span></label>
+      </div>
+      <p class="gdpr gdpr--info">Registráciou potvrdzujete, že ste sa oboznámili so <a href="https://kompasregeneracie.sk/ochrana-sukromia/">zásadami ochrany osobných údajov</a>. Ako účastníkovi vám budeme posielať pozvánky na podobné podujatia, z&nbsp;ktorých sa môžete kedykoľvek odhlásiť.</p>
+      <label class="suhlas suhlas--maly"><input type="checkbox" name="bez_pozvanok" value="ano"> Nechcem dostávať pozvánky na podobné podujatia.</label>
       <button class="tl tl--hlavne" type="submit">Zaregistrovať sa</button>
       <p class="formular__sprava" role="status" aria-live="polite"></p>
     </form>
@@ -287,6 +295,6 @@
 </section>
 
 </main>
-<script src="../assets/kompas.js?v=2d0c121c"></script>
+<script src="../assets/kompas.js?v=a06a03e7"></script>
 </body>
 </html>

@@ -841,7 +841,9 @@
     try { sessionStorage.setItem('kompas-ref', ref); } catch(e){}
     Array.prototype.forEach.call(reg, function(f){
       var h = f.querySelector('input[name="ref"]'); if(h) h.value = ref;
-      var p = f.querySelector('[data-partner="'+ref+'"]'); if(p) p.hidden = false;
+      var p = f.querySelectorAll('[data-partner="'+ref+'"]');
+      for(var pi=0; pi<p.length; pi++) p[pi].hidden = false;
+      if(p.length){ var z = f.querySelectorAll('[data-zakladny]'); for(var zi=0; zi<z.length; zi++) z[zi].hidden = true; }
     });
   }
   function hotovo(f, ok, kod){

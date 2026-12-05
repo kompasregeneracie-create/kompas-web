@@ -5,8 +5,14 @@
  * Formulár na stránke ostáva v dizajne Kompasu; tento skript prijme údaje
  * a uloží kontakt do SmartEmailingu cez API (POST /import).
  *
- *   všetci registrovaní  → zoznam 117
- *   kruh zdieľania       → navyše zoznam 120
+ *   všetci registrovaní              → zoznam 117 (odkaz, záznam a pozvánky na podobné podujatia rok od večera)
+ *   čakacia listina na kruh          → navyše zoznam 153 (kruhy sú plné; do 120 presúva Michal ručne)
+ *   súhlas s novinkami Kompasu       → navyše zoznam 147 (marketing so súhlasom)
+ *   nechce pozvánky na podobné akcie → navyše zoznam 150 (vylúčiť z každej pozvánky)
+ *   partner (?ref=bmu) so súhlasom   → navyše zoznam 126 (odovzdávajú sa partnerovi)
+ *
+ * Povinný súhlas so spracovaním nie je: registráciu spracúvame na základe dohody
+ * o účasti (čl. 6 ods. 1 písm. b GDPR), súhlasy sú len pre marketing a sú nepovinné.
  *
  * Prihlasovacie údaje k API NIE SÚ v repozitári (je verejný). Ležia len na hostingu
  * v súbore se-config.php vedľa tohto skriptu, podľa vzoru se-config.example.php.
@@ -14,7 +20,10 @@
 declare(strict_types=1);
 
 const ZOZNAM_VSETCI = 117;
-const ZOZNAM_KRUH   = 120;
+const ZOZNAM_KRUH   = 120;   // potvrdené miesta v kruhoch (ručne)
+const ZOZNAM_CAKACKA = 153;  // čakacia listina na kruh
+const ZOZNAM_NOVINKY = 147;  // súhlas s novinkami Kompasu
+const ZOZNAM_BEZ_POZVANOK = 150; // nechce pozvánky na podobné podujatia
 // Partneri s vlastným odkazom ?ref=…: zoznam = kto prišiel cez partnera, novinky = kto chce novinky od partnera.
 // ID zoznamov zo SmartEmailingu; 0 = zoznam ešte nie je, nič sa nepridá.
 const PARTNERI = [
@@ -79,11 +88,11 @@ $email  = trim((string)($_POST['email'] ?? ''));
 $kruh   = ($_POST['kruh'] ?? '') === 'ano';
 $mesto  = mb_substr(trim(preg_replace('/\s+/u', ' ', (string)($_POST['mesto'] ?? '')) ?? ''), 0, 80);
 $krajina = ($_POST['krajina'] ?? '') === 'cz' ? 'cz' : (($_POST['krajina'] ?? '') === 'sk' ? 'sk' : '');
-$suhlas = ($_POST['suhlas'] ?? '') === '1';
+$novinky = ($_POST['novinky'] ?? '') === 'ano';
+$bezPozvanok = ($_POST['bez_pozvanok'] ?? '') === 'ano';
 
 if ($meno === '' || mb_strlen($meno) > 120)                        koniec(false, 'meno', 422);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 200) koniec(false, 'email', 422);
-if (!$suhlas)                                                      koniec(false, 'suhlas', 422);
 
 // jednoduché obmedzenie počtu pokusov z jednej adresy
 $subor = sys_get_temp_dir() . '/kompas-reg-' . hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . 'kompas');
@@ -105,13 +114,11 @@ if (!is_array($nastavenia) || empty($nastavenia['email']) || empty($nastavenia['
     koniec(false, 'server', 500);
 }
 
-if ($kruh) {
-    $p = is_file(POCITADLO) ? json_decode((string)@file_get_contents(POCITADLO), true) : null;
-    if (is_array($p) && (int)($p['kruh'] ?? 0) >= KRUH_MAX) $kruh = false;
-}
 $zoznamy = [['id' => ZOZNAM_VSETCI, 'status' => 'confirmed']];
 $telefon = upravTelefon((string)($_POST['telefon'] ?? ''), $krajina);
-if ($kruh) $zoznamy[] = ['id' => ZOZNAM_KRUH, 'status' => 'confirmed'];
+if ($kruh)        $zoznamy[] = ['id' => ZOZNAM_CAKACKA, 'status' => 'confirmed'];
+if ($novinky)     $zoznamy[] = ['id' => ZOZNAM_NOVINKY, 'status' => 'confirmed'];
+if ($bezPozvanok) $zoznamy[] = ['id' => ZOZNAM_BEZ_POZVANOK, 'status' => 'confirmed'];
 $ref = strtolower(trim((string)($_POST['ref'] ?? '')));
 if (isset(PARTNERI[$ref])) {
     if (PARTNERI[$ref]['zoznam'] > 0) $zoznamy[] = ['id' => PARTNERI[$ref]['zoznam'], 'status' => 'confirmed'];
@@ -137,7 +144,7 @@ if ($stav === 422 && $navyse) {
 }
 
 if ($stav === 200 || $stav === 201) {
-    pripocitaj($email, $krajina, $kruh);
+    pripocitaj($email, $krajina, false); // čakacia listina nezaberá miesto v kruhu
     koniec(true, 'ok');
 }
 
