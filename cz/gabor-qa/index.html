@@ -33,7 +33,7 @@
   REGISTRÁCIA: formulár posiela údaje na registracia.php (na hostingu), ten ich uloží do SmartEmailingu
   (zoznamy: 117 všetci, 153 čakacia listina na kruh, 147 súhlas s novinkami, 150 nechce pozvánky). API kľúč je len na hostingu v gabor-qa/se-config.php.
 -->
-<link rel="stylesheet" href="../../assets/kompas.css?v=b8fb36d5">
+<link rel="stylesheet" href="../../assets/kompas.css?v=b041bbdc">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b1449ffb-ae8c-48b8-b8af-92217741756c" data-domains="kompasregeneracie.sk,www.kompasregeneracie.sk"></script>
 </head>
 <body class="stranka-podujatia">
@@ -83,15 +83,22 @@
       <img class="plagat" src="../../gabor-qa/plagat.jpg?v=f406a976" srcset="../../gabor-qa/plagat-960.jpg?v=f406a976 960w, ../../gabor-qa/plagat.jpg?v=f406a976 1920w" sizes="(min-width:1120px) 1040px, 100vw" width="1920" height="1005" alt="Gabor Maté: Porozumět ADHD. Pro lidi s ADHD, pro ty, kdo přemýšlejí, jestli se jich týká, i pro rodiče a blízké. Online setkání, 17. 12. 2026 v 18:00, vstup zdarma s registrací." fetchpriority="high">
     </a>
   </div>
+  <!-- PÁSIK ZÁKLADNÝCH INFORMÁCIÍ · štítok „o N dní“ dopĺňa skript nižšie -->
+  <div class="obal info-pas__obal">
+    <ul class="info-pas" aria-label="Základní informace">
+      <li><span class="info-pas__ikona" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg></span><span><strong>Živě online</strong><span>Gabor bude připojený živě, vy z&nbsp;domova</span></span></li>
+      <li><span class="info-pas__ikona" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span><span class="info-pas__kedy" data-kedy hidden></span><strong>Už tento čtvrtek, 17.&nbsp;12. v&nbsp;18:00</strong><span>Gabor do 19:30, Kruhy do 21:00</span></span></li>
+      <li><span class="info-pas__ikona" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h9v7H8l-4 3z"/><path d="M11 15h5l4 3v-9h-4"/></svg></span><span><strong>Překlad do slovenštiny</strong><span>Gabor mluví anglicky, překlad je srozumitelný i pro Čechy</span></span></li>
+      <li><span class="info-pas__ikona" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 9V6.5h17V9a3 3 0 0 0 0 6v2.5h-17V15a3 3 0 0 0 0-6z"/><path d="M14 7v2M14 11v2M14 15v1.5"/></svg></span><span><strong>Zdarma</strong><span>Stačí se zaregistrovat, registrace je otevřená až do začátku</span></span></li>
+      <li><span class="info-pas__ikona" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></span><span><strong>Odkaz přijde mailem</strong><span>Pošleme vám ho v&nbsp;den večera</span></span></li>
+      <li><span class="info-pas__ikona" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="m15.5 10.5 5.5-3v9l-5.5-3z"/></svg></span><span><strong>Záznam pro všechny</strong><span>Pokud nemůžete živě, záznam vám pošleme</span></span></li>
+    </ul>
+    <div class="info-pas__cta"><a class="tl tl--hlavne" href="#registracia">Zaregistrovat se zdarma</a></div>
+  </div>
   <div class="obal obal--uzky podujatie-uvod__text">
-    <p class="stitok">Online · 17. 12. 2026 · 18:00 · Zdarma</p>
     <h1 id="n-gabor">Gabor Maté: Porozumět ADHD</h1>
     <p class="podujatie-uvod__podnadpis">Pro lidi s&nbsp;ADHD, pro ty, kdo přemýšlejí, jestli se jich týká, i&nbsp;pro rodiče a&nbsp;blízké.</p>
     <p class="uvodny podujatie-uvod__veta">Gabor Maté znovu promluví k&nbsp;lidem ze Slovenska i&nbsp;z&nbsp;Česka. Tentokrát online a&nbsp;zdarma. Diagnózu k&nbsp;účasti nepotřebujete.</p>
-    <div class="tlacidla">
-      <a class="tl tl--hlavne" href="#registracia">Zdarma po registraci</a>
-    </div>
-    <p class="preklad-info"><span class="cip">EN → SK</span> V&nbsp;angličtině se simultánním překladem do slovenštiny.</p>
     <p class="organizator">Pořádá Kompas Regenerácie ve spolupráci s&nbsp;<a href="https://www.tuateraz.life/" target="_blank" rel="noopener"><strong>tu a&nbsp;teraz.</strong> Sergej Kára</a> · <a href="https://www.tuateraz.life/" target="_blank" rel="noopener">www.tuateraz.life</a></p>
     <p class="uvodny">Možná to znáte. Hlava jako prohlížeč s&nbsp;deseti otevřenými kartami. Mobil v&nbsp;ruce dřív, než si uvědomíte proč. Rozdělané věci všude a&nbsp;pocit, že nestíháte, i&nbsp;když běžíte celý den.</p>
     <p class="uvodny">Možná si kladete otázku, jestli se ADHD týká i&nbsp;vás. Nebo podobné projevy vidíte u&nbsp;svého dítěte či partnera a&nbsp;chcete lépe pochopit, co prožívá a&nbsp;co potřebuje.</p>
@@ -155,7 +162,7 @@
         <p class="stitok">Prakticky</p>
         <ul class="prakticky">
           <li>Účast je zdarma.</li>
-          <li>Akce je online. Odkaz na připojení vám pošleme e-mailem s&nbsp;předstihem.</li>
+          <li>Akce je online. Odkaz na připojení vám pošleme e-mailem v&nbsp;den večera.</li>
           <li>Rozhovor s&nbsp;Gaborem nahráváme a&nbsp;záznam pošleme registrovaným e-mailem. Kruhy se nenahrávají.</li>
         </ul>
       </div>
@@ -243,7 +250,7 @@
       <h2 id="n-registracia">Účast zdarma po registraci</h2>
       <p class="uvodny">Odkaz na připojení i&nbsp;záznam vám pošleme na e-mail, který tu zadáte.</p>
     </div>
-    <form class="formular" action="../../gabor-qa/registracia.php" method="post" data-rast data-registracia data-ok="Děkujeme, registrace proběhla. Odkaz na připojení vám pošleme e-mailem s předstihem." data-chyba="Registraci se nepodařilo odeslat. Zkuste to prosím za chvíli znovu nebo nám napište na michal@kompasregeneracie.sk." data-email="Zkontrolujte prosím e-mailovou adresu." data-caka="Odesílám…">
+    <form class="formular" action="../../gabor-qa/registracia.php" method="post" data-rast data-registracia data-ok="Děkujeme, registrace proběhla. Odkaz na připojení vám pošleme e-mailem v den večera." data-chyba="Registraci se nepodařilo odeslat. Zkuste to prosím za chvíli znovu nebo nám napište na michal@kompasregeneracie.sk." data-email="Zkontrolujte prosím e-mailovou adresu." data-caka="Odesílám…">
       <input type="hidden" name="jazyk" value="cz">
       <input type="hidden" name="ref" value="">
       <div class="pasca" aria-hidden="true"><label>Web <input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -296,5 +303,18 @@
 
 </main>
 <script src="../../assets/kompas.js?v=1782f6ae"></script>
+<script>
+/* štítok „o N dní“ v pásiku: mení sa raz za deň podľa slovenského času, po večere zmizne */
+(function(){var el=document.querySelector('[data-kedy]');if(!el)return;
+var zac=Date.parse('2026-12-17T18:00:00+01:00'),kon=Date.parse('2026-12-17T21:00:00+01:00'),now=Date.now();
+if(now>=kon)return;
+function den(ms){var d=new Date(ms+3600000);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())/864e5}
+var n=den(zac)-den(now),T=el.closest('html').lang==='cs'
+ ?{teraz:'právě probíhá',dnes:'dnes v 18:00',zajtra:'zítra',par:'za # dny',vela:'za # dní'}
+ :{teraz:'práve prebieha',dnes:'dnes o 18:00',zajtra:'zajtra',par:'o # dni',vela:'o # dní'},txt;
+if(now>=zac){txt=T.teraz;el.classList.add('info-pas__kedy--teraz')}
+else if(n<=0)txt=T.dnes;else if(n==1)txt=T.zajtra;else txt=(n<5?T.par:T.vela).replace('#',n);
+el.textContent=txt;el.hidden=false})();
+</script>
 </body>
 </html>
