@@ -1,3 +1,7 @@
 se-config.php
 **/se-config.php
 odtlacky.dat
+
+# jednorazové nástroje, na hostingu sa nemajú objaviť
+gabor-qa/nastroje/
+__pycache__/

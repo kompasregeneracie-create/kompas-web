@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kompas Regeneracie//Gabor Mate ADHD//SK
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:gabor-mate-adhd-20261217@kompasregeneracie.sk
+DTSTAMP:20261208T120000Z
+DTSTART:20261217T170000Z
+DTEND:20261217T183000Z
+SUMMARY:Gabor Maté: Porozumieť ADHD (online)
+DESCRIPTION:Online večer s Gaborom Matém o ADHD. Odkaz na pripojenie vám pošleme e-mailom v deň večera.\nhttps://kompasregeneracie.sk/gabor-qa/
+URL:https://kompasregeneracie.sk/gabor-qa/
+LOCATION:Online
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Gabor Maté o ADHD začína o 30 minút
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -876,7 +876,17 @@
       tl.disabled = true; if(sp) sp.textContent = f.getAttribute('data-caka');
       fetch(f.action, {method:'POST', body:new FormData(f), headers:{'Accept':'application/json'}})
         .then(function(r){ return r.json(); })
-        .then(function(d){ hotovo(f, d && d.ok, d && d.kod); })
+        .then(function(d){
+          hotovo(f, d && d.ok, d && d.kod);
+          // slovenská registrácia → uvítacia stránka (kód v adrese je zašifrovaný e-mail, meno ide len cez sessionStorage)
+          if(d && d.ok && (document.documentElement.lang||'') === 'sk'){
+            try {
+              var m = f.querySelector('input[name="meno"]'), nv = f.querySelector('input[name="novinky"]');
+              sessionStorage.setItem('kompas-vitajte', JSON.stringify({meno: ((m && m.value)||'').trim().split(/\s+/)[0], pocet: d.pocet||0, novinky: !!(nv && nv.checked)}));
+            } catch(e){}
+            setTimeout(function(){ location.href = '/gabor-qa/vitajte/' + (d.k ? '?k=' + encodeURIComponent(d.k) : ''); }, 600);
+          }
+        })
         .catch(function(){ hotovo(f, false, 'server'); })
         .then(function(){ tl.disabled = false; });
     });

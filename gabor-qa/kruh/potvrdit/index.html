@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potvrdenie účasti v Kruhu · Kompas Regenerácie</title>
+<meta name="description" content="Potvrdenie miesta v Kruhu po večere s Gaborom Matém.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#183533">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18.5' fill='%23fffbf6' stroke='%23183533' stroke-width='1.5'/%3E%3Cpath d='M20 5l3.4 11.6L35 20l-11.6 3.4L20 35l-3.4-11.6L5 20l11.6-3.4z' fill='%23183533'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Vyrobené cez tools/stranky_gabor.py, texty uprav tam. -->
+<link rel="stylesheet" href="/assets/kompas.css?v=b8fb36d5">
+<style>
+.hlavicka--jednoducha .obal{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hlavicka--jednoducha .cip{white-space:nowrap}
+.vitaj{padding:clamp(48px,8vw,88px) 0 0;text-align:center;position:relative;overflow:hidden}
+.vitaj--bez-siete{padding-bottom:clamp(44px,7vw,72px)}
+.vitaj h1{font-size:clamp(2.3rem,6vw,3.8rem);margin:0 auto 14px;max-width:16ch}
+.vitaj .uvodny{color:rgba(255,251,246,.86);max-width:36ch;margin:0 auto}
+.cislo-svetla{display:inline-block;margin:20px 0 0;font-weight:600;font-size:clamp(1.05rem,2vw,1.25rem)}
+.cislo-svetla b{color:#ffcf8a}
+.vysvetlenie{color:rgba(255,251,246,.72);font-size:.95rem;line-height:1.6;max-width:36ch;margin:8px auto 0}
+.nebo{position:relative;height:200px;margin-top:10px}
+.nebo i{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(255,236,200,.55)}
+.nebo i.ja{width:14px;height:14px;background:#ffd79a;box-shadow:0 0 0 6px rgba(255,207,138,.18),0 0 0 16px rgba(255,207,138,.08);left:50%;top:44%;transform:translate(-50%,-50%)}
+.nebo svg{position:absolute;inset:0;width:100%;height:100%}
+.kroky{max-width:720px;margin:0 auto;padding:clamp(36px,6vw,64px) clamp(20px,5vw,40px) 72px;display:flex;flex-direction:column;gap:18px}
+.kroky__uvod{text-align:center;margin:18px 0 6px}
+.kroky__uvod p{color:#557359;font-size:.98rem;margin:6px 0 0}
+.krok{background:#fff;border-radius:22px;padding:clamp(22px,3.5vw,30px);box-shadow:var(--tien);display:grid;grid-template-columns:38px 1fr;gap:4px 16px}
+.krok>*:not(.krok__c){grid-column:2}
+.krok__c{grid-row:span 3;width:38px;height:38px;border-radius:50%;background:var(--les);color:var(--krem);display:flex;align-items:center;justify-content:center;font-weight:700}
+.krok h2{font-size:clamp(1.35rem,2.6vw,1.65rem);margin:4px 0 6px}
+.krok p{margin:0;font-size:.98rem;line-height:1.6}
+.krok .tlacidla{margin-top:16px}
+.krok--tichy{background:var(--salvia-jemna);box-shadow:none}
+.krok--tichy .krok__c{background:var(--salvia)}
+.posleme{background:var(--salvia-jemna);border-radius:22px;padding:clamp(22px,3.5vw,30px)}
+.posleme h2{font-size:clamp(1.2rem,2.3vw,1.4rem);margin:0 0 8px}
+.posleme p{margin:0;font-size:.98rem;line-height:1.6}
+.posleme .malo{margin-top:12px;font-size:.88rem;opacity:.85}
+.zoznam-posleme{margin:10px 0 0;padding-left:1.2em;font-size:.98rem;line-height:1.6}
+.tlacidla--pod{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.odkaz-jemny{font-size:.95rem}
+.pozn{font-size:.86rem;color:#557359;margin-top:10px!important}
+.cipy{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.vol{position:relative}
+.vol input{position:absolute;opacity:0;pointer-events:none}
+.vol span{border:1.5px solid #cfdcd2;background:var(--krem);color:var(--les);border-radius:999px;padding:10px 16px;font:600 .94rem/1.3 var(--pismo-text);display:inline-flex;gap:8px;align-items:center;cursor:pointer;text-align:left}
+.vol input:checked+span{background:var(--les);border-color:var(--les);color:var(--krem)}
+.vol input:checked+span::before{content:"✓";font-weight:700;color:#ffcf8a}
+.vol input:focus-visible+span{outline:3px solid var(--oranz);outline-offset:2px}
+.male-odkazy{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:.9rem;font-weight:600}
+.male-odkazy a{border-bottom:1.5px solid var(--salvia);text-decoration:none;color:inherit}
+.stav{display:block;margin-top:12px;font-size:.9rem;font-weight:600;color:#557359;min-height:1.2em}
+.sprava{background:var(--piesok);border-radius:14px;padding:14px 16px;font-size:.92rem;line-height:1.55;margin-top:14px}
+.sumy{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sumy .tl{min-width:84px;justify-content:center}
+.drobne{font-size:.82rem;color:#557359;margin-top:12px!important;line-height:1.5}
+.suhlas2{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:.95rem;cursor:pointer}
+.suhlas2 input{width:22px;height:22px;margin-top:2px;accent-color:var(--les);flex:none}
+.myslienka{background:var(--broskyna);border-radius:26px;padding:clamp(26px,4.5vw,40px)}
+.myslienka .stitok{margin-bottom:12px}
+.myslienka blockquote{margin:0;font-family:var(--pismo-nadpis);font-weight:600;font-size:clamp(2rem,5vw,2.8rem);line-height:1.08}
+.myslienka .zdroj{font-size:.88rem;color:#3c5553;margin:10px 0 18px}
+.myslienka p{margin:0 0 12px;font-size:1rem;line-height:1.65}
+.pribeh{background:#fff;border-radius:26px;padding:clamp(24px,4vw,36px);box-shadow:var(--tien);margin-top:18px}
+.pribeh .stitok{margin-bottom:12px}
+.pribeh p{margin:0 0 12px;font-size:1rem;line-height:1.65}
+.pribeh .podpis{font-family:var(--pismo-nadpis);font-weight:600;font-size:1.2rem;margin:4px 0 0}
+.myslienka .otazka{background:rgba(255,255,255,.6);border-radius:14px;padding:14px 16px;font-weight:600;margin-top:16px}
+.myslienka .dalsie{font-size:.86rem;color:#3c5553;margin:14px 0 0}
+.kto{background:var(--salvia-jemna);border-radius:22px;padding:clamp(22px,3.5vw,30px)}
+.kto img{height:30px;width:auto;opacity:.7;margin-bottom:12px}
+.kto h2{font-size:clamp(1.2rem,2.4vw,1.45rem);margin:0 0 6px}
+.kto p{margin:0;font-size:.95rem;line-height:1.6}
+.zaver{text-align:center;color:#3c5553;font-size:.95rem;margin-top:10px}
+.zaver a{font-weight:600}
+.karta-cas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.karta-cas div{background:var(--salvia-jemna);border-radius:14px;padding:12px;text-align:center}
+.karta-cas b{display:block;font-size:1.3rem}
+.karta-cas span{font-size:.82rem;color:#557359}
+.dohody{margin:12px 0 0;padding-left:20px;line-height:1.6}
+.dohody li{margin-bottom:6px}
+.kriza{font-size:.88rem;line-height:1.55}
+.kriza ul{padding-left:20px;margin:8px 0 0}
+.kriza p{margin:0}
+textarea.pole{width:100%;min-height:110px;border:1.5px solid #cfdcd2;border-radius:14px;padding:12px 14px;font:inherit;background:var(--krem);margin-top:12px;resize:vertical}
+.chyba-kod{background:var(--broskyna);border-radius:18px;padding:20px 22px}
+[hidden]{display:none!important}
+@media (max-width:520px){.karta-cas{gap:6px}.karta-cas div{padding:10px 4px}.karta-cas b{font-size:1.1rem}}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b1449ffb-ae8c-48b8-b8af-92217741756c" data-domains="kompasregeneracie.sk,www.kompasregeneracie.sk"></script>
+</head>
+<body class="stranka-podujatia">
+<header class="hlavicka hlavicka--jednoducha">
+  <div class="obal">
+    <a class="logo" href="/gabor-qa/" aria-label="Späť na stránku večera"><img src="/assets/logo.png?v=2" alt="Kompas Regenerácie" width="705" height="96"></a>
+    <span class="cip">17. 12. · 18:00</span>
+  </div>
+</header>
+<main id="obsah">
+
+<section class="tma vitaj vitaj--bez-siete">
+  <div class="obal obal--uzky">
+    <p class="stitok" style="justify-content:center">Gabor Maté: Porozumieť ADHD · Kruhy</p>
+    <h1>Potvrdenie účasti v&nbsp;Kruhu</h1>
+    <p class="uvodny">Potvrďte prosím svoje miesto do nedele 13. decembra. Nepotvrdené miesta ponúkneme ľuďom z&nbsp;čakacej listiny.</p>
+  </div>
+</section>
+<div class="kroky">
+  <div class="chyba-kod" id="neplatny" hidden><p><strong>Tento odkaz nefunguje.</strong> Otvorte ho prosím priamo z&nbsp;e-mailu, ktorý sme vám poslali, alebo nám napíšte na <a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a>.</p></div>
+  <div id="formular-kruh">
+    <div class="krok">
+      <span class="krok__c">1</span>
+      <h2>Kedy</h2>
+      <p>Štvrtok 17. decembra, hneď po rozhovore s&nbsp;Gaborom Matém.</p>
+      <div class="karta-cas"><div><b>19:30</b><span>pripojiť sa dá od</span></div><div><b>19:40</b><span>Kruh začína</span></div><div><b>21:00</b><span>Kruh končí</span></div></div>
+      <p class="pozn">Odkaz na Kruh vám pošleme e-mailom.</p>
+    </div>
+    <div class="krok" style="margin-top:18px">
+      <span class="krok__c">2</span>
+      <h2>Ako Kruh funguje</h2>
+      <p>Kruh je malá skupina 8 až 12 ľudí, ktorú sprevádza absolvent výcviku Compassionate Inquiry. Je to priestor na zdieľanie a&nbsp;vzájomné vypočutie, nejde o&nbsp;terapiu ani krízovú pomoc.</p>
+      <p style="margin-top:14px"><strong>Naše spoločné dohody</strong></p>
+      <ul class="dohody">
+        <li>Čo zaznie v&nbsp;Kruhu, ostáva v&nbsp;Kruhu. Stretnutie nenahrávame a&nbsp;nerobíme snímky obrazovky.</li>
+        <li>Zdieľate len to, čo chcete. Pokojne môžete iba počúvať.</li>
+        <li>Hovoríme za seba a&nbsp;počúvame bez hodnotenia a&nbsp;bez rád.</li>
+        <li>Čas patrí všetkým rovnako a&nbsp;riadime sa usmerneniami sprievodcu Kruhu.</li>
+        <li>Kamera je vítaná, nie povinná. Kedykoľvek si ju môžete vypnúť alebo si dať prestávku.</li>
+      </ul>
+    </div>
+    <div class="krok" style="margin-top:18px">
+      <span class="krok__c">3</span>
+      <h2>Potvrdenie</h2>
+      <label class="suhlas2"><input type="checkbox" id="ucast"><span>Potvrdzujem, že sa zúčastním Kruhu</span></label>
+      <label class="suhlas2"><input type="checkbox" id="dohody"><span>Súhlasím so spoločnými dohodami Kruhu</span></label>
+      <div class="tlacidla"><button class="tl tl--hlavne" type="button" id="potvrd">Záväzne potvrdiť účasť</button></div>
+      <span class="stav" id="stav-potvrd" role="status"></span>
+    </div>
+  </div>
+
+  <div id="potvrdene" hidden>
+    <div class="krok krok--tichy">
+      <span class="krok__c">✓</span>
+      <h2>Vaše miesto je potvrdené</h2>
+      <p>Ďakujeme. Odkaz na Kruh vám pošleme e-mailom. Tešíme sa na vás vo štvrtok 17. decembra o&nbsp;19:30.</p>
+    </div>
+    <div class="krok" style="margin-top:18px" id="otazky">
+      <span class="krok__c">?</span>
+      <h2>Dve dobrovoľné otázky</h2>
+      <p>Pomôžu nám pripraviť Kruhy podľa toho, kto príde a&nbsp;čo ľudia potrebujú. Odpovede sú anonymné a&nbsp;nespájajú sa s&nbsp;vašou registráciou. Do textu prosím nepíšte mená ani kontakty.</p>
+      <p style="margin-top:14px"><strong>Ako sa vás téma ADHD týka?</strong> Môžete označiť viac možností.</p>
+      <div class="cipy" id="anon-dovody">
+        <label class="vol"><input type="checkbox" value="adhd"><span>Mám diagnostikované ADHD alebo sa v&nbsp;jeho prejavoch spoznávam</span></label>
+        <label class="vol"><input type="checkbox" value="rodic"><span>Som rodič dieťaťa, ktoré má ADHD alebo jeho prejavy</span></label>
+        <label class="vol"><input type="checkbox" value="blizky"><span>Som partner/ka alebo iná blízka osoba človeka s&nbsp;ADHD</span></label>
+        <label class="vol"><input type="checkbox" value="odbornik"><span>S&nbsp;témou ADHD sa stretávam vo svojej odbornej práci</span></label>
+        <label class="vol"><input type="checkbox" value="ine"><span>Iné</span></label>
+      </div>
+      <p style="margin-top:18px"><strong>Čo je pre vás dôležité, aby ste sa v&nbsp;Kruhu cítili dobre a&nbsp;mohli sa zapojiť tak, ako vám vyhovuje?</strong></p>
+      <textarea class="pole" id="anon-text" maxlength="1500"></textarea>
+      <div class="tlacidla"><button class="tl tl--tmave" type="button" id="anon-posli">Odoslať anonymne</button></div>
+      <span class="stav" id="stav-anon" role="status"></span>
+    </div>
+  </div>
+
+  <div class="kriza">
+      <p><strong>Ak sa cítite v&nbsp;kríze, obráťte sa prosím hneď na odbornú pomoc:</strong></p>
+      <ul>
+        <li>Slovensko: Linka dôvery Nezábudka <a href="tel:0800800566">0800&nbsp;800&nbsp;566</a> (nonstop), Krízová linka pomoci IPčko <a href="tel:0800500333">0800&nbsp;500&nbsp;333</a> (nonstop, aj chat na <a href="https://ipcko.sk">ipcko.sk</a>)</li>
+        <li>Česko: Linka první psychické pomoci <a href="tel:116123">116&nbsp;123</a> (nonstop)</li>
+        <li>V&nbsp;ohrození života volajte <a href="tel:112">112</a>.</li>
+      </ul>
+    </div>
+  <p class="zaver">Na rozhovor s&nbsp;Gaborom Matém ste prihlásení stále. <a href="/gabor-qa/">Stránka večera</a></p>
+</div>
+
+</main>
+<div class="tma"><footer class="paticka">
+  <div class="obal">
+    <a class="logo" href="/"><img src="/assets/logo-svetle.png?v=2" alt="Kompas Regenerácie" width="705" height="96"></a>
+    <p class="paticka__kontakt"><a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a></p>
+  </div>
+  <div class="obal paticka__odkazy">
+    <nav aria-label="Ďalšie stránky"><a href="/gabor-qa/">Stránka večera</a><a href="/">Úvodná stránka</a></nav>
+    <nav class="paticka__pravne" aria-label="Právne informácie"><a href="https://kompasregeneracie.sk/ochrana-sukromia/">Ochrana súkromia</a></nav>
+  </div>
+</footer></div>
+<script>
+function kompasKod(){ try { return new URLSearchParams(location.search).get('k') || ''; } catch(e) { return ''; } }
+function kompasPosli(url, data){
+  var fd = new FormData(); for (var k in data) { var v = data[k]; if (Array.isArray(v)) v.forEach(function(x){ fd.append(k + '[]', x); }); else fd.append(k, v); }
+  return fetch(url, {method:'POST', body:fd, headers:{'Accept':'application/json'}}).then(function(r){ return r.json(); });
+}
+function kompasMeraj(n, d){ try { if (window.umami) umami.track(n, d || {}); } catch(e) {} }
+
+(function(){
+  var k = kompasKod();
+  if (!k) { document.getElementById('neplatny').hidden = false; document.getElementById('formular-kruh').hidden = true; return; }
+  document.getElementById('potvrd').addEventListener('click', function(){
+    var st = document.getElementById('stav-potvrd'), tl = this;
+    if (!document.getElementById('ucast').checked || !document.getElementById('dohody').checked) { st.textContent = 'Zaškrtnite prosím obe políčka.'; return; }
+    tl.disabled = true; st.textContent = 'Potvrdzujem…';
+    kompasPosli('/gabor-qa/kruh/akcia.php', {k:k, akcia:'potvrdit', ucast:'ano', dohody:'ano'}).then(function(d){
+      if (d && d.ok) { document.getElementById('formular-kruh').hidden = true; document.getElementById('potvrdene').hidden = false; kompasMeraj('kruh-potvrdene'); window.scrollTo({top:0, behavior:'smooth'}); }
+      else if (d && d.kod === 'kod') { document.getElementById('neplatny').hidden = false; document.getElementById('formular-kruh').hidden = true; }
+      else { tl.disabled = false; st.textContent = 'Nepodarilo sa potvrdiť. Skúste to prosím o chvíľu znova alebo nám napíšte.'; }
+    }).catch(function(){ tl.disabled = false; st.textContent = 'Nepodarilo sa potvrdiť. Skúste to prosím o chvíľu znova.'; });
+  });
+  document.getElementById('anon-posli').addEventListener('click', function(){
+    var st = document.getElementById('stav-anon'), tl = this;
+    var v = Array.prototype.map.call(document.querySelectorAll('#anon-dovody input:checked'), function(i){ return i.value; });
+    var t = document.getElementById('anon-text').value.trim();
+    if (!v.length && !t) { st.textContent = 'Nie je čo odoslať. Otázky sú dobrovoľné.'; return; }
+    tl.disabled = true; st.textContent = 'Odosielam…';
+    // zámerne bez kódu: odpovede sa nedajú spojiť s registráciou
+    kompasPosli('/gabor-qa/kruh/otazky.php', {dovody:v, text:t}).then(function(d){
+      st.textContent = d && d.ok ? '✓ Ďakujeme, odoslané.' : 'Nepodarilo sa odoslať.'; if (!(d && d.ok)) tl.disabled = false;
+    }).catch(function(){ tl.disabled = false; st.textContent = 'Nepodarilo sa odoslať.'; });
+  });
+})();
+
+</script>
+</body>
+</html>

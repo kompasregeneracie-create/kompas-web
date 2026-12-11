@@ -18,6 +18,7 @@
  * v súbore se-config.php vedľa tohto skriptu, podľa vzoru se-config.example.php.
  */
 declare(strict_types=1);
+require __DIR__ . '/kod.php';   // osobný kód pre uvítaciu stránku a maily
 
 const ZOZNAM_VSETCI = 117;
 const ZOZNAM_KRUH   = 120;   // potvrdené miesta v kruhoch (ručne)
@@ -43,12 +44,12 @@ $jazyk  = (($_POST['jazyk'] ?? '') === 'cz') ? 'cz' : 'sk';
 $spat   = $jazyk === 'cz' ? '/cz/gabor-qa/' : '/gabor-qa/';
 $chceJs = stripos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false;
 
-function koniec(bool $ok, string $kod, int $http = 200): void {
+function koniec(bool $ok, string $kod, int $http = 200, array $navyse = []): void {
     global $chceJs, $spat;
     if ($chceJs) {
         http_response_code($http);
         header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['ok' => $ok, 'kod' => $kod]);
+        echo json_encode(['ok' => $ok, 'kod' => $kod] + $navyse);
     } else {
         // bez JavaScriptu: späť na stránku, výsledok ukáže stránka podľa ?registracia=
         header('Location: ' . $spat . '?registracia=' . ($ok ? 'ok' : $kod) . '#registracia', true, 303);
@@ -132,12 +133,15 @@ $kontakt = [
     'language'     => $jazyk === 'cz' ? 'cs_CZ' : 'sk_SK',
     'contactlists' => $zoznamy,
 ];
+// osobný kód: uvítacia stránka a odkazy v mailoch vedia, ku komu uložiť odpoveď (e-mail v adrese nie je)
+$osobnyKod = vyrob_kod($email);
 $navyse = [];
+if ($osobnyKod !== '' && SE_POLE_KOD > 0) $navyse['customfields'] = [['id' => SE_POLE_KOD, 'value' => $osobnyKod]];
 if ($mesto !== '')   $navyse['town'] = $mesto;
 if ($telefon !== '') $navyse['cellphone'] = $telefon;
 
 [$stav, $odpoved, $chyba] = posli($nastavenia, $kontakt + $navyse);
-// ak SmartEmailing odmietne mesto alebo telefón, registráciu nestratíme: pošleme bez nich
+// ak SmartEmailing odmietne mesto, telefón alebo kód, registráciu nestratíme: pošleme bez nich
 if ($stav === 422 && $navyse) {
     error_log('[kompas registracia] SmartEmailing odmietol mesto/telefón, posielam bez nich');
     [$stav, $odpoved, $chyba] = posli($nastavenia, $kontakt);
@@ -145,7 +149,10 @@ if ($stav === 422 && $navyse) {
 
 if ($stav === 200 || $stav === 201) {
     pripocitaj($email, $krajina, false); // čakacia listina nezaberá miesto v kruhu
-    koniec(true, 'ok');
+    $pocet = 0;
+    $d = is_file(POCITADLO) ? json_decode((string)@file_get_contents(POCITADLO), true) : null;
+    if (is_array($d)) $pocet = (int)($d['pocet'] ?? 0);
+    koniec(true, 'ok', 200, ['k' => $osobnyKod, 'pocet' => $pocet]);
 }
 
 // do logu hostingu len stav a správu od SmartEmailingu, bez osobných údajov

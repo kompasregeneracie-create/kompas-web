@@ -55,13 +55,13 @@ PREKLADY = [
     ('<a href="#ludia">O nás</a>', '<a href="#ludia">O nás</a>', '<a href="#ludia">About us</a>', 2),
     ('href="#spojme-sa">Kontakt</a>', 'href="#spojme-sa">Kontakt</a>', 'href="#spojme-sa">Contact</a>', 2),
     ('data-stoj="Zastaviť pohyb" data-pusti="Pustiť pohyb" hidden>Zastaviť pohyb</button>', 'data-stoj="Zastavit pohyb" data-pusti="Pustit pohyb" hidden>Zastavit pohyb</button>', 'data-stoj="Pause motion" data-pusti="Play motion" hidden>Pause motion</button>'),
-    ('href="#pripravujeme">Najbližšie podujatia</a>', 'href="#pripravujeme">Nejbližší akce</a>', 'href="#pripravujeme">Upcoming events</a>', 1),
+    ('href="#pripravujeme">Najbližšie podujatia</a>', 'href="#pripravujeme">Nejbližší akce</a>', 'href="#pripravujeme">Upcoming events</a>', 2),
 
     # ---- úvod ----
     ('<h1 id="n-uvod">Sme prepojení ako <a class="vstup-les" data-pod-povrch href="pod-povrchom/">les</a>. Len sme na to zabudli.</h1>',
      '<h1 id="n-uvod">Jsme propojení jako <a class="vstup-les" data-pod-povrch href="../pod-povrchom/">les</a>. Jen jsme na to zapomněli.</h1>',
      '<h1 id="n-uvod">We are connected like a forest. We just forgot.</h1>'),
-    ('Sme prepojení ako les. Len sme na to zabudli.', 'Jsme propojení jako les. Jen jsme na to zapomněli.', 'We are connected like a forest. We just forgot.'),
+    ('Sme prepojení ako les. Len sme na to zabudli.', 'Jsme propojení jako les. Jen jsme na to zapomněli.', 'We are connected like a forest. We just forgot.', 2),
     ('Podujatia, vzdelávanie a&nbsp;komunita pre život v&nbsp;súlade so sebou, s&nbsp;druhými a&nbsp;s&nbsp;prírodou.',
      'Akce, vzdělávání a&nbsp;komunita pro život v&nbsp;souladu se sebou, s&nbsp;druhými a&nbsp;s&nbsp;přírodou.',
      'Events, learning and community for living in harmony with yourself, with others and with nature.'),
@@ -109,9 +109,10 @@ PREKLADY = [
     ('>Registrácia čoskoro<', '>Registrace brzy<', '>Registration opens soon<'),
 
     # ---- newsletter ----
-    ('Pridajte sa k&nbsp;približne 5&nbsp;000 ľuďom, ktorí čítajú náš newsletter.',
-     'Přidejte se k&nbsp;přibližně 5&nbsp;000 lidem, kteří čtou náš newsletter.',
-     'Join around 5,000 people who read our newsletter.'),
+    ('>Zostaňme prepojení.</h2>', '>Zůstaňme propojení.</h2>', '>Let’s stay connected.</h2>'),
+    ('Pridajte sa k&nbsp;približne 5&nbsp;000 ľuďom.',
+     'Přidejte se k&nbsp;přibližně 5&nbsp;000 lidem.',
+     'Join around 5,000 people.'),
     ('Pošleme vám pozvánky na podujatia a&nbsp;novinky z&nbsp;komunity.',
      'Pošleme vám pozvánky na akce a&nbsp;novinky z&nbsp;komunity.',
      'We will send you invitations to events and news from the community.'),
@@ -130,9 +131,9 @@ PREKLADY = [
      'Akce, filmy s&nbsp;diskusí a&nbsp;setkání. Místo, kde se potkávají lidé, kteří si kladou podobné otázky.',
      'Events, films with discussions and gatherings. A place where people who ask similar questions meet.'),
     ('<h3>Prepojte sa</h3>', '<h3>Propojte se</h3>', '<h3>Connect</h3>'),
-    ('Kedysi mal každý okolo seba celú dedinu. Mapa prepojenia, ktorú tvoríme v&nbsp;spolupráci so Spolužijeme, vám ju pomôže nájsť znova: ľudí vo vašom okolí, spoločné stretnutia, tipy, kam s&nbsp;deťmi, aj lokálnych farmárov. Od obrazovky k&nbsp;stretnutiu naživo.',
-     'Kdysi měl každý kolem sebe celou vesnici. Mapa prepojenia, kterou tvoříme ve spolupráci se Spolužijeme, vám ji pomůže najít znovu: lidi ve vašem okolí, společná setkání, tipy, kam s&nbsp;dětmi, i&nbsp;místní farmáře. Od obrazovky k&nbsp;setkání naživo.',
-     'Everyone used to have a whole village around them. Mapa prepojenia, which we are building together with Spolužijeme, helps you find it again: people near you, shared gatherings, tips for days out with children, and local farmers. From the screen to meeting in person.'),
+    ('Nikto by nemal byť na život sám. Kedysi mal každý okolo seba celú dedinu. Dnes máme stovky kontaktov v&nbsp;mobile, a&nbsp;pritom nám často chýbajú ľudia nablízku. Mapa prepojenia, ktorú tvoríme v&nbsp;spolupráci so Spolužijeme, vám pomôže takú dedinu nájsť znova: ľudí vo vašom okolí, spoločné stretnutia, tipy, kam s&nbsp;deťmi, aj lokálnych farmárov. Od obrazovky k&nbsp;stretnutiu naživo.',
+     'Nikdo by neměl být na život sám. Kdysi měl každý kolem sebe celou vesnici. Dnes máme stovky kontaktů v&nbsp;mobilu, a&nbsp;přitom nám často chybí lidé nablízku. Mapa prepojenia, kterou tvoříme ve spolupráci se Spolužijeme, vám pomůže takovou vesnici najít znovu: lidi ve vašem okolí, společná setkání, tipy, kam s&nbsp;dětmi, i&nbsp;místní farmáře. Od obrazovky k&nbsp;setkání naživo.',
+     'No one should have to face life alone. Everyone used to have a whole village around them. Today we have hundreds of contacts in our phones, yet we often lack people nearby. Mapa prepojenia, which we are building together with Spolužijeme, helps you find that kind of village again: people near you, shared gatherings, tips for days out with children, and local farmers. From the screen to meeting in person.'),
     ('<span class="cip">Zatiaľ na pozvanie</span>', '<span class="cip">Zatím na pozvání</span>', '<span class="cip">Invitation only for now</span>'),
     ('>Chcem pozvánku</a>', '>Chci pozvánku</a>', '>I want an invitation</a>'),
     ('<h3>Vzdelávajte sa</h3>', '<h3>Vzdělávejte se</h3>', '<h3>Learn</h3>'),
@@ -265,9 +266,11 @@ PREKLADY = [
     ('Regenerácia znamená obnovu. Vnútornú, keď si človek oddýchne od stresu a&nbsp;začne žiť plnšie. Aj vonkajšiu, keď sa obnovujú vzťahy medzi ľuďmi, komunity a&nbsp;príroda, z&nbsp;ktorej žijeme. Nestačí len menej škodiť. Regenerácia znamená zanechať ľudí, komunity aj krajinu zdravšie, než sme ich našli.',
      'Regenerace znamená obnovu. Vnitřní, když si člověk odpočine od stresu a&nbsp;začne žít plněji. I&nbsp;vnější, když se obnovují vztahy mezi lidmi, komunity a&nbsp;příroda, ze které žijeme. Nestačí jen méně škodit. Regenerace znamená zanechat lidi, komunity i&nbsp;krajinu zdravější, než jsme je našli.',
      'Regeneration means renewal. Inner renewal, when you rest from stress and begin to live more fully. And outer renewal, when relationships between people, communities and the nature we live from are restored. Doing less harm is not enough. Regeneration means leaving people, communities and the land healthier than we found them.'),
-    ('Človek sa ako druh udržal vďaka tomu, že vedel spolupracovať a&nbsp;starať sa o&nbsp;druhých. Táto schopnosť v&nbsp;nás stále je, len ju dnešný spôsob života často prekrýva. Keď jej dáme priestor, ľudia zvládnu spolu viac, než by čakali.',
-     'Člověk se jako druh udržel díky tomu, že uměl spolupracovat a&nbsp;starat se o&nbsp;druhé. Tato schopnost v&nbsp;nás pořád je, jen ji dnešní způsob života často překrývá. Když jí dáme prostor, lidé zvládnou společně víc, než by čekali.',
-     'Humans survived as a species because we knew how to cooperate and care for one another. That ability is still in us, though today’s way of life often covers it up. When we give it room, people can do more together than they would expect.'),
+    ('V&nbsp;lese spolupracujú stromy, huby aj pôda a&nbsp;každý má svoju úlohu. Aj človek sa ako druh udržal vďaka tomu, že vedel spolupracovať a&nbsp;starať sa o&nbsp;druhých. Táto schopnosť v&nbsp;nás stále je, len ju dnešný spôsob života často prekrýva. Keď jej dáme priestor, ľudia zvládnu spolu viac, než by čakali.',
+     'V&nbsp;lese spolupracují stromy, houby i&nbsp;půda a&nbsp;každý má svou roli. I&nbsp;člověk se jako druh udržel díky tomu, že uměl spolupracovat a&nbsp;starat se o&nbsp;druhé. Tato schopnost v&nbsp;nás pořád je, jen ji dnešní způsob života často překrývá. Když jí dáme prostor, lidé zvládnou společně víc, než by čekali.',
+     'In a forest, trees, fungi and soil work together, and each has its role. Humans, too, survived as a species because we knew how to cooperate and care for one another. That ability is still in us, though today’s way of life often covers it up. When we give it room, people can do more together than they would expect.'),
+    ('>Nemusíme mať všetky odpovede.</h2>', '>Nemusíme mít všechny odpovědi.</h2>', '>We don’t need to have all the answers.</h2>'),
+    ('Stačí sa stretávať a&nbsp;robiť prvé kroky.', 'Stačí se potkávat a&nbsp;dělat první kroky.', 'It is enough to meet and take the first steps.'),
     ('Slovensko má na to unikátnu príležitosť. Sme moderná krajina a&nbsp;pritom skoro každý z&nbsp;nás má len generáciu či dve dozadu zážitok dediny a&nbsp;komunity.',
      'Slovensko má k&nbsp;tomu jedinečnou příležitost. Jsme moderní země, a&nbsp;přitom skoro každý z&nbsp;nás má jen generaci či dvě zpátky zkušenost vesnice a&nbsp;komunity.',
      'Slovakia has a unique opportunity here. We are a modern country, yet almost all of us are only a generation or two away from life in a village and a community.'),
@@ -367,14 +370,17 @@ def znacka_verzie():
     """Za odkaz na kompas.css a kompas.js pridá ?v=… podľa obsahu súboru,
     aby prehliadače po zmene nenačítali starú verziu z pamäte."""
     import hashlib, re
-    for subor in ('index.html', os.path.join('gabor-qa', 'index.html'), os.path.join('pod-povrchom', 'index.html'), os.path.join('komunita', 'index.html')):
+    for subor in ('index.html', os.path.join('gabor-qa', 'index.html'), os.path.join('pod-povrchom', 'index.html'), os.path.join('komunita', 'index.html'),
+                  os.path.join('gabor-qa', 'vitajte', 'index.html'), os.path.join('gabor-qa', 'dakujeme-za-podporu', 'index.html'),
+                  os.path.join('gabor-qa', 'kruh', 'potvrdit', 'index.html'), os.path.join('gabor-qa', 'kruh', 'uvolnit', 'index.html'),
+                  os.path.join('gabor-qa', 'len-odkaz', 'index.html')):
         cesta = os.path.join(KOREN, subor)
         if not os.path.exists(cesta): continue
         s = open(cesta, encoding='utf-8').read()
         def nahrad(m):
             obsah = open(os.path.join(KOREN, 'assets', 'kompas.' + m.group(2)), 'rb').read()
             return m.group(1) + '?v=' + hashlib.md5(obsah).hexdigest()[:8] + '"'
-        s2 = re.sub(r'((?:href|src)="(?:\.\./)?assets/kompas\.(css|js))(?:\?v=[0-9a-f]+)?"', nahrad, s)
+        s2 = re.sub(r'((?:href|src)="(?:/|\.\./)?assets/kompas\.(css|js))(?:\?v=[0-9a-f]+)?"', nahrad, s)
         if s2 != s: open(cesta, 'w', encoding='utf-8').write(s2)
 
 
@@ -493,7 +499,6 @@ PREKLADY_GABOR = [
      'Vede terapeutická sezení a&nbsp;systemické konstelace, osobně v&nbsp;Praze i&nbsp;online. Vychází z&nbsp;přístupu Compassionate Inquiry® Gabora Matého, z&nbsp;výcviku v&nbsp;rodinných konstelacích a&nbsp;z&nbsp;práce s&nbsp;obrazy z&nbsp;dětství.'),
     ('Prostredníctvom terapie, koučingu a&nbsp;mentoringu sprevádza ženy na ceste z&nbsp;korporátu k&nbsp;vlastnej značke, v&nbsp;Prahe aj online. Vychádza z&nbsp;prístupu Compassionate Inquiry® Gabora Matého, z&nbsp;NLP a&nbsp;zo skúseností z&nbsp;korporátneho prostredia.',
      'Prostřednictvím terapie, koučinku a&nbsp;mentoringu provází ženy na cestě z&nbsp;korporátu k&nbsp;vlastní značce, v&nbsp;Praze i&nbsp;online. Vychází z&nbsp;přístupu Compassionate Inquiry® Gabora Matého, z&nbsp;NLP a&nbsp;ze zkušeností z&nbsp;korporátního prostředí.'),
-    ('>profil na Kompase Regenerácie</a>', '>profil na Kompasu Regenerácie</a>', 1),
     ('<h3>Čo kruh je a&nbsp;čo nie je</h3>', '<h3>Co kruh je a&nbsp;co není</h3>'),
     ('Kruh je priestor na zdieľanie a&nbsp;počúvanie, bez hodnotenia a&nbsp;bez rád. Nenahráva sa. V&nbsp;kruhu je asi 8 – 12 ľudí, každý kruh je buď slovenský, alebo český. Kamera je dobrovoľná. Nie je to terapia, diagnostika ani náhrada odbornej pomoci. Môžete hovoriť, alebo len počúvať, a&nbsp;kedykoľvek odísť. Ak sa vo vás počas večera otvorí niečo náročné, povedzte to facilitátorovi. Pomôže vám nájsť ďalšiu podporu. Gaborov pohľad nemusí každému sadnúť, najmä keď hovorí o&nbsp;rodičoch a&nbsp;strese. Nemusíte s&nbsp;ním vo všetkom súhlasiť a&nbsp;v&nbsp;kruhu je miesto aj pre to, čo vo vás jeho slová otvoria.',
      'Kruh je prostor pro sdílení a&nbsp;naslouchání, bez hodnocení a&nbsp;bez rad. Nenahrává se. V&nbsp;kruhu je asi 8–12 lidí, každý kruh je buď slovenský, nebo český. Kamera je dobrovolná. Není to terapie, diagnostika ani náhrada odborné pomoci. Můžete mluvit, nebo jen poslouchat, a&nbsp;kdykoli odejít. Pokud se ve vás během večera otevře něco náročného, řekněte to facilitátorovi. Pomůže vám najít další podporu. Gaborův pohled nemusí každému sednout, zvlášť když mluví o&nbsp;rodičích a&nbsp;stresu. Nemusíte s&nbsp;ním ve všem souhlasit a&nbsp;v&nbsp;kruhu je místo i&nbsp;pro to, co ve vás jeho slova otevřou.'),
