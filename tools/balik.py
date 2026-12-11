@@ -28,6 +28,7 @@ with zipfile.ZipFile(CIEL, 'w', zipfile.ZIP_DEFLATED) as z:
         for kde, podpriecinky, subory in os.walk(koren_p):
             if priecinok == '': podpriecinky[:] = []      # z koreňa len index.html
             podpriecinky.sort()
+            podpriecinky[:] = [d for d in podpriecinky if d not in ('nastroje', '__pycache__')]  # jednorazové nástroje na hosting nejdú
             for meno in sorted(subory):
                 plna = os.path.join(kde, meno)
                 rel = os.path.relpath(plna, KOREN)
