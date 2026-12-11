@@ -946,3 +946,6 @@ html.mobil-ticho .zavoj,html.mobil-ticho .klesnutie{display:none}
 .podujatie-uvod .organizator{margin:18px 0 26px}
 @media (max-width:820px){.info-pas{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.info-pas{gap:8px}.info-pas li{flex-direction:column;gap:8px;padding:12px}.info-pas__ikona{width:34px;height:34px}.info-pas__ikona svg{width:18px;height:18px}.info-pas strong{font-size:.92rem}.info-pas__cta .tl{display:block}}
+
+/* dlhší text tlačidla v karte podujatia: pri zalomení na mobile ostane v strede */
+.podujatie .tl{text-align:center}
