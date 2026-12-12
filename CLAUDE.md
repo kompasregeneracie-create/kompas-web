@@ -29,4 +29,6 @@
 
 ## Postup pri zmene
 - Každú zmenu skontrolovať na mobile (390 px) aj počítači, bez chýb v konzole.
+- Kontrolovať aj susedov: celú sekciu a prvky nad a pod zmeneným prvkom, nie len prvok samotný (na mobile sú karty pod sebou a prvky z dvoch kariet sa môžu stretnúť).
+- Oranžová je v jednom zábere len na jednom hlavnom tlačidle. Štítky, menovky a odznaky nikdy nemajú tvar ani farbu tlačidla.
 - Pred zverejnením na ostrý web ukázať Michalovi náhľad.
