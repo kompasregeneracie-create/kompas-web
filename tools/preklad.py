@@ -93,7 +93,7 @@ PREKLADY = [
     ('<strong>Vypredané.</strong> Chystáme ďalšie premietanie v&nbsp;Bratislave aj v&nbsp;ďalších mestách Slovenska.',
      '<strong>Vyprodáno.</strong> Chystáme další promítání v&nbsp;Bratislavě i&nbsp;v&nbsp;dalších městech Slovenska.',
      '<strong>Sold out.</strong> We are planning another screening in Bratislava and in other Slovak cities.'),
-    ('<span class="vypredane-stitok">Kmeň sa naplnil</span>', '<span class="vypredane-stitok">Kmen se naplnil</span>', '<span class="vypredane-stitok">Our tribe is full</span>'),
+    ('<span class="vypredane-stitok">Kruh sa naplnil</span>', '<span class="vypredane-stitok">Kruh se naplnil</span>', '<span class="vypredane-stitok">The circle is full</span>'),
     ('<a class="tl tl--tmave" href="saman/">Chcem vedieť o ďalšom premietaní</a>',
      '<a class="tl tl--tmave" href="../saman/">Chci vědět o dalším promítání</a>',
      '<a class="tl tl--tmave" href="../saman/">Tell me about the next screening</a>'),
@@ -371,7 +371,7 @@ def znacka_verzie():
     """Za odkaz na kompas.css a kompas.js pridá ?v=… podľa obsahu súboru,
     aby prehliadače po zmene nenačítali starú verziu z pamäte."""
     import hashlib, re
-    for subor in ('index.html', os.path.join('gabor-qa', 'index.html'), os.path.join('pod-povrchom', 'index.html'), os.path.join('komunita', 'index.html'),
+    for subor in ('index.html', os.path.join('gabor-qa', 'index.html'), os.path.join('pod-povrchom', 'index.html'), os.path.join('komunita', 'index.html'), os.path.join('saman', 'index.html'),
                   os.path.join('gabor-qa', 'vitajte', 'index.html'), os.path.join('gabor-qa', 'dakujeme-za-podporu', 'index.html'),
                   os.path.join('gabor-qa', 'kruh', 'potvrdit', 'index.html'), os.path.join('gabor-qa', 'kruh', 'uvolnit', 'index.html'),
                   os.path.join('gabor-qa', 'len-odkaz', 'index.html')):

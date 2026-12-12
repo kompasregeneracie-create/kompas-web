@@ -24,12 +24,31 @@
   zoznam 164 (záujemcovia), vlastné pole 14 saman_zaujem_mesta (vybrané mestá), zoznam 147 (súhlas s novinkami).
   API kľúč sa berie z gabor-qa/se-config.php na hostingu. Stránka je len po slovensky.
 -->
-<link rel="stylesheet" href="../assets/kompas.css?v=b8fb36d5">
+<link rel="stylesheet" href="../assets/kompas.css?v=99dc1ce2">
 <style>
+  /* ÚVOD · ten istý les ako na hlavnej stránke, prostredný kmeň je plný svetla */
+  .saman-uvod{padding-bottom:clamp(40px,6vw,72px)}
+  .saman-uvod__text{text-align:center}
+  .saman-uvod__text .stitok{justify-content:center;text-align:center}
+  .saman-uvod__text .stitok .paprad{display:none}
+  .saman-stitok{display:inline-block;margin:4px 0 16px;font-weight:700;font-size:.78rem;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--les);background:var(--oranz);border-radius:99px;padding:9px 15px;box-shadow:0 0 0 5px rgba(255,156,0,.15),0 0 22px rgba(255,156,0,.4)}
+  .saman-uvod__text .podujatie-uvod__podnadpis{max-width:30ch;margin-inline:auto}
+  .saman-uvod .poda{height:clamp(240px,26vw,300px);margin-top:clamp(18px,3vw,34px);margin-bottom:0}
+  .saman-uvod__dalej{text-align:center;margin-top:clamp(18px,3vw,28px)}
+  .saman-uvod__veta{font-family:var(--pismo-nadpis);font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.3;color:var(--les);margin:0 0 18px}
+  .saman-sluba{font-weight:600;color:var(--broskyna)}
+  /* MESTÁ · výber ako kamienky, ťuknutím sa rozsvieti */
   .mesta{border:0;margin:6px 0 4px;padding:0}
-  .mesta legend{font-weight:600;margin-bottom:8px}
-  .mesta label{display:flex;gap:10px;align-items:center;margin:6px 0;font-weight:400}
-  .vypredane{display:inline-block;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:2px solid currentColor;border-radius:999px;padding:6px 16px;margin-bottom:14px}
+  .mesta legend{font-weight:600;margin-bottom:10px}
+  .mesta__vyber{display:flex;flex-wrap:wrap;gap:8px}
+  .mesta label{position:relative;margin:0;font-weight:500}
+  .mesta input{position:absolute;opacity:0;width:1px;height:1px}
+  .mesta label span{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(24,53,51,.22);border-radius:99px;padding:10px 16px;cursor:pointer;transition:background .25s,border-color .25s,box-shadow .25s}
+  .mesta label span::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(24,53,51,.2);transition:background .25s,box-shadow .25s}
+  .mesta input:checked+span{background:var(--broskyna);border-color:var(--oranz)}
+  .mesta input:checked+span::before{background:var(--oranz);box-shadow:0 0 0 3px rgba(255,156,0,.25),0 0 10px rgba(255,156,0,.8)}
+  .mesta input:focus-visible+span{outline:2px solid var(--les);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.mesta label span,.mesta label span::before{transition:none}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b1449ffb-ae8c-48b8-b8af-92217741756c" data-domains="kompasregeneracie.sk,www.kompasregeneracie.sk"></script>
 </head>
@@ -67,16 +86,17 @@
 
 <main id="obsah">
 
-<section class="podujatie-uvod" data-ticho aria-labelledby="n-saman">
-  <div class="obal obal--uzky podujatie-uvod__text">
+<section class="podujatie-uvod saman-uvod" aria-labelledby="n-saman">
+  <div class="obal obal--uzky saman-uvod__text">
     <p class="stitok">Bratislava, DK Lúky · 15. 12. 2026 · 18:00</p>
-    <p class="vypredane">Vypredané</p>
+    <p class="saman-stitok">Kruh sa naplnil</p>
     <h1 id="n-saman">Posledný šaman</h1>
     <p class="podujatie-uvod__podnadpis">Ďakujeme. Premietanie s&nbsp;diskusiou a&nbsp;koncertom je vypredané.</p>
-    <p class="uvodny">Chystáme ďalšie premietanie v&nbsp;Bratislave aj v&nbsp;ďalších mestách Slovenska. Nechajte nám kontakt a&nbsp;vyberte, kde by ste chceli prísť. Keď bude termín, dáme vám vedieť ako prvým.</p>
-    <div class="tlacidla">
-      <a class="tl tl--hlavne" href="#zaujem">Chcem vedieť o&nbsp;ďalšom premietaní</a>
-    </div>
+  </div>
+  <div class="poda" data-plny="stred" aria-hidden="true"><canvas></canvas></div>
+  <div class="obal obal--uzky saman-uvod__dalej">
+    <p class="saman-uvod__veta">Ďalší kruh sa práve začína.</p>
+    <a class="tl tl--hlavne" href="#zaujem">Chcem vedieť o&nbsp;ďalšom premietaní</a>
   </div>
 </section>
 
@@ -85,7 +105,8 @@
     <div data-rast>
       <p class="stitok">Ďalšie premietanie</p>
       <h2 id="n-zaujem">Kde by ste chceli prísť?</h2>
-      <p class="uvodny">Mestá zatiaľ nemáme potvrdené. Podľa záujmu sa rozhodneme, kam pôjdeme. Ozveme sa, keď bude termín.</p>
+      <p class="uvodny">Chystáme ďalšie premietanie v&nbsp;Bratislave aj v&nbsp;ďalších mestách Slovenska. Mestá zatiaľ nemáme potvrdené. Podľa záujmu sa rozhodneme, kam pôjdeme.</p>
+      <p class="saman-sluba">Keď bude termín, dáme vám vedieť ako prvým.</p>
     </div>
     <form class="formular" action="zaujem.php" method="post" data-rast data-registracia data-ok="Ďakujeme, máme vás. Keď bude termín, dáme vám vedieť e-mailom." data-chyba="Nepodarilo sa odoslať. Skúste to prosím o chvíľu znova alebo nám napíšte na michal@kompasregeneracie.sk." data-email="Skontrolujte prosím e-mailovú adresu." data-caka="Odosielam…">
       <div class="pasca" aria-hidden="true"><label>Web <input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -95,10 +116,12 @@
       <input id="f-mail" name="email" type="email" autocomplete="email" required>
       <fieldset class="mesta">
         <legend>Kde by ste chceli prísť? <span class="nepovinne">(môžete viac)</span></legend>
-        <label><input type="checkbox" name="mesta[]" value="Bratislava"> Bratislava (ďalší termín)</label>
-        <label><input type="checkbox" name="mesta[]" value="Banská Bystrica"> Banská Bystrica</label>
-        <label><input type="checkbox" name="mesta[]" value="Žilina"> Žilina</label>
-        <label><input type="checkbox" name="mesta[]" value="Košice"> Košice</label>
+        <div class="mesta__vyber">
+        <label><input type="checkbox" name="mesta[]" value="Bratislava"><span>Bratislava (ďalší termín)</span></label>
+        <label><input type="checkbox" name="mesta[]" value="Banská Bystrica"><span>Banská Bystrica</span></label>
+        <label><input type="checkbox" name="mesta[]" value="Žilina"><span>Žilina</span></label>
+        <label><input type="checkbox" name="mesta[]" value="Košice"><span>Košice</span></label>
+        </div>
       </fieldset>
       <label for="f-ine">Iné mesto <span class="nepovinne">(nepovinné)</span></label>
       <input id="f-ine" name="ine_mesto" type="text" autocomplete="address-level2" maxlength="80">
@@ -127,6 +150,6 @@
 </section>
 
 </main>
-<script src="../assets/kompas.js?v=a06a03e7"></script>
+<script src="../assets/kompas.js?v=a330e577"></script>
 </body>
 </html>

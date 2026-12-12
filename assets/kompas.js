@@ -1113,7 +1113,7 @@
   var TMAVA = volba !== 'svetla';
   obal.classList.add(TMAVA ? 'poda--tmava' : 'poda--svetla');
   var ticho = !!K.menejPohybu;
-  var PLNY = obal.hasAttribute('data-plny') ? +obal.getAttribute('data-plny') : -1;   // index kmeňa, ktorý sa plní svetlom (vypredané)
+  var PLNYa = obal.getAttribute('data-plny'), PLNY = PLNYa===null ? -1 : (PLNYa==='stred' ? 0 : +PLNYa);   // ktorý kmeň sa plní svetlom; „stred“ = prostredný   // index kmeňa, ktorý sa plní svetlom (vypredané)
   var sp = navigator.connection && navigator.connection.saveData;
   var slaby = !!(sp || (navigator.deviceMemory && navigator.deviceMemory<=2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency<=2));
   var nahoda = K.nahoda || function(a){ return function(){ a=(a*16807)%2147483647; return a/2147483647; }; };
@@ -1168,6 +1168,7 @@
       var x = (i+.5)/nt*W + (r()-.5)*W/nt*.28;
       stromy.push({x:x, tw:Math.max(15,Math.min(30,W/52))*(.82+r()*.36), tipy:[], t:Infinity});
     }
+    if(PLNYa==='stred') PLNY=Math.floor(nt/2);
     if(PLNY>=0 && stromy[PLNY]) stromy[PLNY].tw*=1.35;   // plný kmeň je mohutnejší
 
     // korene: hlavné do strán aj nadol, ťahá ich to jemne k hĺbke
