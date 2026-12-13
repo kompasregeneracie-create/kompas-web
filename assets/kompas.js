@@ -878,6 +878,11 @@
         .then(function(r){ return r.json(); })
         .then(function(d){
           hotovo(f, d && d.ok, d && d.kod);
+          // značka pre Meta pixel (assets/suhlas.js): CompleteRegistration len po skutočnej registrácii a len so súhlasom
+          if(d && d.ok){
+            try { sessionStorage.setItem('kompas-meta-reg', Date.now().toString(36) + Math.random().toString(36).slice(2, 8)); } catch(e){}
+            if((document.documentElement.lang||'') !== 'sk' && window.kompasSuhlas) window.kompasSuhlas.registracia();
+          }
           // slovenská registrácia → uvítacia stránka (kód v adrese je zašifrovaný e-mail, meno ide len cez sessionStorage)
           if(d && d.ok && (document.documentElement.lang||'') === 'sk'){
             try {

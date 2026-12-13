@@ -374,7 +374,8 @@ def znacka_verzie():
     for subor in ('index.html', os.path.join('gabor-qa', 'index.html'), os.path.join('pod-povrchom', 'index.html'), os.path.join('komunita', 'index.html'), os.path.join('saman', 'index.html'),
                   os.path.join('gabor-qa', 'vitajte', 'index.html'), os.path.join('gabor-qa', 'dakujeme-za-podporu', 'index.html'),
                   os.path.join('gabor-qa', 'kruh', 'potvrdit', 'index.html'), os.path.join('gabor-qa', 'kruh', 'uvolnit', 'index.html'),
-                  os.path.join('gabor-qa', 'len-odkaz', 'index.html'), os.path.join('gabor-qa', 'kruh', 'cakacka', 'index.html')):
+                  os.path.join('gabor-qa', 'len-odkaz', 'index.html'), os.path.join('gabor-qa', 'kruh', 'cakacka', 'index.html'),
+                  os.path.join('komunita', 'kalkulacka', 'index.html')):
         cesta = os.path.join(KOREN, subor)
         if not os.path.exists(cesta): continue
         s = open(cesta, encoding='utf-8').read()
@@ -382,6 +383,15 @@ def znacka_verzie():
             obsah = open(os.path.join(KOREN, 'assets', 'kompas.' + m.group(2)), 'rb').read()
             return m.group(1) + '?v=' + hashlib.md5(obsah).hexdigest()[:8] + '"'
         s2 = re.sub(r'((?:href|src)="(?:/|\.\./)?assets/kompas\.(css|js))(?:\?v=[0-9a-f]+)?"', nahrad, s)
+        # cookie lišta + Meta pixel (assets/suhlas.js): na každej stránke hneď za Umami
+        v_suhlas = hashlib.md5(open(os.path.join(KOREN, 'assets', 'suhlas.js'), 'rb').read()).hexdigest()[:8]
+        tag = '<script defer src="/assets/suhlas.js?v=' + v_suhlas + '"></script>'
+        if 'assets/suhlas.js' in s2:
+            s2 = re.sub(r'<script defer src="/assets/suhlas\.js(?:\?v=[0-9a-f]+)?"></script>', tag, s2)
+        else:
+            s2 = re.sub(r'(<script defer src="https://cloud\.umami\.is/script\.js"[^>]*></script>)', lambda m: m.group(1) + '\n' + tag, s2, count=1)
+            if 'assets/suhlas.js' not in s2:
+                print('CHYBA: v', subor, 'chýba Umami, nemám kam dať cookie lištu'); sys.exit(1)
         if s2 != s: open(cesta, 'w', encoding='utf-8').write(s2)
 
 
