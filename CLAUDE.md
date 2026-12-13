@@ -32,3 +32,8 @@
 - Kontrolovať aj susedov: celú sekciu a prvky nad a pod zmeneným prvkom, nie len prvok samotný (na mobile sú karty pod sebou a prvky z dvoch kariet sa môžu stretnúť).
 - Oranžová je v jednom zábere len na jednom hlavnom tlačidle. Štítky, menovky a odznaky nikdy nemajú tvar ani farbu tlačidla.
 - Pred zverejnením na ostrý web ukázať Michalovi náhľad.
+
+## GitHub je jediný zdroj pravdy
+- Každý čet, ktorý mení web, najprv spraví `git pull` a na konci svoje zmeny pošle na GitHub (`git push`).
+- ZIP na nahratie sa robí len z GitHubu po pushi (`python3 tools/balik.py`).
+- Keď čet nemôže zapisovať na GitHub, ZIP nerobí a povie to Michalovi. Inak nahratý ZIP prepíše zmeny z iných četov (13. 12. 2026 sa tak stratila cookie lišta a Meta pixel).
