@@ -22,6 +22,7 @@ const SE_DOVODY = [            // čo sa zapíše do poľa (viac odpovedí oddel
 const SE_NOVINKY        = 147; // súhlas s novinkami Kompasu
 const SE_KRUH_POTVRDENE = 156;   // Kruh – potvrdil účasť
 const SE_KRUH_UVOLNENE  = 159;   // Kruh – uvoľnil miesto
+const SE_CAKACKA        = 153;   // čakacia listina na Kruh (do 120 presúva Michal ručne)
 const SE_LEN_ODKAZ      = 162;   // „Gabor – len odkaz“: chce už len odkaz na pripojenie a pripomienku v deň večera
 
 function nastavenia(): ?array {

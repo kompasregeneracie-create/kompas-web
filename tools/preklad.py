@@ -374,7 +374,7 @@ def znacka_verzie():
     for subor in ('index.html', os.path.join('gabor-qa', 'index.html'), os.path.join('pod-povrchom', 'index.html'), os.path.join('komunita', 'index.html'), os.path.join('saman', 'index.html'),
                   os.path.join('gabor-qa', 'vitajte', 'index.html'), os.path.join('gabor-qa', 'dakujeme-za-podporu', 'index.html'),
                   os.path.join('gabor-qa', 'kruh', 'potvrdit', 'index.html'), os.path.join('gabor-qa', 'kruh', 'uvolnit', 'index.html'),
-                  os.path.join('gabor-qa', 'len-odkaz', 'index.html')):
+                  os.path.join('gabor-qa', 'len-odkaz', 'index.html'), os.path.join('gabor-qa', 'kruh', 'cakacka', 'index.html')):
         cesta = os.path.join(KOREN, subor)
         if not os.path.exists(cesta): continue
         s = open(cesta, encoding='utf-8').read()

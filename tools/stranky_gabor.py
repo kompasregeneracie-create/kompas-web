@@ -371,7 +371,7 @@ POTVRDIT = f'''
   <div class="obal obal--uzky">
     <p class="stitok" style="justify-content:center">Gabor Maté: Porozumieť ADHD · Kruhy</p>
     <h1>Potvrdenie účasti v&nbsp;Kruhu</h1>
-    <p class="uvodny">Potvrďte prosím svoje miesto do nedele 13. decembra. Nepotvrdené miesta ponúkneme ľuďom z&nbsp;čakacej listiny.</p>
+    <p class="uvodny">Potvrďte prosím svoje miesto do pondelka 14. decembra do 12:00. Nepotvrdené miesta ponúkneme ľuďom z&nbsp;čakacej listiny.</p>
   </div>
 </section>
 <div class="kroky">
@@ -556,6 +556,48 @@ LEN_ODKAZ_JS = r'''
 })();
 '''
 
+# ---------------------------------------------------------------- ČAKACIA LISTINA NA KRUH (jedným klikom z mailu)
+CAKACKA = f'''
+<section class="tma vitaj vitaj--bez-siete">
+  <div class="obal obal--uzky">
+    <p class="stitok" style="justify-content:center">Gabor Maté: Porozumieť ADHD · Kruhy</p>
+    <h1>Čakacia listina na Kruh</h1>
+    <p class="uvodny">Miesta v&nbsp;Kruhoch sú obsadené. Ak sa niektoré uvoľní, ponúkneme ho ľuďom z&nbsp;čakacej listiny v&nbsp;poradí, v&nbsp;akom sa zapísali.</p>
+  </div>
+</section>
+<div class="kroky">
+  {NEPLATNY}
+  <div class="krok" id="formular-cakacka">
+    <span class="krok__c">1</span>
+    <h2>Chcete byť v&nbsp;Kruhu?</h2>
+    <p>Kruhy sú vo štvrtok 17.&nbsp;decembra od 19:30 do 21:00, po rozhovore s&nbsp;Gaborom Matém. Sú to malé skupiny, ktoré vedú ľudia vyškolení v&nbsp;Gaborovom prístupe Compassionate Inquiry.</p>
+    <div class="tlacidla"><button class="tl tl--tmave" type="button" id="zapisat">Áno, zapíšte ma na čakaciu listinu</button></div>
+    <span class="stav" id="stav-cakacka" role="status"></span>
+  </div>
+  <div class="krok krok--tichy" id="zapisane" hidden>
+    <span class="krok__c">✓</span>
+    <h2>Ste na čakacej listine</h2>
+    <p>Ak sa miesto uvoľní, napíšeme vám e-mailom. Na rozhovor s&nbsp;Gaborom Matém vo štvrtok o&nbsp;18:00 ste prihlásení tak či tak a&nbsp;odkaz vám pošleme v&nbsp;deň večera.</p>
+  </div>
+  <p class="zaver">Prekliklo sa vám to? Napíšte nám na <a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a>.</p>
+</div>
+'''
+
+CAKACKA_JS = r'''
+(function(){
+  var k = kompasKod();
+  if (!k) { document.getElementById('neplatny').hidden = false; document.getElementById('formular-cakacka').hidden = true; return; }
+  document.getElementById('zapisat').addEventListener('click', function(){
+    var st = document.getElementById('stav-cakacka'), tl = this; tl.disabled = true; st.textContent = 'Zapisujem…';
+    kompasPosli('/gabor-qa/kruh/cakacka/ulozit.php', {k:k}).then(function(d){
+      if (d && d.ok) { document.getElementById('formular-cakacka').hidden = true; document.getElementById('zapisane').hidden = false; kompasMeraj('kruh-cakacka'); }
+      else if (d && d.kod === 'kod') { document.getElementById('neplatny').hidden = false; document.getElementById('formular-cakacka').hidden = true; }
+      else { tl.disabled = false; st.textContent = 'Nepodarilo sa. Skúste to prosím o chvíľu znova alebo nám napíšte.'; }
+    }).catch(function(){ tl.disabled = false; st.textContent = 'Nepodarilo sa. Skúste to prosím o chvíľu znova.'; });
+  });
+})();
+'''
+
 ICS = '\r\n'.join([
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kompas Regeneracie//Gabor Mate ADHD//SK', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VEVENT', 'UID:gabor-mate-adhd-20261217@kompasregeneracie.sk', 'DTSTAMP:20261208T120000Z',
@@ -572,5 +614,6 @@ if __name__ == '__main__':
     stranka('gabor-qa/kruh/potvrdit/index.html', 'Potvrdenie účasti v Kruhu', 'Potvrdenie miesta v Kruhu po večere s Gaborom Matém.', POTVRDIT, POTVRDIT_JS)
     stranka('gabor-qa/kruh/uvolnit/index.html', 'Uvoľnenie miesta v Kruhu', 'Uvoľnenie miesta v Kruhu po večere s Gaborom Matém.', UVOLNIT, UVOLNIT_JS)
     stranka('gabor-qa/len-odkaz/index.html', 'Stačí mi odkaz · Gabor Maté: Porozumieť ADHD', 'Odhlásenie z mailov pred večerom, odkaz na pripojenie ostáva.', LEN_ODKAZ, LEN_ODKAZ_JS)
+    stranka('gabor-qa/kruh/cakacka/index.html', 'Čakacia listina na Kruh', 'Zápis na čakaciu listinu na Kruh po večere s Gaborom Matém.', CAKACKA, CAKACKA_JS)
     open(os.path.join(KOREN, 'gabor-qa', 'gabor-mate-adhd.ics'), 'w', encoding='utf-8', newline='').write(ICS)
     print('hotovo: gabor-qa/gabor-mate-adhd.ics')
