@@ -23,7 +23,7 @@ def css():
     return s
 
 with zipfile.ZipFile(CIEL, 'w', zipfile.ZIP_DEFLATED) as z:
-    for priecinok in ('', 'cz', 'en', 'gabor-qa', 'komunita', 'pod-povrchom', 'saman', 'obrazky', 'assets'):
+    for priecinok in ('', 'cz', 'en', 'gabor-qa', 'komunita', 'pod-povrchom', 'saman', 'ochrana-sukromia', 'obrazky', 'assets'):
         koren_p = os.path.join(KOREN, priecinok)
         for kde, podpriecinky, subory in os.walk(koren_p):
             if priecinok == '': podpriecinky[:] = []      # z koreňa len index.html
