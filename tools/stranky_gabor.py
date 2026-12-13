@@ -248,6 +248,7 @@ VITAJTE = f'''
       <label class="vol"><input type="checkbox" value="odbornik"><span>S&nbsp;ADHD sa stretávam v&nbsp;odbornej práci</span></label>
       <label class="vol"><input type="checkbox" value="ine"><span>Iné</span></label>
     </div>
+    <label class="suhlas2" style="display:flex;gap:12px;align-items:flex-start;margin:6px 0 16px;font-size:.9rem;cursor:pointer;text-align:left"><input type="checkbox" id="suhlas-zdravie" style="width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--les)"><span>Súhlasím, aby Kruh Zeme, o.&nbsp;z., spracúval moju odpoveď, aj keď prezrádza niečo o&nbsp;zdraví môjho blízkeho alebo o&nbsp;mojom, na prípravu večera a&nbsp;mailov k&nbsp;nemu. Odpoveď zmažeme najneskôr 31.&nbsp;1.&nbsp;2027. Súhlas môžem kedykoľvek odvolať na michal@kompasregeneracie.sk. <a href="https://kompasregeneracie.sk/ochrana-sukromia/" target="_blank" rel="noopener">Ochrana súkromia</a></span></label>
     <div class="tlacidla"><button class="tl tl--tmave" type="button" id="uloz-dovody">Uložiť</button></div>
     <span class="stav" id="stav-dovody" role="status"></span>
   </div>
@@ -319,10 +320,11 @@ VITAJTE_JS = r'''
     var v = Array.prototype.map.call(document.querySelectorAll('#dovody input:checked'), function(i){ return i.value; });
     var st = document.getElementById('stav-dovody');
     if (!v.length) { st.textContent = 'Označte prosím aspoň jednu možnosť.'; return; }
+    if (!document.getElementById('suhlas-zdravie').checked) { st.textContent = 'Bez súhlasu odpoveď neuložíme. Zaškrtnite ho alebo tento krok preskočte.'; return; }
     st.textContent = 'Ukladám…';
-    kompasPosli('/gabor-qa/vitajte/odpoved.php', {k:k, dovody:v}).then(function(d){
+    kompasPosli('/gabor-qa/vitajte/odpoved.php', {k:k, dovody:v, suhlas_zdravie:'ano'}).then(function(d){
       st.textContent = d && d.ok ? '✓ Uložené, ďakujeme' : 'Nepodarilo sa uložiť. Skúste to prosím o chvíľu znova.';
-      if (d && d.ok) kompasMeraj('vitajte-dovody', {dovody: v.join(',')});
+      if (d && d.ok) kompasMeraj('vitajte-dovody', {});
     }).catch(function(){ st.textContent = 'Nepodarilo sa uložiť. Skúste to prosím o chvíľu znova.'; });
   });
   document.getElementById('novinky').addEventListener('change', function(){

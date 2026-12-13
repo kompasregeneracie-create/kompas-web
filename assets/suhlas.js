@@ -78,6 +78,7 @@
       if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
       t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
     }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('set', 'autoConfig', false, PIXEL_ID); // pixel nezbiera kliky ani texty zo stránky
     window.fbq('init', PIXEL_ID);
     window.fbq('track', 'PageView');
     registracia();
