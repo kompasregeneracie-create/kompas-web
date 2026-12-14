@@ -417,7 +417,7 @@ PREKLADY_GABOR = [
     ('"url":"https://kompasregeneracie.sk/gabor-qa/"', '"url":"https://kompasregeneracie.sk/cz/gabor-qa/"'),
     ('"inLanguage":["en","sk"]', '"inLanguage":["en","sk","cs"]'),
     ('href="../assets/', 'href="../../assets/'),
-    ('src="../assets/', 'src="../../assets/', 3),
+    ('src="../assets/', 'src="../../assets/', 7),
     ('src="plagat', 'src="../../gabor-qa/plagat'),
     ('src="kruhy/', 'src="../../gabor-qa/kruhy/', 10),
     ('srcset="plagat', 'srcset="../../gabor-qa/plagat'),
@@ -558,6 +558,10 @@ PREKLADY_GABOR = [
     ('Nechcem dostávať pozvánky na podobné podujatia.', 'Nechci dostávat pozvánky na podobné akce.'),
     ('src="../obrazky/michal-540.jpg"', 'src="../../obrazky/michal-540.jpg"'),
     ('>Zaregistrovať sa</button>', '>Zaregistrovat se</button>'),
+    # organizátori a partneri
+    ('>Organizátori</p>', '>Organizátoři</p>'),
+    ('>Partneri</p>', '>Partneři</p>'),
+    ('IPčko zabezpečuje krízovú intervenciu počas facilitovaných Kruhov.', 'IPčko zajišťuje krizovou intervenci během facilitovaných Kruhů.'),
     # pätička
     ('Smerom k&nbsp;regeneratívnej budúcnosti a&nbsp;vnútornej rovnováhe.', 'Směrem k&nbsp;regenerativní budoucnosti a&nbsp;vnitřní rovnováze.'),
     ('aria-label="Ďalšie stránky"', 'aria-label="Další stránky"'),

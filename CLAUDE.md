@@ -7,7 +7,7 @@
 - O ADHD písať citlivo: nezľahčovať ho ako bežnú stratu pozornosti, ktorú zažíva každý. Pre ľudí s ADHD je to súčasť celého života a zľahčovanie ich zraňuje.
 - „My“ len pre veci, ktoré Kompas robí spolu s ľuďmi (podujatia, skupina blueprintu, ekodedina). Michalova osobná história (Deti nepočkajú, Nestrácajme čas, medzináboženské fórum) sa píše o ňom.
 - Žiadne kontrastné heslá typu „nie je to X, je to Y“. Pokojný tón, bez nátlaku a strašenia.
-- Partnerov (logá) zatiaľ neuvádzať.
+- Partnerov (logá) zatiaľ neuvádzať. Výnimka: Gaborova stránka má v päte sekcie Organizátori a Partneri (Michal, 14. 12. 2026).
 - Tvárou webu je len Michal.
 
 ## Dizajn

@@ -956,3 +956,17 @@ html.mobil-ticho .zavoj,html.mobil-ticho .klesnutie{display:none}
 .vypredane-stitok{position:absolute;top:12px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.68rem;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--les);background:rgba(255,251,246,.92);border:1px solid rgba(24,53,51,.12);border-radius:99px;padding:7px 12px 7px 10px}
 .vypredane-stitok::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--oranz);box-shadow:0 0 0 3px rgba(255,156,0,.22),0 0 8px rgba(255,156,0,.9)}
 html:not(.js) .podujatie--vypredane{padding-top:clamp(22px,3vw,30px)}
+
+/* Organizátori a partneri v päte (Gaborova stránka) */
+.spolu-logami{display:grid;gap:2rem;margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,251,246,.18)}
+.spolu-logami__nadpis{margin:0 0 1rem;font-weight:600}
+.spolu-logami__rad{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem 2.5rem}
+.spolu-logami img{height:34px;width:auto;max-width:100%}
+.spolu-logami figure{margin:0;flex-basis:100%}
+.spolu-logami figure img{height:48px}
+.spolu-logami figcaption{margin-top:.6rem;max-width:30rem;font-size:.9rem}
+.spolu-logami img.spolu-logami__np{height:66px}
+.spolu-logami img.spolu-logami__bmu{height:88px}
+.spolu-logami img.spolu-logami__tat{height:56px}
+/* Ochranná zóna loga IPčka podľa ich manuálu (asi 1,23 × výška loga) */
+.spolu-logami figure img{display:block;margin:60px 60px 60px 40px;max-width:calc(100% - 40px)}
