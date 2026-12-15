@@ -32,6 +32,8 @@
 - Kontrolovať aj susedov: celú sekciu a prvky nad a pod zmeneným prvkom, nie len prvok samotný (na mobile sú karty pod sebou a prvky z dvoch kariet sa môžu stretnúť).
 - Oranžová je v jednom zábere len na jednom hlavnom tlačidle. Štítky, menovky a odznaky nikdy nemajú tvar ani farbu tlačidla.
 - Pred zverejnením na ostrý web ukázať Michalovi náhľad.
+- Formuláre: po každej zmene `assets/kompas.js` alebo formulára vyplniť testovacie odoslanie na VŠETKÝCH stránkach s formulárom (Gabor SK a CZ, Šaman, čakacia listina) a skontrolovať, kam človek po odoslaní príde. Každý formulár má vlastnú ďakovnú správu alebo stránku; uvítacia stránka Gabora patrí len k registrácii na Gabora.
+- Nový formulár na novej stránke = vyskúšať ho celý od vyplnenia po ďakovnú správu, nie len vzhľad.
 
 ## GitHub je jediný zdroj pravdy
 - Každý čet, ktorý mení web, najprv spraví `git pull` a na konci svoje zmeny pošle na GitHub (`git push`).

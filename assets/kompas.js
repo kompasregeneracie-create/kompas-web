@@ -879,12 +879,14 @@
         .then(function(d){
           hotovo(f, d && d.ok, d && d.kod);
           // značka pre Meta pixel (assets/suhlas.js): CompleteRegistration len po skutočnej registrácii a len so súhlasom
-          if(d && d.ok){
+          // len registrácia na večer s Gaborom (gabor-qa/registracia.php), nie iné formuláre (napr. záujem o Šamana)
+          var gaborReg = /(^|\/)gabor-qa\/registracia\.php$|^registracia\.php$/.test(f.getAttribute('action')||'');
+          if(d && d.ok && gaborReg){
             try { sessionStorage.setItem('kompas-meta-reg', Date.now().toString(36) + Math.random().toString(36).slice(2, 8)); } catch(e){}
             if((document.documentElement.lang||'') !== 'sk' && window.kompasSuhlas) window.kompasSuhlas.registracia();
           }
           // slovenská registrácia → uvítacia stránka (kód v adrese je zašifrovaný e-mail, meno ide len cez sessionStorage)
-          if(d && d.ok && (document.documentElement.lang||'') === 'sk'){
+          if(d && d.ok && gaborReg && (document.documentElement.lang||'') === 'sk'){
             try {
               var m = f.querySelector('input[name="meno"]'), nv = f.querySelector('input[name="novinky"]');
               sessionStorage.setItem('kompas-vitajte', JSON.stringify({meno: ((m && m.value)||'').trim().split(/\s+/)[0], pocet: d.pocet||0, novinky: !!(nv && nv.checked)}));
