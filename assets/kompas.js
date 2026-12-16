@@ -885,13 +885,17 @@
             try { sessionStorage.setItem('kompas-meta-reg', Date.now().toString(36) + Math.random().toString(36).slice(2, 8)); } catch(e){}
             if((document.documentElement.lang||'') !== 'sk' && window.kompasSuhlas) window.kompasSuhlas.registracia();
           }
-          // slovenská registrácia → uvítacia stránka (kód v adrese je zašifrovaný e-mail, meno ide len cez sessionStorage)
-          if(d && d.ok && gaborReg && (document.documentElement.lang||'') === 'sk'){
+          // registrácia → uvítacia stránka; česká pre českú stránku aj pre toho, kto na slovenskej zaklikol Česko (napr. cez ?ref=bmu).
+          // Kód v adrese je zašifrovaný e-mail, meno ide len cez sessionStorage.
+          var jazykStr = document.documentElement.lang || '';
+          var kr2 = f.querySelector('input[name="krajina"]:checked');
+          var vitajte = (jazykStr === 'cs' || (jazykStr === 'sk' && kr2 && kr2.value === 'cz')) ? '/cz/gabor-qa/vitajte/' : (jazykStr === 'sk' ? '/gabor-qa/vitajte/' : '');
+          if(d && d.ok && gaborReg && vitajte){
             try {
               var m = f.querySelector('input[name="meno"]'), nv = f.querySelector('input[name="novinky"]');
               sessionStorage.setItem('kompas-vitajte', JSON.stringify({meno: ((m && m.value)||'').trim().split(/\s+/)[0], pocet: d.pocet||0, novinky: !!(nv && nv.checked)}));
             } catch(e){}
-            setTimeout(function(){ location.href = '/gabor-qa/vitajte/' + (d.k ? '?k=' + encodeURIComponent(d.k) : ''); }, 600);
+            setTimeout(function(){ location.href = vitajte + (d.k ? '?k=' + encodeURIComponent(d.k) : ''); }, 600);
           }
         })
         .catch(function(){ hotovo(f, false, 'server'); })
