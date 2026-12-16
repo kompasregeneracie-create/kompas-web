@@ -19,7 +19,9 @@
 .nazivo .stitok{display:flex;justify-content:center;max-width:none;margin-left:auto;margin-right:auto}
 .nazivo h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:0 auto 16px;max-width:15ch}
 .nazivo .uvodny{color:rgba(255,251,246,.86);max-width:36ch;margin:0 auto}
-.nazivo .tl{margin-top:30px}
+.nazivo .volby{display:flex;flex-direction:column;gap:12px;max-width:360px;margin:30px auto 0}
+.nazivo .volby .tl{justify-content:center;text-align:center}
+.nazivo .volby .tl--druhe{background:transparent;color:#fffbf6;border:1.5px solid #8eaa93}
 .nazivo .pomoc{margin:44px auto 0;font-size:.88rem;color:rgba(255,251,246,.7);max-width:36ch}
 .nazivo .pomoc a{color:inherit}
 [hidden]{display:none!important}
@@ -38,9 +40,12 @@
   <div class="obal obal--uzky">
     <p class="stitok" style="justify-content:center">Gabor Maté: Porozumět ADHD · V angličtině, bez překladu</p>
     <h1 id="h">Tady se otevře živé vysílání.</h1>
-    <p class="uvodny" id="p">Začínáme ve čtvrtek 17. prosince v&nbsp;18:00. Stránku si můžete nechat otevřenou, vysílání se na ní objeví samo.</p>
-    <a class="tl tl--hlavne" id="tl" hidden rel="noopener">Otevřít vysílání</a>
-    <p class="pomoc"><a href="/cz/gabor-qa/nazivo/">Chci raději sledovat se slovenským překladem</a></p>
+    <p class="uvodny" id="p">Začínáme ve čtvrtek 17. prosince v&nbsp;18:00. Stránku si můžete nechat otevřenou, tlačítka ke sledování se na ní objeví sama.</p>
+    <div class="volby" id="volby" hidden>
+      <a class="tl" id="tl-sk" hidden rel="noopener">Sledovat se slovenským překladem</a>
+      <a class="tl" id="tl-en" hidden rel="noopener">Sledovat v angličtině, bez překladu</a>
+    </div>
+    <p class="pomoc" id="prepnut"><a href="/cz/gabor-qa/nazivo/">Chci raději sledovat se slovenským překladem</a></p>
     <noscript><p class="pomoc">Odkaz na vysílání vám pošleme e-mailem.</p></noscript>
     <p class="pomoc">Pokud něco nefunguje, napište na <a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a></p>
   </div>
@@ -51,24 +56,34 @@
   var GH = 'https://raw.githubusercontent.com/kompasregeneracie-create/kompas-web/main/gabor-qa/nazivo/link.json';
   var LOK = '/gabor-qa/nazivo/link.json';
   var hotovo = false;
+  function ok(y){ return /^https:\/\/((www\.|m\.)?youtube\.com|youtu\.be)\//.test(y||'') ? y : ''; }
   function citaj(u){
     var c = window.AbortController ? new AbortController() : null;
     if(c) setTimeout(function(){ c.abort(); }, 4000);
     return fetch(u + '?t=' + Date.now(), {cache:'no-store', signal: c && c.signal})
       .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(d){ var y = d && d['en']; return /^https:\/\/((www\.|m\.)?youtube\.com|youtu\.be)\//.test(y||'') ? y : ''; })
-      .catch(function(){ return ''; });
+      .then(function(d){ return d || {}; })
+      .catch(function(){ return {}; });
   }
   function skus(){
     if(hotovo || document.hidden) return;
     Promise.all([citaj(GH), citaj(LOK)]).then(function(v){
-      var y = v[0] || v[1];
-      if(!y || hotovo) return;
-      hotovo = true;
-      document.getElementById('h').textContent = "Otevíráme vysílání.";
-      document.getElementById('p').innerHTML = "Začínáme ve čtvrtek 17. prosince v&nbsp;18:00. Pokud se YouTube neotevře sám, klepněte na tlačítko.";
-      var a = document.getElementById('tl'); a.href = y; a.hidden = false;
-      setTimeout(function(){ location.href = y; }, 1800);
+      var n = 0;
+      ['sk','en'].forEach(function(k){
+        var y = ok(v[0][k]) || ok(v[1][k]);
+        var a = document.getElementById('tl-' + k);
+        if(y){ a.href = y; a.hidden = false; }
+        if(!a.hidden) n++;
+      });
+      if(!n) return;
+      var moj = document.getElementById('tl-en'), iny = document.getElementById('tl-sk');
+      moj.className = 'tl tl--hlavne'; iny.className = 'tl tl--druhe';
+      moj.parentNode.insertBefore(moj, moj.parentNode.firstElementChild);
+      document.getElementById('volby').hidden = false;
+      document.getElementById('h').textContent = "Vyberte si, jak chcete sledovat.";
+      document.getElementById('p').innerHTML = "Začínáme ve čtvrtek 17. prosince v&nbsp;18:00. Gabor bude mluvit anglicky.";
+      document.querySelector('.nazivo .stitok').textContent = "Gabor Maté: Porozumět ADHD";
+      if(n == 2){ hotovo = true; document.getElementById('prepnut').hidden = true; }
     });
   }
   skus();
