@@ -37,7 +37,7 @@ T = [
 ('Späť na stránku večera', 'Zpět na stránku večera'),
 ('>Gabor Maté: Porozumieť ADHD</p>', '>Gabor Maté: Porozumět ADHD</p>'),
 ('>Ste prihlásení.</h1>', '>Jste přihlášení.</h1>'),
-('Vo štvrtok 17. decembra o&nbsp;18:00 sa stretneme online. Odkaz na pripojenie vám pošleme e-mailom.', 'Ve čtvrtek 17. prosince v&nbsp;18:00 se potkáme online. Odkaz na připojení vám pošleme e-mailem.'),
+('Vo štvrtok 17. decembra o&nbsp;18:00 sa stretneme online. <a href="/gabor-qa/nazivo/" style="color:inherit">Živé vysielanie otvoríte tu.</a> Odkaz vám pošleme aj e-mailom.', 'Ve čtvrtek 17. prosince v&nbsp;18:00 se potkáme online. <a href="/cz/gabor-qa/nazivo/" style="color:inherit">Živé vysílání otevřete tady.</a> Odkaz vám pošleme i e-mailem.'),
 ('Každé svetielko je jeden človek, ktorý sa prihlásil na večer, zo Slovenska aj z&nbsp;Česka. To vaše svieti uprostred. Nie ste v&nbsp;tom sami.', 'Každé světýlko je jeden člověk, který se přihlásil na večer, z&nbsp;Česka i&nbsp;ze Slovenska. To vaše svítí uprostřed. Nejste v&nbsp;tom sami.'),
 ('Prvá z&nbsp;piatich Gaborových myšlienok pred večerom', 'Gaborova myšlenka před večerem'),
 ('Nie ste svoja diagnóza.</blockquote>', 'Nejste svoje diagnóza.</blockquote>'),

@@ -198,7 +198,7 @@ VITAJTE = f'''
   <div class="obal obal--uzky">
     <p class="stitok" style="justify-content:center">Gabor Maté: Porozumieť ADHD</p>
     <h1 id="nadpis">Ste prihlásení.</h1>
-    <p class="uvodny">Vo štvrtok 17. decembra o&nbsp;18:00 sa stretneme online. Odkaz na pripojenie vám pošleme e-mailom.</p>
+    <p class="uvodny">Vo štvrtok 17. decembra o&nbsp;18:00 sa stretneme online. <a href="/gabor-qa/nazivo/" style="color:inherit">Živé vysielanie otvoríte tu.</a> Odkaz vám pošleme aj e-mailom.</p>
     <p class="cislo-svetla" id="svetielko" hidden></p>
     <p class="vysvetlenie" id="svetielko-vysvetlenie" hidden>Každé svetielko je jeden človek, ktorý sa prihlásil na večer, zo Slovenska aj z&nbsp;Česka. To vaše svieti uprostred. Nie ste v&nbsp;tom sami.</p>
   </div>
@@ -373,7 +373,7 @@ POTVRDIT = f'''
   <div class="obal obal--uzky">
     <p class="stitok" style="justify-content:center">Gabor Maté: Porozumieť ADHD · Kruhy</p>
     <h1>Potvrdenie účasti v&nbsp;Kruhu</h1>
-    <p class="uvodny">Potvrďte prosím svoje miesto do stredy 16. decembra do 14:00. Nepotvrdené miesta ponúkneme ľuďom z&nbsp;čakacej listiny.</p>
+    <p class="uvodny">Potvrďte prosím svoje miesto do termínu, ktorý máte v&nbsp;e-maile. Nepotvrdené miesta ponúkneme ďalším ľuďom z&nbsp;čakacej listiny.</p>
   </div>
 </section>
 <div class="kroky">
