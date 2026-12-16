@@ -11,11 +11,11 @@ css = re.search(r'/assets/kompas\.css\?v=\w+', open(f'{K}/gabor-qa/vitajte/index
 
 T = {
  'sk': dict(cesta='gabor-qa/nazivo', domov='/gabor-qa/', znacka='Kompas Regenerácie', stitok='Gabor Maté: Porozumieť ADHD',
-   cakame='Tu sa otvorí živé vysielanie.', cakame_p='Začíname vo štvrtok 17. decembra o&nbsp;18:00. Stránku si môžete nechať otvorenú, tlačidlá na sledovanie sa na nej objavia samy.',
+   cakame='Tu sa otvorí živé vysielanie.', cakame_p='Začíname vo štvrtok 17. decembra o&nbsp;18:00. Pred začiatkom sa tu objavia dve tlačidlá: so slovenským prekladom a&nbsp;v&nbsp;angličtine.',
    ideme='Vyberte si, ako chcete sledovať.', ideme_p='Začíname vo štvrtok 17. decembra o&nbsp;18:00. Gabor bude hovoriť po anglicky.',
    tl_sk='Sledovať so slovenským prekladom', tl_en='Sledovať v angličtine, bez prekladu', pomoc='Ak niečo nefunguje, napíšte na', bezjs='Odkaz na vysielanie vám pošleme e-mailom.'),
  'cs': dict(cesta='cz/gabor-qa/nazivo', domov='/cz/gabor-qa/', znacka='Kompas Regenerace', stitok='Gabor Maté: Porozumět ADHD',
-   cakame='Tady se otevře živé vysílání.', cakame_p='Začínáme ve čtvrtek 17. prosince v&nbsp;18:00. Stránku si můžete nechat otevřenou, tlačítka ke sledování se na ní objeví sama.',
+   cakame='Tady se otevře živé vysílání.', cakame_p='Začínáme ve čtvrtek 17. prosince v&nbsp;18:00. Před začátkem se tady objeví dvě tlačítka: se slovenským překladem a&nbsp;v&nbsp;angličtině.',
    ideme='Vyberte si, jak chcete sledovat.', ideme_p='Začínáme ve čtvrtek 17. prosince v&nbsp;18:00. Gabor bude mluvit anglicky.',
    tl_sk='Sledovat se slovenským překladem', tl_en='Sledovat v angličtině, bez překladu', pomoc='Pokud něco nefunguje, napište na', bezjs='Odkaz na vysílání vám pošleme e-mailem.'),
 }
@@ -67,7 +67,6 @@ S = '''<!DOCTYPE html>
       <a class="tl" id="tl-sk" hidden rel="noopener">@tl_sk@</a>
       <a class="tl" id="tl-en" hidden rel="noopener">@tl_en@</a>
     </div>
-    <p class="pomoc" id="prepnut"><a href="@druha_url@">@druha@</a></p>
     <noscript><p class="pomoc">@bezjs@</p></noscript>
     <p class="pomoc">@pomoc@ <a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a></p>
   </div>
@@ -105,7 +104,7 @@ S = '''<!DOCTYPE html>
       document.getElementById('h').textContent = @ideme_js@;
       document.getElementById('p').innerHTML = @ideme_p_js@;
       document.querySelector('.nazivo .stitok').textContent = @stitok0_js@;
-      if(n == 2){ hotovo = true; document.getElementById('prepnut').hidden = true; }
+      if(n == 2) hotovo = true;
     });
   }
   skus();
@@ -132,7 +131,6 @@ for (lang, kluc), var in V.items():
     t['kluc'] = kluc
     t['iny'] = 'sk' if kluc == 'en' else 'en'
     t['stitok0_js'] = json.dumps(t['stitok'], ensure_ascii=False)
-    t['stitok'] = t['stitok'] + ' · ' + t['verzia']
     s = VZOR
     d = dict(t, lang=lang, css=css, ideme_js=json.dumps(t['ideme'], ensure_ascii=False), ideme_p_js=json.dumps(t['ideme_p'], ensure_ascii=False))
     for k, v in d.items(): s = s.replace('@'+k+'@', v)

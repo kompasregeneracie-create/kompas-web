@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gabor Maté: Porozumieť ADHD · So slovenským prekladom · Kompas Regenerácie</title>
+<title>Gabor Maté: Porozumieť ADHD · Kompas Regenerácie</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#183533">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,14 +38,13 @@
 <section class="tma nazivo">
   <img class="nazivo-plagat" src="/gabor-qa/plagat-nazivo.jpg?v=1" srcset="/gabor-qa/plagat-nazivo-960.jpg?v=1 960w, /gabor-qa/plagat-nazivo.jpg?v=1 1920w" sizes="100vw" width="1920" height="1005" alt="Kompas Regenerácie: Gabor Maté, 17. 12. 2026, 18:00">
   <div class="obal obal--uzky">
-    <p class="stitok" style="justify-content:center">Gabor Maté: Porozumieť ADHD · So slovenským prekladom</p>
+    <p class="stitok" style="justify-content:center">Gabor Maté: Porozumieť ADHD</p>
     <h1 id="h">Tu sa otvorí živé vysielanie.</h1>
-    <p class="uvodny" id="p">Začíname vo štvrtok 17. decembra o&nbsp;18:00. Stránku si môžete nechať otvorenú, tlačidlá na sledovanie sa na nej objavia samy.</p>
+    <p class="uvodny" id="p">Začíname vo štvrtok 17. decembra o&nbsp;18:00. Pred začiatkom sa tu objavia dve tlačidlá: so slovenským prekladom a&nbsp;v&nbsp;angličtine.</p>
     <div class="volby" id="volby" hidden>
       <a class="tl" id="tl-sk" hidden rel="noopener">Sledovať so slovenským prekladom</a>
       <a class="tl" id="tl-en" hidden rel="noopener">Sledovať v angličtine, bez prekladu</a>
     </div>
-    <p class="pomoc" id="prepnut"><a href="/gabor-qa/nazivo/en/">Chcem radšej sledovať v angličtine, bez prekladu</a></p>
     <noscript><p class="pomoc">Odkaz na vysielanie vám pošleme e-mailom.</p></noscript>
     <p class="pomoc">Ak niečo nefunguje, napíšte na <a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a></p>
   </div>
@@ -83,7 +82,7 @@
       document.getElementById('h').textContent = "Vyberte si, ako chcete sledovať.";
       document.getElementById('p').innerHTML = "Začíname vo štvrtok 17. decembra o&nbsp;18:00. Gabor bude hovoriť po anglicky.";
       document.querySelector('.nazivo .stitok').textContent = "Gabor Maté: Porozumieť ADHD";
-      if(n == 2){ hotovo = true; document.getElementById('prepnut').hidden = true; }
+      if(n == 2) hotovo = true;
     });
   }
   skus();
