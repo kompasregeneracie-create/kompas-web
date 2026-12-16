@@ -56,7 +56,7 @@ S = '''<!DOCTYPE html>
 </header>
 <main id="obsah">
 <section class="tma nazivo">
-  <img class="nazivo-plagat" src="/gabor-qa/plagat.jpg?v=f406a976" srcset="/gabor-qa/plagat-960.jpg?v=f406a976 960w, /gabor-qa/plagat.jpg?v=f406a976 1920w" sizes="100vw" width="1920" height="1005" alt="@znacka@: Gabor Maté, 17. 12. 2026, 18:00">
+  <img class="nazivo-plagat" src="/gabor-qa/plagat-nazivo.jpg?v=1" srcset="/gabor-qa/plagat-nazivo-960.jpg?v=1 960w, /gabor-qa/plagat-nazivo.jpg?v=1 1920w" sizes="100vw" width="1920" height="1005" alt="@znacka@: Gabor Maté, 17. 12. 2026, 18:00">
   <div class="obal obal--uzky">
     <p class="stitok" style="justify-content:center">@stitok@</p>
     <h1 id="h">@cakame@</h1>
