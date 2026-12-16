@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Vyrobí stálu stránku živého vysielania (SK + CZ), ktorá presmeruje na YouTube.
+"""Vyrobí stále stránky živého vysielania (SK + CZ, každá so slovenským prekladom a v angličtine),
+ktoré presmerujú na YouTube.
 
-YouTube link sa mení v gabor-qa/nazivo/link.json ("youtube"). Stránka ho číta z GitHubu
+YouTube linky sa menia v gabor-qa/nazivo/link.json ("sk" = so slovenským prekladom, "en" = anglický originál). Stránka ho číta z GitHubu
 (stačí git push, prejaví sa do ~5 minút) a ak GitHub neodpovie, zo súboru na hostingu.
 """
 import os, re
@@ -59,6 +60,7 @@ S = '''<!DOCTYPE html>
     <h1 id="h">@cakame@</h1>
     <p class="uvodny" id="p">@cakame_p@</p>
     <a class="tl tl--hlavne" id="tl" hidden rel="noopener">@tl@</a>
+    <p class="pomoc"><a href="@druha_url@">@druha@</a></p>
     <noscript><p class="pomoc">@bezjs@</p></noscript>
     <p class="pomoc">@pomoc@ <a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a></p>
   </div>
@@ -74,7 +76,7 @@ S = '''<!DOCTYPE html>
     if(c) setTimeout(function(){ c.abort(); }, 4000);
     return fetch(u + '?t=' + Date.now(), {cache:'no-store', signal: c && c.signal})
       .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(d){ var y = d && d.youtube; return /^https:\\/\\/((www\\.|m\\.)?youtube\\.com|youtu\\.be)\\//.test(y||'') ? y : ''; })
+      .then(function(d){ var y = d && d['@kluc@']; return /^https:\\/\\/((www\\.|m\\.)?youtube\\.com|youtu\\.be)\\//.test(y||'') ? y : ''; })
       .catch(function(){ return ''; });
   }
   function skus(){
@@ -98,12 +100,25 @@ S = '''<!DOCTYPE html>
 </html>
 '''
 import json
-for lang, t in T.items():
-    s = S
+V = {
+ ('sk','sk'): dict(verzia='So slovenským prekladom', druha='Chcem radšej sledovať v angličtine, bez prekladu'),
+ ('sk','en'): dict(verzia='V angličtine, bez prekladu', druha='Chcem radšej sledovať so slovenským prekladom'),
+ ('cs','sk'): dict(verzia='Se slovenským překladem', druha='Chci raději sledovat v angličtině, bez překladu'),
+ ('cs','en'): dict(verzia='V angličtině, bez překladu', druha='Chci raději sledovat se slovenským překladem'),
+}
+VZOR = S
+for (lang, kluc), var in V.items():
+    t = dict(T[lang], **var)
+    zaklad = t['cesta']
+    t['cesta'] = zaklad + ('/en' if kluc == 'en' else '')
+    t['druha_url'] = '/' + zaklad + ('/' if kluc == 'en' else '/en/')
+    t['kluc'] = kluc
+    t['stitok'] = t['stitok'] + ' · ' + t['verzia']
+    s = VZOR
     d = dict(t, lang=lang, css=css, ideme_js=json.dumps(t['ideme'], ensure_ascii=False), ideme_p_js=json.dumps(t['ideme_p'], ensure_ascii=False))
     for k, v in d.items(): s = s.replace('@'+k+'@', v)
     os.makedirs(f"{K}/{t['cesta']}", exist_ok=True)
     open(f"{K}/{t['cesta']}/index.html", 'w', encoding='utf-8').write(s)
     print(t['cesta'])
 p = f'{K}/gabor-qa/nazivo/link.json'
-if not os.path.exists(p): open(p, 'w').write('{"youtube": ""}\n')
+if not os.path.exists(p): open(p, 'w').write('{"sk": "", "en": ""}\n')

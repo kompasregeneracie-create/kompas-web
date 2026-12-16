@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gabor Maté: Porozumět ADHD · Kompas Regenerace</title>
+<title>Gabor Maté: Porozumět ADHD · Se slovenským překladem · Kompas Regenerace</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#183533">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,10 +34,11 @@
 <main id="obsah">
 <section class="tma nazivo">
   <div class="obal obal--uzky">
-    <p class="stitok" style="justify-content:center">Gabor Maté: Porozumět ADHD</p>
+    <p class="stitok" style="justify-content:center">Gabor Maté: Porozumět ADHD · Se slovenským překladem</p>
     <h1 id="h">Tady se otevře živé vysílání.</h1>
     <p class="uvodny" id="p">Začínáme ve čtvrtek 17. prosince v&nbsp;18:00. Stránku si můžete nechat otevřenou, vysílání se na ní objeví samo.</p>
     <a class="tl tl--hlavne" id="tl" hidden rel="noopener">Otevřít vysílání</a>
+    <p class="pomoc"><a href="/cz/gabor-qa/nazivo/en/">Chci raději sledovat v angličtině, bez překladu</a></p>
     <noscript><p class="pomoc">Odkaz na vysílání vám pošleme e-mailem.</p></noscript>
     <p class="pomoc">Pokud něco nefunguje, napište na <a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a></p>
   </div>
@@ -53,7 +54,7 @@
     if(c) setTimeout(function(){ c.abort(); }, 4000);
     return fetch(u + '?t=' + Date.now(), {cache:'no-store', signal: c && c.signal})
       .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(d){ var y = d && d.youtube; return /^https:\/\/((www\.|m\.)?youtube\.com|youtu\.be)\//.test(y||'') ? y : ''; })
+      .then(function(d){ var y = d && d['sk']; return /^https:\/\/((www\.|m\.)?youtube\.com|youtu\.be)\//.test(y||'') ? y : ''; })
       .catch(function(){ return ''; });
   }
   function skus(){
