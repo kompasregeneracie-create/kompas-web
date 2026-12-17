@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schvaľovanie otázok</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<style>
+body{margin:0;background:#183533;color:#fffbf6;font:16px/1.45 -apple-system,Segoe UI,sans-serif}
+main{max-width:620px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:1.25rem;margin:0 0 4px}h2{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#8eaa93;margin:28px 0 10px}
+#info{font-size:.85rem;color:#ffe6db;min-height:1.3em}
+.q{background:#fffbf6;color:#183533;border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.q p{margin:0 0 10px;overflow-wrap:anywhere}.q small{color:#5d7a63}
+.b{display:flex;gap:8px}.b button{flex:1}
+button{min-height:46px;border-radius:999px;border:1.5px solid #8eaa93;background:transparent;color:inherit;font:600 .9rem inherit;padding:0 14px}
+button.ano{background:#8eaa93;color:#183533}
+.hore{display:flex;gap:8px;margin-top:12px}.hore button{flex:1}
+</style>
+</head>
+<body><main>
+<h1>Otázky pre Gabora <span id="kde"></span></h1>
+<div id="info">Načítavam…</div>
+<div class="hore"><button id="prep"></button><button id="top">Skopírovať top 10</button></div>
+<h2>Čakajú na schválenie</h2><div id="caka"></div>
+<h2>Vidia ich ľudia</h2><div id="ok"></div>
+<h2>Zodpovedané</h2><div id="zodpovedana"></div>
+<h2>Skryté</h2><div id="skryta"></div>
+<div class="hore" id="cistenie" hidden><button id="vycistit">Vymazať skúšobné otázky</button></div>
+</main>
+<script>
+(function(){
+  var p = new URLSearchParams(location.hash.slice(1)), K = p.get('k') || '', R = p.get('r') === 'vecer' ? 'vecer' : 'test';
+  var d = {otvorene:true, otazky:[]}, info = document.getElementById('info');
+  document.getElementById('kde').textContent = R === 'test' ? '(skúška)' : '';
+  document.getElementById('cistenie').hidden = R !== 'test';
+  var T = {caka:[['ok','Schváliť','ano'],['skryta','Skryť','']], ok:[['zodpovedana','Zodpovedaná','ano'],['skryta','Skryť','']], zodpovedana:[['ok','Vrátiť','']], skryta:[['ok','Schváliť','']]};
+  function api(co, id){
+    var b = new URLSearchParams({akcia:'admin', k:K, r:R, co:co, id:id||0});
+    return fetch('../api.php', {method:'POST', body:b}).then(function(r){ return r.json(); }).then(function(x){
+      if(x.chyba){ info.textContent = x.chyba === 'kluc' ? 'Tento odkaz nemá správny kľúč.' : 'Chyba servera.'; return; }
+      d = x; info.textContent = d.otvorene ? 'Ľudia môžu písať a hlasovať.' : 'Otázky sú zatvorené.'; kresli();
+    }).catch(function(){ info.textContent = 'Bez spojenia, skúšam znova…'; });
+  }
+  function kresli(){
+    Object.keys(T).forEach(function(s){
+      var c = document.getElementById(s); c.textContent = '';
+      d.otazky.filter(function(o){ return o.stav === s; }).sort(function(a,b){ return s === 'caka' ? a.id-b.id : b.hlasy-a.hlasy; }).forEach(function(o){
+        var q = document.createElement('div'); q.className = 'q';
+        var t = document.createElement('p'); t.textContent = o.text + ' ';
+        if(s !== 'caka'){ var m = document.createElement('small'); m.textContent = '♥ ' + o.hlasy; t.appendChild(m); }
+        q.appendChild(t);
+        var b = document.createElement('div'); b.className = 'b';
+        T[s].forEach(function(a){ var k = document.createElement('button'); k.textContent = a[1]; k.className = a[2]; k.onclick = function(){ api(a[0], o.id); }; b.appendChild(k); });
+        q.appendChild(b); c.appendChild(q);
+      });
+    });
+    document.getElementById('prep').textContent = d.otvorene ? 'Zatvoriť otázky' : 'Otvoriť otázky';
+  }
+  document.getElementById('prep').onclick = function(){ api(d.otvorene ? 'zatvorit' : 'otvorit'); };
+  document.getElementById('vycistit').onclick = function(){ api('vycistit'); };
+  document.getElementById('top').onclick = function(){
+    var t = d.otazky.filter(function(o){ return o.stav === 'ok'; }).sort(function(a,b){ return b.hlasy-a.hlasy; }).slice(0,10).map(function(o,i){ return (i+1)+'. '+o.text+' ('+o.hlasy+')'; }).join('\n');
+    navigator.clipboard.writeText(t).then(function(){ info.textContent = 'Top 10 je skopírované.'; }, function(){ info.textContent = 'Nepodarilo sa skopírovať.'; });
+  };
+  api('zoznam'); setInterval(function(){ if(!document.hidden) api('zoznam'); }, 6000);
+})();
+</script>
+</body>
+</html>

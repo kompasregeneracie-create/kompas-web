@@ -28,12 +28,13 @@ with zipfile.ZipFile(CIEL, 'w', zipfile.ZIP_DEFLATED) as z:
         for kde, podpriecinky, subory in os.walk(koren_p):
             if priecinok == '': podpriecinky[:] = []      # z koreňa len index.html
             podpriecinky.sort()
-            podpriecinky[:] = [d for d in podpriecinky if d not in ('nastroje', '__pycache__')]  # jednorazové nástroje na hosting nejdú
+            podpriecinky[:] = [d for d in podpriecinky if d not in ('nastroje', '__pycache__', 'data')]  # jednorazové nástroje na hosting nejdú
             for meno in sorted(subory):
                 plna = os.path.join(kde, meno)
                 rel = os.path.relpath(plna, KOREN)
                 if priecinok == '' and meno != 'index.html': continue
                 if meno in ('se-config.php', 'se-config.example.php', '.DS_Store', 'registracie.json', 'odtlacky.dat'): continue  # kľúč ide na hosting zvlášť
+                if meno.startswith('verejne-') or meno == '.gitignore': continue  # živé dáta otázok sa neprepisujú
                 if FRAUNCES and os.sep + 'fonts' + os.sep in os.sep + rel: continue
                 if rel == os.path.join('assets', 'kompas.css'):
                     z.writestr(rel, css()); continue

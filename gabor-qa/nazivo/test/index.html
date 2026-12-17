@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabor Maté: Porozumieť ADHD · Kompas Regenerácie</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#183533">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/kompas.css?v=464cccf9">
+<style>
+body{background:#183533}
+.zv-hlava{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:#fffbf6}
+.zv-hlava img{height:26px;width:auto}
+.zv-hlava span{font:600 .75rem Sora,sans-serif;color:#183533}
+.zv{max-width:1320px;margin:0 auto;font-family:Sora,sans-serif;color:#fffbf6}
+.zv-video{position:sticky;top:0;z-index:5;background:#183533}
+.zv-prepinac{display:flex;gap:8px;padding:10px 12px}
+.zv-prepinac button{flex:1;min-height:42px;border-radius:999px;border:1.5px solid #8eaa93;background:transparent;color:#fffbf6;font:600 .8rem Sora,sans-serif;cursor:pointer}
+.zv-prepinac button[aria-pressed=true]{background:#8eaa93;color:#183533}
+.zv-ram{position:relative;aspect-ratio:16/9;background:#0e2120}
+.zv-ram iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#otazky{padding:22px 16px 64px}
+.oq-nadpis{font-family:var(--pismo-nadpis,Fraunces),Fraunces,Georgia,serif;color:#fffbf6;font-size:1.7rem;margin:0 0 6px;font-weight:500}
+.oq-uvod{margin:0;color:rgba(255,251,246,.8);font-size:.9rem}
+.oq-zostava{margin:10px 0 0;font-size:.78rem;color:#ffe6db;min-height:1.2em}
+.oq-zoznam{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.oq-otazka{display:flex;gap:12px;align-items:center;background:#fffbf6;color:#183533;border-radius:16px;padding:12px 12px 12px 16px}
+.oq-text{flex:1;font-size:.92rem;line-height:1.4;overflow-wrap:anywhere}
+.oq-hlas{flex:none;min-width:58px;min-height:58px;border-radius:14px;border:1.5px solid #8eaa93;background:transparent;color:#183533;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 .8rem Sora,sans-serif;cursor:pointer}
+.oq-hlas.je{background:#ffe6db;border-color:#ffe6db}
+.oq-hlas:disabled{opacity:.5;cursor:default}
+.oq-srdce{font-size:1.25rem;line-height:1.1}
+.oq-prazdne{color:rgba(255,251,246,.7);font-size:.9rem}
+.oq-viac{margin-top:10px;width:100%;min-height:44px;border-radius:999px;border:1.5px solid #8eaa93;background:transparent;color:#fffbf6;font:600 .82rem Sora,sans-serif}
+.oq-form{margin-top:28px;display:flex;flex-direction:column}
+.oq-label{font-weight:600;margin-bottom:8px}
+.oq-form textarea{width:100%;box-sizing:border-box;border-radius:16px;border:0;padding:12px 14px;font:400 16px Sora,sans-serif;background:#fffbf6;color:#183533;resize:vertical}
+.oq-pocet{margin:6px 4px 0;text-align:right;font-size:.72rem;color:rgba(255,251,246,.6)}
+.oq-podobne{margin:4px 0 14px}
+.oq-podobne p{margin:0;font-size:.82rem;color:#ffe6db}
+.oq-poslat{margin-top:6px;min-height:50px;border-radius:999px;border:0;background:#ff9c00;color:#183533;font:600 .95rem Sora,sans-serif;cursor:pointer}
+.oq-poslat:disabled{opacity:.6}
+.oq-pozn{margin:10px 4px 0;font-size:.75rem;color:rgba(255,251,246,.65);text-align:center}
+.oq-sprava{margin:18px 0 0;background:rgba(142,170,147,.22);border-radius:16px;padding:14px 16px;font-size:.88rem}
+[hidden]{display:none!important}
+@media(min-width:1000px){
+ .zv{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;padding:16px;align-items:start}
+ .zv-video{top:16px}
+ .zv-prepinac{padding:0 0 12px}
+ .zv-prepinac button{flex:none;padding:0 20px}
+ .zv-ram{border-radius:18px;overflow:hidden}
+ #otazky{padding:4px 4px 40px}
+}
+@media(max-width:999px) and (max-height:520px){.zv-video{position:static}}
+</style>
+</head>
+<body>
+<header class="zv-hlava"><img src="/assets/logo.png?v=2" alt="Kompas Regenerácie" width="705" height="96"><span>Skúšobná stránka</span></header>
+<main class="zv">
+  <div class="zv-video">
+    <div class="zv-prepinac">
+      <button type="button" data-k="sk" aria-pressed="true">So slovenským prekladom</button>
+      <button type="button" data-k="en" aria-pressed="false">V angličtine</button>
+    </div>
+    <div class="zv-ram"><iframe id="yt" title="Gabor Maté: Porozumieť ADHD" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  </div>
+  <section id="otazky" data-r="test"></section>
+</main>
+<script>
+(function(){
+  var skusobne = {sk:'aqz-KE-bpKQ', en:'eRsGyueVLvQ'};
+  var f = document.getElementById('yt');
+  function pust(k){
+    f.src = 'https://www.youtube-nocookie.com/embed/' + skusobne[k] + '?playsinline=1&rel=0';
+    [].forEach.call(document.querySelectorAll('.zv-prepinac button'), function(b){ b.setAttribute('aria-pressed', b.dataset.k === k); });
+  }
+  [].forEach.call(document.querySelectorAll('.zv-prepinac button'), function(b){ b.onclick = function(){ pust(b.dataset.k); }; });
+  pust('sk');
+})();
+</script>
+<script src="/assets/otazky.js?v=1"></script>
+</body>
+</html>
