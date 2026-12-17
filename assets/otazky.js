@@ -8,9 +8,9 @@
     zostava:function(n){return n ? 'Zbývající hlasy: ' + n : 'Rozdali jste všech 5 hlasů.';},
     prazdne:'Zatím tu není žádná otázka. Napište první.', chyba:'Chybí vám tu něco?',
     napis:'Napište svou otázku pro Gabora', poslat:'Poslat otázku',
-    pozn:'Jedna otázka na člověka, bez jména. Než se zobrazí, přečteme si ji.',
+    pozn:'Jedna otázka na člověka, bez jména.',
     podobne:'Na tohle se už někdo ptá. Chcete jí radši dát hlas?',
-    dakujeme:'Děkujeme, vaši otázku máme. Zobrazí se tu, jakmile ji schválíme.',
+    dakujeme:'Děkujeme, vaše otázka je v seznamu.',
     zatvorene:'Otázky jsou teď uzavřené. Děkujeme, že jste se ptali.',
     kratka:'Zkuste otázku napsat trochu celou větou.', siet:'Nepodařilo se to odeslat. Zkuste to prosím ještě jednou.',
     viac:'Zobrazit další otázky', hlas:'Dát hlas'
@@ -19,9 +19,9 @@
     zostava:function(n){return n ? 'Zostávajúce hlasy: ' + n : 'Rozdali ste všetkých 5 hlasov.';},
     prazdne:'Zatiaľ tu nie je žiadna otázka. Napíšte prvú.', chyba:'Chýba vám tu niečo?',
     napis:'Napíšte svoju otázku pre Gabora', poslat:'Poslať otázku',
-    pozn:'Jedna otázka na človeka, bez mena. Kým sa zobrazí, prečítame si ju.',
+    pozn:'Jedna otázka na človeka, bez mena.',
     podobne:'Toto sa už niekto pýta. Chcete jej radšej dať hlas?',
-    dakujeme:'Ďakujeme, vašu otázku máme. Zobrazí sa tu, keď ju schválime.',
+    dakujeme:'Ďakujeme, vaša otázka je v zozname.',
     zatvorene:'Otázky sú teraz uzavreté. Ďakujeme, že ste sa pýtali.',
     kratka:'Skúste otázku napísať trochu celou vetou.', siet:'Nepodarilo sa to odoslať. Skúste to prosím ešte raz.',
     viac:'Zobraziť ďalšie otázky', hlas:'Dať hlas'
@@ -112,7 +112,7 @@
     b.disabled = true;
     api({akcia:'otazka', text:t}).then(function(d){
       b.disabled = false;
-      if(d.ok){ moje = d.otazky; daj('moje', moje); ta.value = ''; pod.hidden = true; kresli(); }
+      if(d.ok){ moje = d.otazky; daj('moje', moje); ta.value = ''; pod.hidden = true; kresli(); setTimeout(nacitaj, 300); }
       else if(d.chyba === 'limit'){ moje = [0]; daj('moje', moje); kresli(); }
       else if(d.chyba === 'zatvorene'){ data.otvorene = false; kresli(); }
       else povedz(T.siet);

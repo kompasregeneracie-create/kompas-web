@@ -189,7 +189,7 @@ S = '''<!DOCTYPE html>
       document.getElementById('uvod').hidden = true;
       document.getElementById('zv').hidden = false;
       document.getElementById('otazky').hidden = false;
-      if(!window.oqStart){ var s = document.createElement('script'); s.src = '/assets/otazky.js?v=2'; document.body.appendChild(s); window.oqStart = 1; }
+      if(!window.oqStart){ var s = document.createElement('script'); s.src = '/assets/otazky.js?v=3'; document.body.appendChild(s); window.oqStart = 1; }
       pust(ma);
     }
     if(linky.sk && linky.en) hotovo = true;

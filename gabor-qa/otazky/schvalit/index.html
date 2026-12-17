@@ -20,10 +20,10 @@ button.ano{background:#8eaa93;color:#183533}
 <h1>Otázky pre Gabora <span id="kde"></span></h1>
 <div id="info">Načítavam…</div>
 <div class="hore"><button id="prep"></button><button id="top">Skopírovať top 10</button></div>
-<h2>Čakajú na schválenie</h2><div id="caka"></div>
-<h2>Vidia ich ľudia</h2><div id="ok"></div>
+<h2 id="caka-h" hidden>Staré, čakajú</h2><div id="caka"></div>
+<h2>Otázky na stránke (najviac hlasov hore)</h2><div id="ok"></div>
 <h2>Zodpovedané</h2><div id="zodpovedana"></div>
-<h2>Skryté</h2><div id="skryta"></div>
+<h2>Zmazané</h2><div id="skryta"></div>
 <div class="hore" id="cistenie" hidden><button id="vycistit">Vymazať skúšobné otázky</button></div>
 </main>
 <script>
@@ -32,7 +32,7 @@ button.ano{background:#8eaa93;color:#183533}
   var d = {otvorene:true, otazky:[]}, info = document.getElementById('info');
   document.getElementById('kde').textContent = R === 'test' ? '(skúška)' : '';
   document.getElementById('cistenie').hidden = R !== 'test';
-  var T = {caka:[['ok','Schváliť','ano'],['skryta','Skryť','']], ok:[['zodpovedana','Zodpovedaná','ano'],['skryta','Skryť','']], zodpovedana:[['ok','Vrátiť','']], skryta:[['ok','Schváliť','']]};
+  var T = {caka:[['ok','Schváliť','ano'],['skryta','Skryť','']], ok:[['zodpovedana','Zodpovedaná','ano'],['skryta','✕ Zmazať','']], zodpovedana:[['ok','Vrátiť','']], skryta:[['ok','Vrátiť späť','']]};
   function api(co, id){
     var b = new URLSearchParams({akcia:'admin', k:K, r:R, co:co, id:id||0});
     return fetch('../api.php', {method:'POST', body:b}).then(function(r){ return r.json(); }).then(function(x){
@@ -53,6 +53,7 @@ button.ano{background:#8eaa93;color:#183533}
         q.appendChild(b); c.appendChild(q);
       });
     });
+    document.getElementById('caka-h').hidden = !d.otazky.some(function(o){ return o.stav === 'caka'; });
     document.getElementById('prep').textContent = d.otvorene ? 'Zatvoriť otázky' : 'Otvoriť otázky';
   }
   document.getElementById('prep').onclick = function(){ api(d.otvorene ? 'zatvorit' : 'otvorit'); };

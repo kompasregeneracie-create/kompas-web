@@ -70,7 +70,7 @@ if ($akcia === 'otazka') {
   if (count($c['otazky']) >= MAX_OTAZOK) von(['chyba' => 'limit'], 429);
   if (count($s['otazky']) >= 3000) von(['chyba' => 'plno'], 429);
   $id = $s['dalsie']++;
-  $s['otazky'][] = ['id' => $id, 'text' => $text, 'hlasy' => 0, 'stav' => 'caka'];
+  $s['otazky'][] = ['id' => $id, 'text' => $text, 'hlasy' => 0, 'stav' => 'ok'];
   $c['otazky'][] = $id;
 } elseif ($akcia === 'hlas') {
   if (!$s['otvorene']) von(['chyba' => 'zatvorene'], 409);
