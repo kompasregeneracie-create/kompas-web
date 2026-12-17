@@ -14,7 +14,8 @@
 <style>
 .hlavicka--jednoducha .obal{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .hlavicka--jednoducha .cip{white-space:nowrap}
-.nazivo{padding:0 0 clamp(48px,8vw,88px);text-align:center}
+.nazivo{padding:0 0 clamp(24px,4vw,40px);text-align:center}
+.nazivo + .svetla{padding-top:clamp(24px,4vw,40px);border-top:1px solid rgba(255,251,246,.12)}
 .nazivo-plagat{display:block;width:100%;height:auto;max-height:calc(100svh - 64px);object-fit:contain;background:#183533;margin:0 0 clamp(28px,5vw,48px)}
 .nazivo .stitok{display:flex;justify-content:center;max-width:none;margin-left:auto;margin-right:auto}
 .nazivo h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:0 auto 16px;max-width:15ch}
@@ -49,7 +50,22 @@
     <p class="pomoc">Ak niečo nefunguje, napíšte na <a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a></p>
   </div>
 </section>
+<section class="sekcia tma svetla" data-tma data-ticho aria-labelledby="n-svetla">
+  <div class="obal obal--uzky svetla__text">
+    <h2 id="n-svetla">Nie ste v&nbsp;tom sami</h2>
+    <p class="uvodny">Každé svetielko je jeden človek, ktorý sa prihlásil na dnešný večer. Zo Slovenska aj z&nbsp;Česka.</p>
+    <p class="svetla__pocet" aria-live="polite" hidden>Dnes večer nás je <b data-pocet>0</b>.</p>
+    <p class="svetla__cakame">Svetielka sa načítavajú.</p>
+  </div>
+  <div class="svetla__siet" data-zdroj="/gabor-qa/registracie.json" aria-hidden="true"><canvas></canvas></div>
+  <div class="obal svetla__pata">
+    <span aria-hidden="true">Česko</span>
+    <button class="svetla__stop" type="button" aria-pressed="false" data-stoj="Zastaviť svetlá" data-pusti="Pustiť svetlá" hidden>Zastaviť svetlá</button>
+    <span aria-hidden="true">Slovensko</span>
+  </div>
+</section>
 </main>
+<script src="/assets/kompas.js?v=ea8c1e7e"></script>
 <script>
 (function(){
   var GH = 'https://raw.githubusercontent.com/kompasregeneracie-create/kompas-web/main/gabor-qa/nazivo/link.json';
