@@ -55,15 +55,18 @@
     var b = new URLSearchParams(p); b.set('r', R); b.set('kto', kto);
     return fetch('/gabor-qa/otazky/api.php', {method:'POST', body:b}).then(function(r){ return r.json(); });
   }
-  function hlasuj(id){
+  function hlasuj(id, znova){
     if(!data.otvorene) return;
     var on = hlasy.indexOf(id) < 0;
     if(on && hlasy.length >= 5) return;
     api({akcia:'hlas', id:id, on:on?'1':'0'}).then(function(d){
-      if(!d.ok) return;
+      if(!d.ok){ kresli(); return; }
       data.otazky.forEach(function(o){ if(o.id === id) o.hlasy += on ? 1 : -1; });
-      hlasy = d.hlasy; daj('hlasy', hlasy); kresli();
-    }).catch(function(){ povedz(T.siet); });
+      hlasy = d.hlasy; daj('hlasy', hlasy); povedz(moje.length && data.otvorene ? T.dakujeme : ''); kresli();
+    }).catch(function(){
+      if(!znova){ setTimeout(function(){ hlasuj(id, true); }, 1500 + Math.random()*1500); return; }
+      povedz(T.siet); kresli();
+    });
   }
   function riadok(o){
     var li = h('li','oq-otazka');
