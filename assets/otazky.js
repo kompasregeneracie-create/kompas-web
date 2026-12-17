@@ -4,7 +4,7 @@
   var R = el.getAttribute('data-r') || 'test';
   var cz = document.documentElement.lang.indexOf('cs') === 0;
   var T = cz ? {
-    nadpis:'Otázky pro Gabora', uvod:'Dejte hlas těm, na které chcete slyšet odpověď.',
+    nadpis:'Otázky pro Gabora', uvod:'Gabor nestihne odpovědět na všechny otázky. Dostane se hlavně na ty s nejvíce hlasy. Když tu najdete otázku podobnou té vaší, dejte jí srdíčko místo psaní nové. Společně ji tak posunete výš.',
     zostava:function(n){return n ? 'Zbývající hlasy: ' + n : 'Rozdali jste všech 5 hlasů.';},
     prazdne:'Zatím tu není žádná otázka. Napište první.', chyba:'Chybí vám tu něco?',
     napis:'Napište svou otázku pro Gabora', poslat:'Poslat otázku',
@@ -15,7 +15,7 @@
     kratka:'Zkuste otázku napsat trochu celou větou.', siet:'Nepodařilo se to odeslat. Zkuste to prosím ještě jednou.',
     viac:'Zobrazit další otázky', hlas:'Dát hlas'
   } : {
-    nadpis:'Otázky pre Gabora', uvod:'Dajte hlas tým, na ktoré chcete počuť odpoveď.',
+    nadpis:'Otázky pre Gabora', uvod:'Gabor nestihne odpovedať na všetky otázky. Dostane sa hlavne k tým s najviac hlasmi. Keď tu nájdete otázku podobnú vašej, dajte jej srdiečko namiesto písania novej. Spolu ju tak posuniete vyššie.',
     zostava:function(n){return n ? 'Zostávajúce hlasy: ' + n : 'Rozdali ste všetkých 5 hlasov.';},
     prazdne:'Zatiaľ tu nie je žiadna otázka. Napíšte prvú.', chyba:'Chýba vám tu niečo?',
     napis:'Napíšte svoju otázku pre Gabora', poslat:'Poslať otázku',
