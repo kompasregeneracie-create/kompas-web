@@ -215,7 +215,10 @@ T = {
   ini='Čo ostalo v&nbsp;iných', anon='anonymne', f_st='Vaše slová', f_h='Čo vo vás z&nbsp;tejto kapitoly ostalo? Stačí jedna veta.',
   f_meno='Meno alebo prezývka (nepovinné)', f_leg='Čo s&nbsp;tým môžeme urobiť?',
   f_tim='Len si to prečítať v&nbsp;tíme Kompasu a&nbsp;poslať Gaborovi', f_web='Zverejniť tu na stránke bez mena', f_meno_r='Zverejniť aj s&nbsp;mojím menom',
-  f_socky='Môžete to použiť aj na sociálnych sieťach Kompasu Regenerácie',
+  f_socky='Môžete to použiť aj na sociálnych sieťach Kompasu Regenerácie. Ak ste vybrali „bez mena“, aj tam bude bez mena.',
+  f_preco_h='Prečo zbierame vaše slová',
+  f_preco='Mnohí ľudia s&nbsp;ADHD a&nbsp;ich blízki si dlho myslia, že sú v&nbsp;tom sami. Keď si niekto prečíta, čo prežíva iný človek, často prvýkrát pocíti, že mu niekto rozumie. Vaša jedna veta môže byť presne to, čo potrebuje počuť. Preto ich s&nbsp;vaším súhlasom zdieľame ďalej, tu na stránke aj na sociálnych sieťach, bez mena. Tak spolu tvoríme svet, v&nbsp;ktorom človek nie je so svojím trápením sám.',
+  f_vyber='Vyberte prosím, čo s&nbsp;vašimi slovami môžeme urobiť.',
   f_pozn='Prosím, nepíšte mená iných ľudí ani nič, podľa čoho by vás niekto spoznal. Každý text najprv prečíta človek z&nbsp;nášho tímu. Ak budete chcieť svoj text stiahnuť, napíšte na michal@kompasregeneracie.sk. Viac v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany súkromia</a>. Ak je vám ťažko, krízové linky sú nižšie na stránke.',
   f_tl='Poslať', f_dik='Ďakujeme. Vaše slová sme dostali a&nbsp;s&nbsp;úctou ich prečítame.', f_chyba='Nepodarilo sa odoslať. Skúste to prosím o&nbsp;chvíľu znova.', f_kratke='Napíšte prosím aspoň pár slov.',
   pocet='Čo v&nbsp;nich ostalo, už napísalo <b data-pribehov>0</b> ľudí.'),
@@ -238,7 +241,10 @@ T = {
   ini='Co zůstalo v&nbsp;jiných', anon='anonymně', f_st='Vaše slova', f_h='Co ve vás z&nbsp;této kapitoly zůstalo? Stačí jedna věta.',
   f_meno='Jméno nebo přezdívka (nepovinné)', f_leg='Co s&nbsp;tím můžeme udělat?',
   f_tim='Jen si to přečíst v&nbsp;týmu Kompasu a&nbsp;poslat Gaborovi', f_web='Zveřejnit tady na stránce bez jména', f_meno_r='Zveřejnit i&nbsp;s&nbsp;mým jménem',
-  f_socky='Můžete to použít i&nbsp;na sociálních sítích Kompasu Regenerace',
+  f_socky='Můžete to použít i&nbsp;na sociálních sítích Kompasu Regenerace. Pokud jste vybrali „bez jména“, i&nbsp;tam bude bez jména.',
+  f_preco_h='Proč sbíráme vaše slova',
+  f_preco='Mnoho lidí s&nbsp;ADHD a&nbsp;jejich blízkých si dlouho myslí, že jsou v&nbsp;tom sami. Když si někdo přečte, co prožívá jiný člověk, často poprvé ucítí, že mu někdo rozumí. Vaše jedna věta může být přesně to, co potřebuje slyšet. Proto je s&nbsp;vaším souhlasem sdílíme dál, tady na stránce i&nbsp;na sociálních sítích, bez jména. Tak spolu tvoříme svět, ve kterém člověk není se svým trápením sám.',
+  f_vyber='Vyberte prosím, co s&nbsp;vašimi slovy můžeme udělat.',
   f_pozn='Prosím, nepište jména jiných lidí ani nic, podle čeho by vás někdo poznal. Každý text nejdřív přečte člověk z&nbsp;našeho týmu. Pokud budete chtít svůj text stáhnout, napište na michal@kompasregeneracie.sk. Víc v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany soukromí</a>. Když je vám těžko, krizové linky jsou níže na stránce.',
   f_tl='Odeslat', f_dik='Děkujeme. Vaše slova jsme dostali a&nbsp;s&nbsp;úctou je přečteme.', f_chyba='Nepodařilo se odeslat. Zkuste to prosím za chvíli znovu.', f_kratke='Napište prosím aspoň pár slov.',
   pocet='Co v&nbsp;nich zůstalo, už napsalo <b data-pribehov>0</b> lidí.'),
@@ -297,17 +303,18 @@ def pribeh(i, lang):
     t = T[lang]
     return f'''<div class="slab-pribeh">
           <div class="slab-ini" hidden><p class="stitok">{t['ini']}</p><ul class="slab-citaty" data-anon="{t['anon']}"></ul></div>
-          <form class="slab-form" data-kap="{i}" data-jazyk="{lang}" data-dik="{t['f_dik']}" data-chyba="{t['f_chyba']}" data-kratke="{t['f_kratke']}" hidden novalidate>
+          <form class="slab-form" data-kap="{i}" data-jazyk="{lang}" data-dik="{t['f_dik']}" data-chyba="{t['f_chyba']}" data-kratke="{t['f_kratke']}" data-vyber="{t['f_vyber']}" hidden novalidate>
             <p class="stitok">{t['f_st']}</p>
             <label for="p{i}" class="slab-form__h">{t['f_h']}</label>
             <textarea id="p{i}" name="text" rows="3" maxlength="900"></textarea>
             <label for="m{i}">{t['f_meno']}</label>
             <input id="m{i}" name="meno" maxlength="40" autocomplete="off">
+            <div class="slab-preco"><p class="slab-preco__h">{t['f_preco_h']}</p><p>{t['f_preco']}</p></div>
             <fieldset>
               <legend>{t['f_leg']}</legend>
-              <label class="volba"><input type="radio" name="suhlas" value="tim" checked> <span>{t['f_tim']}</span></label>
               <label class="volba"><input type="radio" name="suhlas" value="web"> <span>{t['f_web']}</span></label>
               <label class="volba"><input type="radio" name="suhlas" value="meno"> <span>{t['f_meno_r']}</span></label>
+              <label class="volba"><input type="radio" name="suhlas" value="tim"> <span>{t['f_tim']}</span></label>
               <label class="volba volba--socky" hidden><input type="checkbox" name="socky" value="ano"> <span>{t['f_socky']}</span></label>
             </fieldset>
             <input class="pasca" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">

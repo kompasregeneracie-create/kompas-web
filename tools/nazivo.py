@@ -105,6 +105,9 @@ S = '''<!DOCTYPE html>
 .slab-form textarea,.slab-form input[name=meno]{width:100%;box-sizing:border-box;border:1.5px solid var(--salvia-hlbsia);border-radius:14px;background:#fff;padding:12px 14px;font:400 16px/1.5 var(--pismo-text);color:var(--les)}
 .slab-form textarea{min-height:96px;resize:vertical}
 .slab-form textarea:focus,.slab-form input[name=meno]:focus{outline:2px solid var(--salvia);outline-offset:1px}
+.slab-preco{background:var(--salvia-jemna);border-radius:16px;padding:16px 18px;margin:14px 0 4px;font-size:.95rem;line-height:1.6}
+.slab-preco p{margin:0}
+.slab-preco__h{font-family:var(--pismo-nadpis);font-size:1.1rem;margin-bottom:6px!important}
 .slab-form fieldset{border:0;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .slab-form legend{font-weight:600;font-size:.92rem;margin-bottom:6px}
 .slab-form .volba{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
@@ -313,11 +316,12 @@ S = '''<!DOCTYPE html>
   [].forEach.call(document.querySelectorAll('.slab-form'), function(f){
     f.hidden = false;
     var soc = f.querySelector('.volba--socky'), dik = f.querySelector('.slab-dik');
-    [].forEach.call(f.querySelectorAll('input[name=suhlas]'), function(r){ r.onchange = function(){ soc.hidden = f.suhlas.value === 'tim'; if(soc.hidden) f.socky.checked = false; }; });
+    [].forEach.call(f.querySelectorAll('input[name=suhlas]'), function(r){ r.onchange = function(){ soc.hidden = f.suhlas.value === 'tim'; dik.hidden = true; if(soc.hidden) f.socky.checked = false; }; });
     f.onsubmit = function(e){
       e.preventDefault();
       var text = f.text.value.trim();
       if(text.length < 10){ dik.hidden = false; dik.textContent = f.dataset.kratke; f.text.focus(); return; }
+      if(!f.suhlas.value){ dik.hidden = false; dik.innerHTML = f.dataset.vyber; f.querySelector('fieldset input').focus(); return; }
       var b = f.querySelector('button'); b.disabled = true;
       var data = new URLSearchParams({akcia:'pribeh', kap:f.dataset.kap, jazyk:f.dataset.jazyk, text:text, meno:f.meno.value, suhlas:f.suhlas.value, socky:f.socky.checked ? 'ano' : '', web:f.web.value});
       fetch(PR + 'api.php', {method:'POST', body:data}).then(function(r){ return r.json(); }).then(function(x){
