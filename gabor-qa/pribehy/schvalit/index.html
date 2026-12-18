@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schvaľovanie príbehov</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<style>
+body{margin:0;background:#183533;color:#fffbf6;font:16px/1.45 -apple-system,Segoe UI,sans-serif}
+main{max-width:660px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:1.25rem;margin:0 0 4px}h2{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#8eaa93;margin:28px 0 10px}
+#info,.pozn{font-size:.85rem;color:#ffe6db;min-height:1.3em}
+.q{background:#fffbf6;color:#183533;border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.q.kriza{outline:3px solid #ff9c00}
+.q p{margin:0 0 8px;overflow-wrap:anywhere;white-space:pre-line}.q small{display:block;color:#5d7a63;margin-bottom:10px}
+.q .k{display:inline-block;background:#ffe6db;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600;margin-bottom:8px}
+.b{display:flex;gap:8px}.b button{flex:1}
+button{min-height:46px;border-radius:999px;border:1.5px solid #8eaa93;background:transparent;color:inherit;font:600 .9rem inherit;padding:0 14px}
+button.ano{background:#8eaa93;color:#183533}
+label{display:block;font-size:.85rem;margin:10px 0 4px}
+input{width:100%;box-sizing:border-box;min-height:42px;border-radius:12px;border:0;padding:0 12px;font:inherit}
+.hore{display:flex;gap:8px;margin-top:12px}.hore button{flex:1}[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<h1>Príbehy zo šlabikára</h1>
+<div id="info">Načítavam…</div>
+<p class="pozn">Na stránke sa ukáže len schválený príbeh, pri ktorom človek súhlasil so zverejnením. Príbehy „len pre tím“ sa nezverejnia nikdy, ani po schválení. Pred schválením skontroluj: žiadne mená iných ľudí, žiadne rady o liekoch, nič, čo by človeka prezradilo.</p>
+<label for="kto">Kto schvaľuje (zapíše sa k príbehu)</label><input id="kto" placeholder="Michal alebo Sergej">
+<div class="hore"><button id="kopia">Skopírovať schválené (pre Gabora a socky)</button></div>
+<h2>Čakajú na prečítanie</h2><div id="caka"></div>
+<h2>Schválené</h2><div id="ok"></div>
+<h2>Skryté</h2><div id="skryty"></div>
+</main>
+<script>
+(function(){
+  var p = new URLSearchParams(location.hash.slice(1)), K = p.get('k') || '';
+  var d = {pribehy:[]}, info = document.getElementById('info'), kto = document.getElementById('kto');
+  try{ kto.value = localStorage.getItem('kompas-pribehy-kto') || ''; }catch(e){}
+  kto.oninput = function(){ try{ localStorage.setItem('kompas-pribehy-kto', kto.value); }catch(e){} };
+  var KAP = ['', '1 Iný pohľad na ADHD', '2 Odkiaľ sa ADHD berie', '3 Deti a rodičia', '4 Ja sám so sebou', '5 Vzťahy a podpora', '6 Lieky a pomoc'];
+  var SUH = {tim:'Len pre tím a Gabora', web:'Zverejniť bez mena', meno:'Zverejniť s menom'};
+  var T = {caka:[['ok','Schváliť','ano'],['skryty','Skryť','']], ok:[['caka','Vrátiť medzi čakajúce',''],['skryty','Skryť','']], skryty:[['caka','Vrátiť späť','']]};
+  function api(co, id){
+    var b = new URLSearchParams({akcia:'admin', k:K, co:co, id:id||0, kto:kto.value});
+    return fetch('../api.php', {method:'POST', body:b}).then(function(r){ return r.json(); }).then(function(x){
+      if(x.chyba){ info.textContent = x.chyba === 'kluc' ? 'Tento odkaz nemá správny kľúč.' : 'Chyba servera.'; return; }
+      d = x; var c = d.pribehy.filter(function(o){ return o.stav === 'caka'; }).length;
+      info.textContent = c ? 'Čaká ' + c + ' príbehov.' : 'Všetko je prečítané.'; kresli();
+    }).catch(function(){ info.textContent = 'Bez spojenia, skúšam znova…'; });
+  }
+  function kresli(){
+    Object.keys(T).forEach(function(s){
+      var c = document.getElementById(s); c.textContent = '';
+      d.pribehy.filter(function(o){ return o.stav === s; }).sort(function(a,b){ return s === 'caka' ? ((b.kriza?1:0)-(a.kriza?1:0)) || a.id-b.id : b.id-a.id; }).forEach(function(o){
+        var q = document.createElement('div'); q.className = 'q' + (o.kriza ? ' kriza' : '');
+        if(o.kriza){ var k = document.createElement('span'); k.className = 'k'; k.textContent = 'Môže byť krízové – zváž osobnú odpoveď, nezverejňuj'; q.appendChild(k); }
+        var t = document.createElement('p'); t.textContent = o.text; q.appendChild(t);
+        var m = document.createElement('small');
+        m.textContent = [KAP[o.kap] || 'bez kapitoly', o.jazyk === 'cs' ? 'CZ' : 'SK', SUH[o.suhlas], o.socky ? 'aj na socky' : '', o.meno ? 'meno: ' + o.meno : '', new Date(o.cas).toLocaleString('sk-SK'), o.kto ? 'schválil(a): ' + o.kto : ''].filter(Boolean).join(' · ');
+        q.appendChild(m);
+        var b = document.createElement('div'); b.className = 'b';
+        T[s].forEach(function(a){ var k = document.createElement('button'); k.textContent = a[1]; k.className = a[2]; k.onclick = function(){ api(a[0], o.id); }; b.appendChild(k); });
+        q.appendChild(b); c.appendChild(q);
+      });
+    });
+  }
+  document.getElementById('kopia').onclick = function(){
+    var t = d.pribehy.filter(function(o){ return o.stav === 'ok'; }).map(function(o){
+      return '„' + o.text + '“ – ' + (o.suhlas === 'meno' && o.meno ? o.meno : 'anonymne') + ' (' + (KAP[o.kap] || '') + '; ' + SUH[o.suhlas] + (o.socky ? ', aj socky' : '') + ')';
+    }).join('\n\n');
+    navigator.clipboard.writeText(t).then(function(){ info.textContent = 'Schválené príbehy sú skopírované.'; }, function(){ info.textContent = 'Nepodarilo sa skopírovať.'; });
+  };
+  api('zoznam'); setInterval(function(){ if(!document.hidden) api('zoznam'); }, 15000);
+})();
+</script>
+</body>
+</html>

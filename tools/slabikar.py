@@ -211,7 +211,14 @@ T = {
          '<i>Brainstorm</i> od Daniela J. Siegela, o&nbsp;mozgu dospievajúcich'],
   knihy_p='Názvy uvádzame v&nbsp;origináli.',
   cely='Celý záznam po minútach', otazky='Otázky z&nbsp;publika',
-  uvod_video='Záznam si môžete pozrieť celý naraz alebo po kapitolách v&nbsp;<a href="#slabikar">šlabikári pod videom</a>.'),
+  uvod_video='Záznam si môžete pozrieť celý naraz alebo po kapitolách v&nbsp;<a href="#slabikar">šlabikári pod videom</a>.',
+  ini='Čo ostalo v&nbsp;iných', anon='anonymne', f_st='Vaše slová', f_h='Čo vo vás z&nbsp;tejto kapitoly ostalo? Stačí jedna veta.',
+  f_meno='Meno alebo prezývka (nepovinné)', f_leg='Čo s&nbsp;tým môžeme urobiť?',
+  f_tim='Len si to prečítať v&nbsp;tíme Kompasu a&nbsp;poslať Gaborovi', f_web='Zverejniť tu na stránke bez mena', f_meno_r='Zverejniť aj s&nbsp;mojím menom',
+  f_socky='Môžete to použiť aj na sociálnych sieťach Kompasu Regenerácie',
+  f_pozn='Prosím, nepíšte mená iných ľudí ani nič, podľa čoho by vás niekto spoznal. Každý text najprv prečíta človek z&nbsp;nášho tímu. Ak budete chcieť svoj text stiahnuť, napíšte na michal@kompasregeneracie.sk. Viac v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany súkromia</a>. Ak je vám ťažko, krízové linky sú nižšie na stránke.',
+  f_tl='Poslať', f_dik='Ďakujeme. Vaše slová sme dostali a&nbsp;s&nbsp;úctou ich prečítame.', f_chyba='Nepodarilo sa odoslať. Skúste to prosím o&nbsp;chvíľu znova.', f_kratke='Napíšte prosím aspoň pár slov.',
+  pocet='Čo v&nbsp;nich ostalo, už napísalo <b data-pribehov>0</b> ľudí.'),
  'cs': dict(
   st='Slabikář', h='Šest kapitol z&nbsp;večera s&nbsp;Gaborem',
   uvod='Záznam trvá skoro hodinu a&nbsp;půl. Slabikář ho dělí na šest témat. U&nbsp;každého najdete krátké úseky videa, Gaborovy hlavní myšlenky a&nbsp;otázky, se kterými se dá dál pracovat sám i&nbsp;s&nbsp;někým blízkým.',
@@ -227,7 +234,14 @@ T = {
          '<i>Brainstorm</i> od Daniela J. Siegela, o&nbsp;mozku dospívajících'],
   knihy_p='Názvy uvádíme v&nbsp;originále.',
   cely='Celý záznam po minutách', otazky='Otázky z&nbsp;publika',
-  uvod_video='Záznam si můžete pustit celý najednou nebo po kapitolách ve <a href="#slabikar">slabikáři pod videem</a>.'),
+  uvod_video='Záznam si můžete pustit celý najednou nebo po kapitolách ve <a href="#slabikar">slabikáři pod videem</a>.',
+  ini='Co zůstalo v&nbsp;jiných', anon='anonymně', f_st='Vaše slova', f_h='Co ve vás z&nbsp;této kapitoly zůstalo? Stačí jedna věta.',
+  f_meno='Jméno nebo přezdívka (nepovinné)', f_leg='Co s&nbsp;tím můžeme udělat?',
+  f_tim='Jen si to přečíst v&nbsp;týmu Kompasu a&nbsp;poslat Gaborovi', f_web='Zveřejnit tady na stránce bez jména', f_meno_r='Zveřejnit i&nbsp;s&nbsp;mým jménem',
+  f_socky='Můžete to použít i&nbsp;na sociálních sítích Kompasu Regenerace',
+  f_pozn='Prosím, nepište jména jiných lidí ani nic, podle čeho by vás někdo poznal. Každý text nejdřív přečte člověk z&nbsp;našeho týmu. Pokud budete chtít svůj text stáhnout, napište na michal@kompasregeneracie.sk. Víc v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany soukromí</a>. Když je vám těžko, krizové linky jsou níže na stránce.',
+  f_tl='Odeslat', f_dik='Děkujeme. Vaše slova jsme dostali a&nbsp;s&nbsp;úctou je přečteme.', f_chyba='Nepodařilo se odeslat. Zkuste to prosím za chvíli znovu.', f_kratke='Napište prosím aspoň pár slov.',
+  pocet='Co v&nbsp;nich zůstalo, už napsalo <b data-pribehov>0</b> lidí.'),
 }
 
 def cas(t):
@@ -274,9 +288,34 @@ def kapitola(i, k, lang):
           <div class="karta"><p class="stitok">{t['roz']}</p><p class="slab-otazka">{d['roz']}</p></div>
         </div>
         {kompas}
+        {pribeh(i, lang)}
         <button class="tl tl--druhe tl--male slab-hotovo" type="button" data-kap="{i}" data-a="{t['hotovo']}" data-b="{t['hotovo_je']} ✓" hidden>{t['hotovo']}</button>
       </div>
     </details>'''
+
+def pribeh(i, lang):
+    t = T[lang]
+    return f'''<div class="slab-pribeh">
+          <div class="slab-ini" hidden><p class="stitok">{t['ini']}</p><ul class="slab-citaty" data-anon="{t['anon']}"></ul></div>
+          <form class="slab-form" data-kap="{i}" data-jazyk="{lang}" data-dik="{t['f_dik']}" data-chyba="{t['f_chyba']}" data-kratke="{t['f_kratke']}" hidden novalidate>
+            <p class="stitok">{t['f_st']}</p>
+            <label for="p{i}" class="slab-form__h">{t['f_h']}</label>
+            <textarea id="p{i}" name="text" rows="3" maxlength="900"></textarea>
+            <label for="m{i}">{t['f_meno']}</label>
+            <input id="m{i}" name="meno" maxlength="40" autocomplete="off">
+            <fieldset>
+              <legend>{t['f_leg']}</legend>
+              <label class="volba"><input type="radio" name="suhlas" value="tim" checked> <span>{t['f_tim']}</span></label>
+              <label class="volba"><input type="radio" name="suhlas" value="web"> <span>{t['f_web']}</span></label>
+              <label class="volba"><input type="radio" name="suhlas" value="meno"> <span>{t['f_meno_r']}</span></label>
+              <label class="volba volba--socky" hidden><input type="checkbox" name="socky" value="ano"> <span>{t['f_socky']}</span></label>
+            </fieldset>
+            <input class="pasca" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="slab-mala">{t['f_pozn']}</p>
+            <button class="tl tl--tmave tl--male" type="submit">{t['f_tl']}</button>
+            <p class="slab-dik" role="status" hidden></p>
+          </form>
+        </div>'''
 
 def html(lang):
     t = T[lang]
@@ -292,6 +331,7 @@ def html(lang):
       <p class="slab-start__h">{t['zac']}</p>
       <ul class="temy temy--jemne slab-volby">{volby}</ul>
     </div>
+    <p class="slab-pocet" hidden>{t['pocet']}</p>
     <p class="slab-stav" hidden>{t['stav']} <b data-hotovych>0</b> {t['z']} {len(KAP)}</p>
     {kap}
     <div class="karta karta--salvia slab-knihy" data-rast>

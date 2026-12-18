@@ -95,6 +95,24 @@ S = '''<!DOCTYPE html>
 .slab-kompas{margin:20px 0 0;font-size:.98rem}
 .slab-hotovo{margin-top:22px;color:var(--les)}
 .slab-hotovo[aria-pressed=true]{background:var(--salvia-jemna);border-color:var(--salvia)}
+.slab-pribeh{margin-top:26px;padding-top:22px;border-top:1px solid var(--salvia-hlbsia)}
+.slab-citaty{list-style:none;margin:6px 0 22px;padding:0;display:grid;gap:12px}
+.slab-citaty li{background:var(--salvia-jemna);border-radius:16px;padding:14px 18px;font-family:var(--pismo-nadpis);font-size:1.08rem;line-height:1.45}
+.slab-citaty small{display:block;margin-top:6px;font-family:var(--pismo-text);font-size:.8rem;color:var(--salvia-text)}
+.slab-form{display:flex;flex-direction:column;gap:6px;max-width:620px}
+.slab-form label{font-size:.92rem}
+.slab-form .slab-form__h{font-family:var(--pismo-nadpis);font-size:1.2rem;line-height:1.35;margin-bottom:4px}
+.slab-form textarea,.slab-form input[name=meno]{width:100%;box-sizing:border-box;border:1.5px solid var(--salvia-hlbsia);border-radius:14px;background:#fff;padding:12px 14px;font:400 16px/1.5 var(--pismo-text);color:var(--les)}
+.slab-form textarea{min-height:96px;resize:vertical}
+.slab-form textarea:focus,.slab-form input[name=meno]:focus{outline:2px solid var(--salvia);outline-offset:1px}
+.slab-form fieldset{border:0;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.slab-form legend{font-weight:600;font-size:.92rem;margin-bottom:6px}
+.slab-form .volba{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.slab-form .volba input{margin-top:.3em;accent-color:var(--les);width:18px;height:18px;flex:none}
+.slab-form .pasca{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.slab-form .tl{align-self:flex-start;margin-top:6px}
+.slab-dik{background:var(--salvia-jemna);border-radius:14px;padding:12px 16px;margin:6px 0 0}
+.slab-pocet{margin:0 0 4px;color:var(--salvia-text);font-size:.92rem}
 .slab-knihy{margin-top:clamp(28px,4vw,44px)}
 .slab-cely>summary h3{font-size:1.15rem}
 .kap-pod{font-family:var(--pismo-nadpis);font-size:1.1rem;margin:22px 0 4px}
@@ -278,6 +296,39 @@ S = '''<!DOCTYPE html>
     stav();
   }; });
   stav();
+  /* Príbehy: formulár pri kapitole a schválené príbehy z verejne.json */
+  var PR = '/gabor-qa/pribehy/';
+  function citaty(){
+    fetch(PR + 'verejne.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(v){
+      if(!v) return;
+      if(v.pocet > 2){ var e = document.querySelector('.slab-pocet'); e.hidden = false; e.querySelector('[data-pribehov]').textContent = v.pocet; }
+      [].forEach.call(document.querySelectorAll('.slab-kap'), function(d){
+        var zoz = d.querySelector('.slab-citaty'), moje = (v.pribehy || []).filter(function(x){ return String(x.kap) === d.dataset.kap; }).slice(0, 3);
+        zoz.textContent = '';
+        moje.forEach(function(x){ var li = document.createElement('li'); li.textContent = '„' + x.text + '“'; var m = document.createElement('small'); m.textContent = x.meno || zoz.dataset.anon; li.appendChild(m); zoz.appendChild(li); });
+        d.querySelector('.slab-ini').hidden = !moje.length;
+      });
+    }).catch(function(){});
+  }
+  [].forEach.call(document.querySelectorAll('.slab-form'), function(f){
+    f.hidden = false;
+    var soc = f.querySelector('.volba--socky'), dik = f.querySelector('.slab-dik');
+    [].forEach.call(f.querySelectorAll('input[name=suhlas]'), function(r){ r.onchange = function(){ soc.hidden = f.suhlas.value === 'tim'; if(soc.hidden) f.socky.checked = false; }; });
+    f.onsubmit = function(e){
+      e.preventDefault();
+      var text = f.text.value.trim();
+      if(text.length < 10){ dik.hidden = false; dik.textContent = f.dataset.kratke; f.text.focus(); return; }
+      var b = f.querySelector('button'); b.disabled = true;
+      var data = new URLSearchParams({akcia:'pribeh', kap:f.dataset.kap, jazyk:f.dataset.jazyk, text:text, meno:f.meno.value, suhlas:f.suhlas.value, socky:f.socky.checked ? 'ano' : '', web:f.web.value});
+      fetch(PR + 'api.php', {method:'POST', body:data}).then(function(r){ return r.json(); }).then(function(x){
+        if(!x.ok) throw 0;
+        dik.hidden = false; dik.innerHTML = f.dataset.dik;
+        [].forEach.call(f.querySelectorAll('textarea,input,fieldset,label,.slab-mala,button'), function(x){ x.hidden = true; });
+        if(window.umami) try{ umami.track('pribeh', {kap:f.dataset.kap}); }catch(e){}
+      }).catch(function(){ dik.hidden = false; dik.textContent = f.dataset.chyba; b.disabled = false; });
+    };
+  });
+  citaty();
   skus();
   setInterval(skus, 30000);
   document.addEventListener('visibilitychange', skus);
