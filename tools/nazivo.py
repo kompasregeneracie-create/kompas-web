@@ -12,17 +12,17 @@ js = '/assets/' + re.search(r'kompas\.js\?v=\w+', open(f'{K}/gabor-qa/index.html
 
 T = {
  'sk': dict(cesta='gabor-qa/nazivo', domov='/gabor-qa/', znacka='Kompas Regenerácie', stitok='Gabor Maté: Porozumieť ADHD',
-   cakame='Tu sa otvorí živé vysielanie.', cakame_p='Začíname vo štvrtok 17. decembra o&nbsp;18:00. Pred začiatkom sa tu objavia dve tlačidlá: so slovenským prekladom a&nbsp;v&nbsp;angličtine.',
-   ideme='Vyberte si, ako chcete sledovať.', ideme_p='Začíname vo štvrtok 17. decembra o&nbsp;18:00. Gabor bude hovoriť po anglicky.',
-   tl_sk='Sledovať so slovenským prekladom', tl_en='Sledovať v angličtine, bez prekladu', pomoc='Ak niečo nefunguje, napíšte na', bezjs='Odkaz na vysielanie vám pošleme e-mailom.',
-   sv_h='Nie ste v&nbsp;tom sami', sv_p='Každé svetielko je jeden človek, ktorý sa prihlásil na dnešný večer. Zo Slovenska aj z&nbsp;Česka.', sv_pocet='Dnes večer nás je', sv_cak='Svetielka sa načítavajú.', sv_stoj='Zastaviť svetlá', sv_pusti='Pustiť svetlá',
-   pr_sk='So slovenským prekladom', pr_en='V angličtine', yt='Ak sa video nespustí, otvorte ho priamo na', vid='Živé vysielanie'),
+   cakame='Záznam večera s&nbsp;Gaborom', cakame_p='Záznam sa načítava. Ak sa neotvorí, pozrite si ho priamo na YouTube.',
+   ideme='Záznam večera s&nbsp;Gaborom', ideme_p='Vyberte si, ako chcete pozerať.',
+   tl_sk='Sledovať so slovenským prekladom', tl_en='Sledovať v angličtine, bez prekladu', pomoc='Ak niečo nefunguje, napíšte na', bezjs='Záznam na YouTube: <a href="https://www.youtube.com/watch?v=ZYDAi5Ucniw">so slovenským prekladom</a> · <a href="https://www.youtube.com/watch?v=omZgdbYBJ4c">v angličtine</a>',
+   sv_h='Nie ste v&nbsp;tom sami', sv_p='Každé svetielko je jeden človek, ktorý sa prihlásil na večer s&nbsp;Gaborom. Zo Slovenska aj z&nbsp;Česka.', sv_pocet='Prihlásilo sa nás', sv_cak='Svetielka sa načítavajú.', sv_stoj='Zastaviť svetlá', sv_pusti='Pustiť svetlá',
+   pr_sk='So slovenským prekladom', pr_en='V angličtine', yt='Ak sa video nespustí, otvorte ho priamo na', vid='Záznam večera', zaznam='Záznam'),
  'cs': dict(cesta='cz/gabor-qa/nazivo', domov='/cz/gabor-qa/', znacka='Kompas Regenerace', stitok='Gabor Maté: Porozumět ADHD',
-   cakame='Tady se otevře živé vysílání.', cakame_p='Začínáme ve čtvrtek 17. prosince v&nbsp;18:00. Před začátkem se tady objeví dvě tlačítka: se slovenským překladem a&nbsp;v&nbsp;angličtině.',
-   ideme='Vyberte si, jak chcete sledovat.', ideme_p='Začínáme ve čtvrtek 17. prosince v&nbsp;18:00. Gabor bude mluvit anglicky.',
-   tl_sk='Sledovat se slovenským překladem', tl_en='Sledovat v angličtině, bez překladu', pomoc='Pokud něco nefunguje, napište na', bezjs='Odkaz na vysílání vám pošleme e-mailem.',
-   sv_h='Nejste v&nbsp;tom sami', sv_p='Každé světýlko je jeden člověk, který se přihlásil na dnešní večer. Ze Slovenska i&nbsp;z&nbsp;Česka.', sv_pocet='Dnes večer nás je', sv_cak='Světýlka se načítají.', sv_stoj='Zastavit světla', sv_pusti='Pustit světla',
-   pr_sk='Se slovenským překladem', pr_en='V angličtině', yt='Pokud se video nespustí, otevřete ho přímo na', vid='Živé vysílání'),
+   cakame='Záznam večera s&nbsp;Gaborem', cakame_p='Záznam se načítá. Pokud se neotevře, podívejte se na něj přímo na YouTube.',
+   ideme='Záznam večera s&nbsp;Gaborem', ideme_p='Vyberte si, jak chcete sledovat.',
+   tl_sk='Sledovat se slovenským překladem', tl_en='Sledovat v angličtině, bez překladu', pomoc='Pokud něco nefunguje, napište na', bezjs='Záznam na YouTube: <a href="https://www.youtube.com/watch?v=ZYDAi5Ucniw">se slovenským překladem</a> · <a href="https://www.youtube.com/watch?v=omZgdbYBJ4c">v angličtině</a>',
+   sv_h='Nejste v&nbsp;tom sami', sv_p='Každé světýlko je jeden člověk, který se přihlásil na večer s&nbsp;Gaborem. Ze Slovenska i&nbsp;z&nbsp;Česka.', sv_pocet='Přihlásilo se nás', sv_cak='Světýlka se načítají.', sv_stoj='Zastavit světla', sv_pusti='Pustit světla',
+   pr_sk='Se slovenským překladem', pr_en='V angličtině', yt='Pokud se video nespustí, otevřete ho přímo na', vid='Záznam večera', zaznam='Záznam'),
 }
 
 S = '''<!DOCTYPE html>
@@ -60,6 +60,54 @@ S = '''<!DOCTYPE html>
 .zv-ram iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .zv-yt{margin:10px 16px 0;text-align:center;font-size:.8rem;color:rgba(255,251,246,.7)}.zv-yt a{color:inherit}
 @media(min-width:760px){.zv-ram{border-radius:18px;overflow:hidden;margin:0 16px}}
+.zv-uvod{margin:18px auto 0;max-width:40ch;padding:0 16px;text-align:center;color:rgba(255,251,246,.86);font-size:.95rem}
+.zv-uvod a{color:#fffbf6}
+.slab{position:relative;z-index:2}
+.slab h2{margin-bottom:12px}
+.slab-start{margin:28px 0 8px}
+.slab-start__h{font-weight:600;margin:0 0 4px}
+.slab-volby li{padding:0}
+.slab-volby button{all:unset;box-sizing:border-box;display:block;padding:9px 18px;cursor:pointer;border-radius:999px;font:inherit;font-weight:600}
+.slab-volby button:focus-visible{outline:2px solid var(--les);outline-offset:2px}
+.slab-volby li:hover,.slab-volby li.je{background:var(--salvia-jemna)}
+.slab-stav{margin:0 0 4px;color:var(--salvia-text);font-size:.92rem}
+.slab-kap>summary{display:flex;gap:16px;align-items:flex-start;padding-top:22px;padding-bottom:22px}
+.slab-c{flex:none;width:44px;height:44px;border-radius:50%;background:var(--salvia-jemna);color:var(--les);display:flex;align-items:center;justify-content:center;font-family:var(--pismo-nadpis);font-size:1.25rem;transition:background .6s var(--krivka,ease)}
+.slab-kap.prejdena .slab-c{background:var(--salvia);color:var(--krem)}
+.slab-sum{display:flex;flex-direction:column;gap:2px}
+.slab-kap>summary h3{font-size:clamp(1.3rem,2.4vw,1.6rem)}
+.slab-meta{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--salvia-text);font-weight:600}
+.slab-o{color:var(--salvia-text);font-size:.98rem;line-height:1.5}
+.slab-telo{padding:4px 0 8px}
+.slab-dva{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:22px}
+.slab-mala{font-size:.85rem;color:var(--salvia-text);margin:0 0 6px}
+.slab .kap-zoznam button{color:var(--les)}
+.slab .kap-zoznam button:hover,.slab .kap-zoznam button:focus-visible{background:var(--salvia-jemna)}
+.slab .kap-zoznam button[aria-current=true]{background:var(--salvia-hlbsia)}
+.slab .kap-cas{color:var(--salvia-text)}
+.klip-dlzka{display:block;font-size:.78rem;color:var(--salvia-text);margin-top:2px}
+.slab-mysl li{line-height:1.55}
+.slab-pozn{font-size:.88rem;background:var(--broskyna);border-radius:14px;padding:10px 14px;margin:4px 0 0}
+.slab-tri{display:grid;gap:clamp(12px,2vw,18px);grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.slab-tri .karta{padding:20px 22px}
+.slab-tri .karta p:last-child{margin-bottom:0}
+.slab-otazka{font-family:var(--pismo-nadpis);font-size:1.15rem!important;line-height:1.35!important}
+.slab-kompas{margin:20px 0 0;font-size:.98rem}
+.slab-hotovo{margin-top:22px;color:var(--les)}
+.slab-hotovo[aria-pressed=true]{background:var(--salvia-jemna);border-color:var(--salvia)}
+.slab-knihy{margin-top:clamp(28px,4vw,44px)}
+.slab-cely>summary h3{font-size:1.15rem}
+.kap-pod{font-family:var(--pismo-nadpis);font-size:1.1rem;margin:22px 0 4px}
+.kap-zoznam{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.kap-zoznam button{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:9px 12px;font:400 .95rem/1.4 var(--pismo-text,Sora),sans-serif;cursor:pointer}
+.kap-cas{flex:none;min-width:4.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.kap-pozn{display:block;margin-top:4px;font-size:.8rem;color:#8a4b2a}
+.dalej{padding-top:0}
+.dalej .karta+.karta,.dalej .karta+.rozbal{margin-top:clamp(14px,2vw,20px)}
+.dalej h3{margin-bottom:8px}
+.sumy{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sumy .tl{min-width:84px;justify-content:center}
+.drobne{font-size:.82rem;color:var(--salvia-text);margin-top:12px!important;line-height:1.5}
 #otazky{max-width:620px;margin:0 auto;padding:8px 16px 40px;text-align:left}
 .oq-nadpis{font-family:var(--pismo-nadpis,Fraunces),Fraunces,Georgia,serif;color:#fffbf6;font-size:1.7rem;margin:0 0 6px;font-weight:500}
 .oq-uvod{margin:0;color:rgba(255,251,246,.8);font-size:.9rem}
@@ -87,10 +135,11 @@ S = '''<!DOCTYPE html>
 </style>
 </head>
 <body class="stranka-podujatia">
+<canvas id="podhubie" class="dych-jas" aria-hidden="true"></canvas>
 <header class="hlavicka hlavicka--jednoducha">
   <div class="obal">
     <a class="logo" href="@domov@"><img src="/assets/logo.png?v=2" alt="@znacka@" width="705" height="96"></a>
-    <span class="cip">17. 12. · 18:00</span>
+    <span class="cip">@zaznam@</span>
   </div>
 </header>
 <main id="obsah">
@@ -103,8 +152,8 @@ S = '''<!DOCTYPE html>
     </div>
     <div class="zv-ram"><iframe id="yt" title="@vid@" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     <p class="zv-yt">@yt@ <a id="yt-link" href="#" target="_blank" rel="noopener">YouTube</a>.</p>
+    <p class="zv-uvod">@uvod_video@</p>
   </div>
-  <section id="otazky" data-r="vecer" hidden></section>
   <div class="obal obal--uzky" id="uvod">
     <p class="stitok" style="justify-content:center">@stitok@</p>
     <h1 id="h">@cakame@</h1>
@@ -117,6 +166,8 @@ S = '''<!DOCTYPE html>
     <p class="pomoc">@pomoc@ <a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a></p>
   </div>
 </section>
+@slabikar@
+@dalej@
 <section class="sekcia tma svetla" data-tma data-ticho aria-labelledby="n-svetla">
   <div class="obal obal--uzky svetla__text">
     <h2 id="n-svetla">@sv_h@</h2>
@@ -171,10 +222,11 @@ S = '''<!DOCTYPE html>
   }
   var linky = {}, hra = '';
   function id(y){ var m = /(?:[?&]v=|youtu\\.be\\/|\\/live\\/|\\/embed\\/)([\\w-]{11})/.exec(y||''); return m ? m[1] : ''; }
-  function pust(k){
-    if(!linky[k] || hra === k) return;
+  function pust(k, t){
+    if(!linky[k] || (hra === k && t === undefined)) return;
     hra = k;
-    document.getElementById('yt').src = 'https://www.youtube-nocookie.com/embed/' + id(linky[k]) + '?playsinline=1&rel=0&autoplay=1';
+    document.getElementById('yt').src = 'https://www.youtube-nocookie.com/embed/' + id(linky[k]) + '?playsinline=1&rel=0' + (t === undefined ? '' : '&autoplay=1&start=' + t);
+    [].forEach.call(document.querySelectorAll('.kap-pozn--sk'), function(x){ x.hidden = k !== 'sk'; });
     document.getElementById('yt-link').href = linky[k];
     [].forEach.call(document.querySelectorAll('#prep button'), function(b){ b.setAttribute('aria-pressed', b.dataset.k === k); });
   }
@@ -188,13 +240,44 @@ S = '''<!DOCTYPE html>
       document.querySelector('.nazivo-plagat').hidden = true;
       document.getElementById('uvod').hidden = true;
       document.getElementById('zv').hidden = false;
-      document.getElementById('otazky').hidden = false;
-      if(!window.oqStart){ var s = document.createElement('script'); s.src = '/assets/otazky.js?v=4'; document.body.appendChild(s); window.oqStart = 1; }
       pust(ma);
     }
     if(linky.sk && linky.en) hotovo = true;
     return true;
   }
+  /* Šlabikár: úseky videa, kde začať, prejdené kapitoly (pamätá si to len tento prehliadač) */
+  [].forEach.call(document.querySelectorAll('button[data-t]'), function(b){ b.onclick = function(){
+    if(!hra) return;
+    [].forEach.call(document.querySelectorAll('button[data-t]'), function(x){ x.removeAttribute('aria-current'); });
+    b.setAttribute('aria-current', 'true');
+    pust(hra, Math.max(0, +b.dataset.t - (hra === 'en' ? 5 : 0)));
+    document.getElementById('zv').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  }; });
+  [].forEach.call(document.querySelectorAll('.slab-volby button'), function(b){ b.onclick = function(){
+    [].forEach.call(document.querySelectorAll('.slab-volby li'), function(x){ x.classList.remove('je'); });
+    b.parentNode.classList.add('je');
+    var d = document.getElementById('kapitola-' + b.dataset.kap);
+    d.open = true;
+    d.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  }; });
+  var KLUC = 'kompas-slabikar-gabor', hot = {};
+  try{ hot = JSON.parse(localStorage.getItem(KLUC) || '{}') || {}; }catch(e){}
+  function stav(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll('.slab-hotovo'), function(b){
+      var je = !!hot[b.dataset.kap], d = document.getElementById('kapitola-' + b.dataset.kap);
+      b.hidden = false; b.setAttribute('aria-pressed', je); b.textContent = je ? b.dataset.b : b.dataset.a;
+      d.classList.toggle('prejdena', je); d.querySelector('.slab-je').hidden = !je;
+      if(je) n++;
+    });
+    var s = document.querySelector('.slab-stav'); s.hidden = !n; s.querySelector('[data-hotovych]').textContent = n;
+  }
+  [].forEach.call(document.querySelectorAll('.slab-hotovo'), function(b){ b.onclick = function(){
+    hot[b.dataset.kap] = !hot[b.dataset.kap];
+    try{ localStorage.setItem(KLUC, JSON.stringify(hot)); }catch(e){}
+    stav();
+  }; });
+  stav();
   skus();
   setInterval(skus, 30000);
   document.addEventListener('visibilitychange', skus);
@@ -203,7 +286,38 @@ S = '''<!DOCTYPE html>
 </body>
 </html>
 '''
-import json
+import json, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import slabikar
+DAL = {
+ 'sk': dict(jan='V&nbsp;januári pripravujeme spoločné pozeranie záznamu a&nbsp;Kruhy. Pozvánku vám pošleme e-mailom.',
+  kr='Ak je vám ťažko',
+  krl='<li>Slovensko: Linka dôvery Nezábudka <a href="tel:0800800566">0800&nbsp;800&nbsp;566</a> (nonstop), Krízová linka pomoci IPčko <a href="tel:0800500333">0800&nbsp;500&nbsp;333</a> (nonstop, aj chat na <a href="https://ipcko.sk">ipcko.sk</a>)</li><li>Česko: Linka první psychické pomoci <a href="tel:116123">116&nbsp;123</a> (nonstop)</li><li>V&nbsp;ohrození života volajte <a href="tel:112">112</a>.</li>',
+  ph='Podporte túto prácu', pp='Večer bol zadarmo a&nbsp;záznam aj šlabikár ostávajú zadarmo pre všetkých. Ak vám niečo dali a&nbsp;môžete, podporte nás darom. Pomôžete Kompasu Regenerácie v&nbsp;ďalšej práci.',
+  ina='Iná suma', pd='Platby bezpečne spracúva Stripe. Dary prijíma občianske združenie Kruh Zeme, ktoré stojí za Kompasom Regenerácie.'),
+ 'cs': dict(jan='V&nbsp;lednu připravujeme společné sledování záznamu a&nbsp;Kruhy. Pozvánku vám pošleme e-mailem.',
+  kr='Když je vám těžko',
+  krl='<li>Česko: Linka první psychické pomoci <a href="tel:116123">116&nbsp;123</a> (nonstop)</li><li>Slovensko: Linka dôvery Nezábudka <a href="tel:0800800566">0800&nbsp;800&nbsp;566</a> (nonstop), Krízová linka pomoci IPčko <a href="tel:0800500333">0800&nbsp;500&nbsp;333</a> (nonstop, i chat na <a href="https://ipcko.sk">ipcko.sk</a>)</li><li>V&nbsp;ohrožení života volejte <a href="tel:112">112</a>.</li>',
+  ph='Podpořte tuto práci', pp='Večer byl zdarma a&nbsp;záznam i&nbsp;slabikář zůstávají zdarma pro všechny. Pokud vám něco daly a&nbsp;můžete, podpořte nás darem. Pomůžete Kompasu Regenerace v&nbsp;další práci.',
+  ina='Jiná částka', pd='Platby v&nbsp;eurech bezpečně zpracovává Stripe. Dary přijímá slovenské občanské sdružení Kruh Zeme, které stojí za Kompasem Regenerace.'),
+}
+def dalej(lang):
+    d = DAL[lang]
+    return f'''<section class="sekcia dalej" aria-label="{d['ph']}">
+  <div class="obal obal--uzky">
+    <div class="karta karta--salvia" data-rast><p class="slab-otazka">{d['jan']}</p></div>
+    <div class="karta" data-rast>
+      <h3>{d['ph']}</h3>
+      <p>{d['pp']}</p>
+      <div class="sumy"><a class="tl tl--druhe" href="https://donate.stripe.com/4gMdRa9Qt4dH59dcIT6kg05">20 €</a><a class="tl tl--druhe" href="https://donate.stripe.com/6oU3cwgeRaC559d6kv6kg04">10 €</a><a class="tl tl--druhe" href="https://donate.stripe.com/3cIbJ2bYB11v6dh9wH6kg03">5 €</a><a class="tl tl--druhe" href="https://donate.stripe.com/14AeVe2o1h0tbxB5gr6kg02">{d['ina']}</a></div>
+      <p class="drobne">{d['pd']}</p>
+    </div>
+    <div class="karta karta--broskyna" data-rast>
+      <h3>{d['kr']}</h3>
+      <ul class="krizove-linky">{d['krl']}</ul>
+    </div>
+  </div>
+</section>'''
 V = {
  ('sk','sk'): dict(verzia='So slovenským prekladom', druha='Chcem radšej sledovať v angličtine, bez prekladu'),
  ('sk','en'): dict(verzia='V angličtine, bez prekladu', druha='Chcem radšej sledovať so slovenským prekladom'),
@@ -221,7 +335,7 @@ for (lang, kluc), var in V.items():
     t['pr_kluc'] = t['pr_' + kluc]; t['pr_iny'] = t['pr_' + t['iny']]
     t['stitok0_js'] = json.dumps(t['stitok'], ensure_ascii=False)
     s = VZOR
-    d = dict(t, lang=lang, css=css, js=js, ideme_js=json.dumps(t['ideme'], ensure_ascii=False), ideme_p_js=json.dumps(t['ideme_p'], ensure_ascii=False))
+    d = dict(t, lang=lang, css=css, js=js, slabikar=slabikar.html(lang), dalej=dalej(lang), uvod_video=slabikar.T[lang]['uvod_video'], ideme_js=json.dumps(t['ideme'], ensure_ascii=False), ideme_p_js=json.dumps(t['ideme_p'], ensure_ascii=False))
     for k, v in d.items(): s = s.replace('@'+k+'@', v)
     os.makedirs(f"{K}/{t['cesta']}", exist_ok=True)
     open(f"{K}/{t['cesta']}/index.html", 'w', encoding='utf-8').write(s)

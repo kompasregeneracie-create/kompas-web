@@ -33,6 +33,54 @@
 .zv-ram iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .zv-yt{margin:10px 16px 0;text-align:center;font-size:.8rem;color:rgba(255,251,246,.7)}.zv-yt a{color:inherit}
 @media(min-width:760px){.zv-ram{border-radius:18px;overflow:hidden;margin:0 16px}}
+.zv-uvod{margin:18px auto 0;max-width:40ch;padding:0 16px;text-align:center;color:rgba(255,251,246,.86);font-size:.95rem}
+.zv-uvod a{color:#fffbf6}
+.slab{position:relative;z-index:2}
+.slab h2{margin-bottom:12px}
+.slab-start{margin:28px 0 8px}
+.slab-start__h{font-weight:600;margin:0 0 4px}
+.slab-volby li{padding:0}
+.slab-volby button{all:unset;box-sizing:border-box;display:block;padding:9px 18px;cursor:pointer;border-radius:999px;font:inherit;font-weight:600}
+.slab-volby button:focus-visible{outline:2px solid var(--les);outline-offset:2px}
+.slab-volby li:hover,.slab-volby li.je{background:var(--salvia-jemna)}
+.slab-stav{margin:0 0 4px;color:var(--salvia-text);font-size:.92rem}
+.slab-kap>summary{display:flex;gap:16px;align-items:flex-start;padding-top:22px;padding-bottom:22px}
+.slab-c{flex:none;width:44px;height:44px;border-radius:50%;background:var(--salvia-jemna);color:var(--les);display:flex;align-items:center;justify-content:center;font-family:var(--pismo-nadpis);font-size:1.25rem;transition:background .6s var(--krivka,ease)}
+.slab-kap.prejdena .slab-c{background:var(--salvia);color:var(--krem)}
+.slab-sum{display:flex;flex-direction:column;gap:2px}
+.slab-kap>summary h3{font-size:clamp(1.3rem,2.4vw,1.6rem)}
+.slab-meta{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--salvia-text);font-weight:600}
+.slab-o{color:var(--salvia-text);font-size:.98rem;line-height:1.5}
+.slab-telo{padding:4px 0 8px}
+.slab-dva{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:22px}
+.slab-mala{font-size:.85rem;color:var(--salvia-text);margin:0 0 6px}
+.slab .kap-zoznam button{color:var(--les)}
+.slab .kap-zoznam button:hover,.slab .kap-zoznam button:focus-visible{background:var(--salvia-jemna)}
+.slab .kap-zoznam button[aria-current=true]{background:var(--salvia-hlbsia)}
+.slab .kap-cas{color:var(--salvia-text)}
+.klip-dlzka{display:block;font-size:.78rem;color:var(--salvia-text);margin-top:2px}
+.slab-mysl li{line-height:1.55}
+.slab-pozn{font-size:.88rem;background:var(--broskyna);border-radius:14px;padding:10px 14px;margin:4px 0 0}
+.slab-tri{display:grid;gap:clamp(12px,2vw,18px);grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.slab-tri .karta{padding:20px 22px}
+.slab-tri .karta p:last-child{margin-bottom:0}
+.slab-otazka{font-family:var(--pismo-nadpis);font-size:1.15rem!important;line-height:1.35!important}
+.slab-kompas{margin:20px 0 0;font-size:.98rem}
+.slab-hotovo{margin-top:22px;color:var(--les)}
+.slab-hotovo[aria-pressed=true]{background:var(--salvia-jemna);border-color:var(--salvia)}
+.slab-knihy{margin-top:clamp(28px,4vw,44px)}
+.slab-cely>summary h3{font-size:1.15rem}
+.kap-pod{font-family:var(--pismo-nadpis);font-size:1.1rem;margin:22px 0 4px}
+.kap-zoznam{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.kap-zoznam button{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:9px 12px;font:400 .95rem/1.4 var(--pismo-text,Sora),sans-serif;cursor:pointer}
+.kap-cas{flex:none;min-width:4.2em;font-weight:600;font-variant-numeric:tabular-nums}
+.kap-pozn{display:block;margin-top:4px;font-size:.8rem;color:#8a4b2a}
+.dalej{padding-top:0}
+.dalej .karta+.karta,.dalej .karta+.rozbal{margin-top:clamp(14px,2vw,20px)}
+.dalej h3{margin-bottom:8px}
+.sumy{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sumy .tl{min-width:84px;justify-content:center}
+.drobne{font-size:.82rem;color:var(--salvia-text);margin-top:12px!important;line-height:1.5}
 #otazky{max-width:620px;margin:0 auto;padding:8px 16px 40px;text-align:left}
 .oq-nadpis{font-family:var(--pismo-nadpis,Fraunces),Fraunces,Georgia,serif;color:#fffbf6;font-size:1.7rem;margin:0 0 6px;font-weight:500}
 .oq-uvod{margin:0;color:rgba(255,251,246,.8);font-size:.9rem}
@@ -60,10 +108,11 @@
 </style>
 </head>
 <body class="stranka-podujatia">
+<canvas id="podhubie" class="dych-jas" aria-hidden="true"></canvas>
 <header class="hlavicka hlavicka--jednoducha">
   <div class="obal">
     <a class="logo" href="/gabor-qa/"><img src="/assets/logo.png?v=2" alt="Kompas Regenerácie" width="705" height="96"></a>
-    <span class="cip">17. 12. · 18:00</span>
+    <span class="cip">Záznam</span>
   </div>
 </header>
 <main id="obsah">
@@ -74,27 +123,207 @@
       <button type="button" data-k="sk" aria-pressed="true">So slovenským prekladom</button>
       <button type="button" data-k="en" aria-pressed="false">V angličtine</button>
     </div>
-    <div class="zv-ram"><iframe id="yt" title="Živé vysielanie" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="zv-ram"><iframe id="yt" title="Záznam večera" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     <p class="zv-yt">Ak sa video nespustí, otvorte ho priamo na <a id="yt-link" href="#" target="_blank" rel="noopener">YouTube</a>.</p>
+    <p class="zv-uvod">Záznam si môžete pozrieť celý naraz alebo po kapitolách v&nbsp;<a href="#slabikar">šlabikári pod videom</a>.</p>
   </div>
-  <section id="otazky" data-r="vecer" hidden></section>
   <div class="obal obal--uzky" id="uvod">
     <p class="stitok" style="justify-content:center">Gabor Maté: Porozumieť ADHD</p>
-    <h1 id="h">Tu sa otvorí živé vysielanie.</h1>
-    <p class="uvodny" id="p">Začíname vo štvrtok 17. decembra o&nbsp;18:00. Pred začiatkom sa tu objavia dve tlačidlá: so slovenským prekladom a&nbsp;v&nbsp;angličtine.</p>
+    <h1 id="h">Záznam večera s&nbsp;Gaborom</h1>
+    <p class="uvodny" id="p">Záznam sa načítava. Ak sa neotvorí, pozrite si ho priamo na YouTube.</p>
     <div class="volby" id="volby" hidden>
       <a class="tl" id="tl-sk" hidden rel="noopener">Sledovať so slovenským prekladom</a>
       <a class="tl" id="tl-en" hidden rel="noopener">Sledovať v angličtine, bez prekladu</a>
     </div>
-    <noscript><p class="pomoc">Odkaz na vysielanie vám pošleme e-mailom.</p></noscript>
+    <noscript><p class="pomoc">Záznam na YouTube: <a href="https://www.youtube.com/watch?v=ZYDAi5Ucniw">so slovenským prekladom</a> · <a href="https://www.youtube.com/watch?v=omZgdbYBJ4c">v angličtine</a></p></noscript>
     <p class="pomoc">Ak niečo nefunguje, napíšte na <a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a></p>
+  </div>
+</section>
+<section class="sekcia slab" id="slabikar" aria-labelledby="n-slab">
+  <div class="obal obal--uzky">
+    <p class="stitok">Šlabikár</p>
+    <h2 id="n-slab">Šesť kapitol z&nbsp;večera s&nbsp;Gaborom</h2>
+    <p class="uvodny">Záznam trvá skoro hodinu a&nbsp;pol. Šlabikár ho delí na šesť tém. Pri každej nájdete krátke úseky videa, Gaborove hlavné myšlienky a&nbsp;otázky, s&nbsp;ktorými sa dá ďalej pracovať sám aj s&nbsp;niekým blízkym.</p>
+    <div class="slab-start" data-rast>
+      <p class="slab-start__h">Začnite tam, kde ste vy</p>
+      <ul class="temy temy--jemne slab-volby"><li><button type="button" data-kap="4">Mám ADHD</button></li><li><button type="button" data-kap="3">Som rodič</button></li><li><button type="button" data-kap="5">Som partner alebo blízky</button></li><li><button type="button" data-kap="1">Zisťujem, či sa ma to týka</button></li></ul>
+    </div>
+    <p class="slab-stav" hidden>Prejdené kapitoly: <b data-hotovych>0</b> zo 6</p>
+    <details class="rozbal slab-kap" id="kapitola-1" data-kap="1">
+      <summary><span class="slab-c" aria-hidden="true">1</span><span class="slab-sum"><span class="slab-meta">Kapitola 1 · asi 15 minút videa<span class="slab-je" hidden> · Prejdené</span></span><h3>Iný pohľad na ADHD</h3><span class="slab-o">Prečo sa Gabor nepýta, čo je s&nbsp;nami zle, ale čo sa nám stalo.</span></span></summary>
+      <div class="slab-telo">
+        <div class="slab-dva">
+          <div>
+            <p class="stitok">Čo si pozrieť</p>
+            <p class="slab-mala">Klik pustí video od tohto miesta.</p>
+            <ol class="kap-zoznam klipy"><li><button type="button" data-t="219"><span class="kap-cas">3:39</span><span class="kap-nazov">Tri pohľady na správanie detí a záhradník<span class="klip-dlzka">1:36</span></span></button></li><li><button type="button" data-t="365"><span class="kap-cas">6:05</span><span class="kap-nazov">Diagnóza opisuje, ale nevysvetľuje<span class="klip-dlzka">1:07</span></span></button></li><li><button type="button" data-t="1440"><span class="kap-cas">24:00</span><span class="kap-nazov">Odpojenie ako spôsob, ako zvládnuť stres<span class="klip-dlzka">1:48</span></span></button></li><li><button type="button" data-t="1605"><span class="kap-cas">26:45</span><span class="kap-nazov">Citlivosť: dar aj zranenie<span class="klip-dlzka">3:10</span></span></button></li><li><button type="button" data-t="2642"><span class="kap-cas">44:02</span><span class="kap-nazov">ADHD a kreativita<span class="klip-dlzka">3:02</span></span></button></li><li><button type="button" data-t="4232"><span class="kap-cas">1:10:32</span><span class="kap-nazov">Ako sa ADHD prejavuje<span class="klip-dlzka">4:27</span></span></button></li></ol>
+          </div>
+          <div>
+            <p class="stitok">Čo Gabor hovorí</p>
+            <ul class="zoznam slab-mysl"><li>Na správanie detí sa dá pozerať ako na problém, ktorý treba opraviť, ako na chorobu, ktorú treba liečiť, alebo ako na vývin. Gabor sa pýta ako záhradník: čo rastline chýba, aby sa jej darilo?</li><li>Diagnóza opíše, čo sa deje, ale nevysvetlí prečo. „Nikdy si nemýľte opis s&nbsp;vysvetlením.“</li><li>Keď sa stresu nedá uniknúť ani ho zmeniť, organizmus sa odpojí, aby sa chránil. Vypínanie je spôsob, ako to zvládnuť.</li><li>Citlivosť je dar aj zranenie. Citliví ľudia cítia viac bolesti a&nbsp;zároveň bývajú intuitívnejší a&nbsp;tvorivejší.</li><li>Tvorivosť patrí k&nbsp;citlivosti. Keď sa človek naučí lepšie sústrediť, o&nbsp;tvorivosť neprichádza.</li></ul>
+            
+          </div>
+        </div>
+        <div class="slab-tri">
+          <div class="karta karta--salvia"><p class="stitok">Otázka pre seba</p><p class="slab-otazka">Kedy sa ja „vypínam“? Pred čím sa tým možno chránim?</p></div>
+          <div class="karta karta--broskyna"><p class="stitok">Ak chcete, skúste</p><p>Všimnite si tento týždeň jednu chvíľu, keď sa odpojíte. Bez súdenia si zapíšte, čo sa dialo tesne pred ňou.</p></div>
+          <div class="karta"><p class="stitok">Na rozhovor s&nbsp;blízkym</p><p class="slab-otazka">V&nbsp;čom je moja citlivosť darom a&nbsp;kedy ma bolí?</p></div>
+        </div>
+        
+        <button class="tl tl--druhe tl--male slab-hotovo" type="button" data-kap="1" data-a="Mám prejdené" data-b="Prejdené ✓" hidden>Mám prejdené</button>
+      </div>
+    </details>
+    <details class="rozbal slab-kap" id="kapitola-2" data-kap="2">
+      <summary><span class="slab-c" aria-hidden="true">2</span><span class="slab-sum"><span class="slab-meta">Kapitola 2 · asi 19 minút videa<span class="slab-je" hidden> · Prejdené</span></span><h3>Odkiaľ sa ADHD berie</h3><span class="slab-o">Gény, mozog, vzťahy a&nbsp;prostredie, v&nbsp;ktorom rastieme.</span></span></summary>
+      <div class="slab-telo">
+        <div class="slab-dva">
+          <div>
+            <p class="stitok">Čo si pozrieť</p>
+            <p class="slab-mala">Klik pustí video od tohto miesta.</p>
+            <ol class="kap-zoznam klipy"><li><button type="button" data-t="315"><span class="kap-cas">5:15</span><span class="kap-nazov">Čo Gabor o genetike a traume naozaj tvrdí<span class="klip-dlzka">0:50</span></span></button></li><li><button type="button" data-t="593"><span class="kap-cas">9:53</span><span class="kap-nazov">Predispozícia nie je predurčenie<span class="klip-dlzka">4:40</span></span></button></li><li><button type="button" data-t="873"><span class="kap-cas">14:33</span><span class="kap-nazov">Ako sa vyvíja mozog: gény a skúsenosti<span class="klip-dlzka">6:55</span></span></button></li><li><button type="button" data-t="1288"><span class="kap-cas">21:28</span><span class="kap-nazov">Vzťah ako najdôležitejšie prostredie<span class="klip-dlzka">2:32</span></span></button></li><li><button type="button" data-t="1548"><span class="kap-cas">25:48</span><span class="kap-nazov">Prečo diagnóz pribúda<span class="klip-dlzka">0:57</span></span></button></li><li><button type="button" data-t="1795"><span class="kap-cas">29:55</span><span class="kap-nazov">Mozog sa dokáže meniť<span class="klip-dlzka">3:05</span></span></button></li></ol>
+          </div>
+          <div>
+            <p class="stitok">Čo Gabor hovorí</p>
+            <ul class="zoznam slab-mysl"><li>Gény môžu k&nbsp;ADHD prispievať, no podľa Gabora ho neurčujú. „Predispozícia nie je predurčenie.“</li><li>So svojimi génmi nič neurobíme. S&nbsp;prostredím áno, preto mu Gabor venuje pozornosť.</li><li>Mozog sa vyvíja od tehotenstva do dospelosti v&nbsp;súhre génov a&nbsp;skúseností. Najsilnejší vplyv má citový vzťah s&nbsp;blízkymi dospelými.</li><li>Stres v&nbsp;tehotenstve ovplyvňuje vývin dieťaťa. Gabor zdôrazňuje, že tým nikoho neobviňuje. Chce, aby tehotné ženy dostali viac podpory.</li><li>Mozog sa dokáže meniť aj neskôr. Citlivé deti reagujú citlivo aj na dobré podmienky.</li></ul>
+            <p class="slab-pozn">Toto je Gaborov pohľad. Časť odborníkov kladie na genetiku väčší dôraz.</p>
+          </div>
+        </div>
+        <div class="slab-tri">
+          <div class="karta karta--salvia"><p class="stitok">Otázka pre seba</p><p class="slab-otazka">Čo v&nbsp;mojom prostredí mi pomáha sústrediť sa a&nbsp;čo ma rozhadzuje?</p></div>
+          <div class="karta karta--broskyna"><p class="stitok">Ak chcete, skúste</p><p>Všímajte si počas týždňa, kde sa cítite najpokojnejšie. Čo také tam je?</p></div>
+          <div class="karta"><p class="stitok">Na rozhovor s&nbsp;blízkym</p><p class="slab-otazka">Aké bolo prostredie, v&nbsp;ktorom sme vyrastali? Čo z&nbsp;neho chceme odovzdať ďalej a&nbsp;čo nie?</p></div>
+        </div>
+        
+        <button class="tl tl--druhe tl--male slab-hotovo" type="button" data-kap="2" data-a="Mám prejdené" data-b="Prejdené ✓" hidden>Mám prejdené</button>
+      </div>
+    </details>
+    <details class="rozbal slab-kap" id="kapitola-3" data-kap="3">
+      <summary><span class="slab-c" aria-hidden="true">3</span><span class="slab-sum"><span class="slab-meta">Kapitola 3 · asi 18 minút videa<span class="slab-je" hidden> · Prejdené</span></span><h3>Deti a rodičia</h3><span class="slab-o">Ako dieťaťu pomôcť cez vzťah, nie cez tlak.</span></span></summary>
+      <div class="slab-telo">
+        <div class="slab-dva">
+          <div>
+            <p class="stitok">Čo si pozrieť</p>
+            <p class="slab-mala">Klik pustí video od tohto miesta.</p>
+            <ol class="kap-zoznam klipy"><li><button type="button" data-t="1980"><span class="kap-cas">33:00</span><span class="kap-nazov">Stres rodičov a naladenie na dieťa<span class="klip-dlzka">3:55</span></span></button></li><li><button type="button" data-t="2397"><span class="kap-cas">39:57</span><span class="kap-nazov">Ako posilniť sebaistotu dieťaťa<span class="klip-dlzka">4:05</span></span></button></li><li><button type="button" data-t="4073"><span class="kap-cas">1:07:53</span><span class="kap-nazov">Vyčerpaný nervový systém dospievajúcich<span class="klip-dlzka">2:39</span></span></button></li><li><button type="button" data-t="4499"><span class="kap-cas">1:14:59</span><span class="kap-nazov">Keď sa dieťa v puberte zmení<span class="klip-dlzka">2:48</span></span></button></li><li><button type="button" data-t="4755"><span class="kap-cas">1:19:15</span><span class="kap-nazov">Ako pomôcť dieťaťu rozpoznať, že mu niekto ubližuje<span class="klip-dlzka">2:02</span></span></button></li><li><button type="button" data-t="4877"><span class="kap-cas">1:21:17</span><span class="kap-nazov">Impulzívne reakcie u detí<span class="klip-dlzka">2:23</span></span></button></li></ol>
+          </div>
+          <div>
+            <p class="stitok">Čo Gabor hovorí</p>
+            <ul class="zoznam slab-mysl"><li>Rodičia svoje deti ľúbia a&nbsp;robia, čo môžu. Keď sú však sami vystresovaní, ťažšie sa na dieťa naladia. Gabor tým rodičov neobviňuje, chce im dať nástroj.</li><li>Pochvaly typu „si úžasný“ nefungujú. Pomáha tešiť sa z&nbsp;dieťaťa, tráviť s&nbsp;ním čas a&nbsp;naozaj počúvať, čo cíti.</li><li>Čím viac sa dieťa cíti spojené s&nbsp;rodičom a&nbsp;v&nbsp;bezpečí, tým menej ho zraní, čo o&nbsp;ňom hovorí okolie.</li><li>Jediná skutočná moc rodiča je, že sa s&nbsp;ním dieťa chce spájať. Bez vzťahu nemá rada kam dopadnúť.</li><li>Brzdiť impulzy sa dieťa nenaučí z&nbsp;rád. Táto schopnosť rastie v&nbsp;bezpečnom a&nbsp;pokojnom prostredí, začína sa pri pokoji rodiča.</li></ul>
+            
+          </div>
+        </div>
+        <div class="slab-tri">
+          <div class="karta karta--salvia"><p class="stitok">Otázka pre seba</p><p class="slab-otazka">Kedy moje dieťa naposledy cítilo, že sa z&nbsp;neho naozaj teším?</p></div>
+          <div class="karta karta--broskyna"><p class="stitok">Ak chcete, skúste</p><p>Doprajte si tento týždeň s&nbsp;dieťaťom aspoň jednu chvíľu bez rád a&nbsp;opráv. Len spolu.</p></div>
+          <div class="karta"><p class="stitok">Na rozhovor s&nbsp;blízkym</p><p class="slab-otazka">Čo nás ako rodičov najviac stresuje a&nbsp;kto by nám mohol pomôcť?</p></div>
+        </div>
+        
+        <button class="tl tl--druhe tl--male slab-hotovo" type="button" data-kap="3" data-a="Mám prejdené" data-b="Prejdené ✓" hidden>Mám prejdené</button>
+      </div>
+    </details>
+    <details class="rozbal slab-kap" id="kapitola-4" data-kap="4">
+      <summary><span class="slab-c" aria-hidden="true">4</span><span class="slab-sum"><span class="slab-meta">Kapitola 4 · asi 16 minút videa<span class="slab-je" hidden> · Prejdené</span></span><h3>Ja sám so sebou</h3><span class="slab-o">Pre dospelých s&nbsp;ADHD: ako byť sám sebe dobrým rodičom.</span></span></summary>
+      <div class="slab-telo">
+        <div class="slab-dva">
+          <div>
+            <p class="stitok">Čo si pozrieť</p>
+            <p class="slab-mala">Klik pustí video od tohto miesta.</p>
+            <ol class="kap-zoznam klipy"><li><button type="button" data-t="432"><span class="kap-cas">7:12</span><span class="kap-nazov">Gaborov vlastný príbeh s ADHD<span class="klip-dlzka">2:41</span></span></button></li><li><button type="button" data-t="2215"><span class="kap-cas">36:55</span><span class="kap-nazov">Ako dokončiť jednu vec, keď vidím päť ďalších<span class="klip-dlzka">3:02</span></span></button></li><li><button type="button" data-t="3244"><span class="kap-cas">54:04</span><span class="kap-nazov">Návyky, ktoré mi škodia<span class="klip-dlzka">3:24</span></span></button></li><li><button type="button" data-t="3448"><span class="kap-cas">57:28</span><span class="kap-nazov">Strach, že sklamem druhých<span class="klip-dlzka">3:22</span></span></button></li><li><button type="button" data-t="3650"><span class="kap-cas">1:00:50</span><span class="kap-nazov">ADHD a závislosti<span class="klip-dlzka">3:23</span></span></button></li></ol>
+          </div>
+          <div>
+            <p class="stitok">Čo Gabor hovorí</p>
+            <ul class="zoznam slab-mysl"><li>Diagnóza pomohla Gaborovi porozumieť vlastnej mysli. Až potom dokázal napísať svoju prvú knihu.</li><li>Dospelý sa učí byť sám sebe rodičom. Namiesto otázky, ako dokončiť úlohu, sa Gabor pýta na celý život: spánok, obrazovky, prírodu, jedlo, pohyb, stres a&nbsp;to, s&nbsp;kým o&nbsp;ňom hovoríte.</li><li>Pri návyku, ktorý škodí, sa najprv opýtajte, čo vám dáva. Až potom sa dá hľadať iná cesta k&nbsp;tej istej potrebe. So súcitom, bez súdenia.</li><li>Strach, že sklamem druhých, je viera z&nbsp;detstva, keď prijatie záviselo od toho, či sme ostatných uspokojili. Dospelý si môže vybrať, či chce žiť vo vlastnej koži, alebo v&nbsp;hlavách iných.</li><li>Závislosti často súvisia s&nbsp;hľadaním dopamínu, teda pocitu, že som živý a&nbsp;sústredený.</li></ul>
+            
+          </div>
+        </div>
+        <div class="slab-tri">
+          <div class="karta karta--salvia"><p class="stitok">Otázka pre seba</p><p class="slab-otazka">Čo mi dáva návyk, ktorý by som rád zmenil?</p></div>
+          <div class="karta karta--broskyna"><p class="stitok">Ak chcete, skúste</p><p>Vyberte si na týždeň jednu vec: spánok, obrazovku, prírodu alebo pohyb. Urobte pre ňu jeden malý krok.</p></div>
+          <div class="karta"><p class="stitok">Na rozhovor s&nbsp;blízkym</p><p class="slab-otazka">Kedy som sa ako dieťa cítil prijatý len preto, že som bol?</p></div>
+        </div>
+        
+        <button class="tl tl--druhe tl--male slab-hotovo" type="button" data-kap="4" data-a="Mám prejdené" data-b="Prejdené ✓" hidden>Mám prejdené</button>
+      </div>
+    </details>
+    <details class="rozbal slab-kap" id="kapitola-5" data-kap="5">
+      <summary><span class="slab-c" aria-hidden="true">5</span><span class="slab-sum"><span class="slab-meta">Kapitola 5 · asi 11 minút videa<span class="slab-je" hidden> · Prejdené</span></span><h3>Vzťahy a podpora</h3><span class="slab-o">Partneri, matky a&nbsp;to, prečo na to nemáme byť sami.</span></span></summary>
+      <div class="slab-telo">
+        <div class="slab-dva">
+          <div>
+            <p class="stitok">Čo si pozrieť</p>
+            <p class="slab-mala">Klik pustí video od tohto miesta.</p>
+            <ol class="kap-zoznam klipy"><li><button type="button" data-t="2824"><span class="kap-cas">47:04</span><span class="kap-nazov">Život s partnerom s ADHD<span class="klip-dlzka">3:29</span></span></button></li><li><button type="button" data-t="3033"><span class="kap-cas">50:33</span><span class="kap-nazov">ADHD a materstvo<span class="klip-dlzka">3:31</span></span></button></li><li><button type="button" data-t="3853"><span class="kap-cas">1:04:13</span><span class="kap-nazov">Ženy a muži, cesty liečby<span class="klip-dlzka">3:40</span></span></button></li></ol>
+          </div>
+          <div>
+            <p class="stitok">Čo Gabor hovorí</p>
+            <ul class="zoznam slab-mysl"><li>Vo vzťahu s&nbsp;človekom s&nbsp;ADHD sa partner často stane jeho rodičom. Vzťahu to škodí a&nbsp;partner pri tom vyhorí. Zodpovednosť za vlastné uzdravenie nesie ten, kto ADHD má.</li><li>Matky dnes často zostávajú samy, nevyspaté a&nbsp;bez podpory. Ľudia celé tisícročia žili v&nbsp;menších spoločenstvách, kde matky podporovali iné matky a&nbsp;o&nbsp;deti sa starali aj tety, strýkovia a&nbsp;súrodenci.</li><li>„Nie je to vaša chyba. Vaše deti nie sú zo skla.“ Pomoc treba žiadať: od partnera, rodiny aj priateľov.</li><li>Chlapci dávajú ťažkosti najavo skôr navonok. Dievčatá sa častejšie vypnú a&nbsp;ostanú nepovšimnuté.</li></ul>
+            
+          </div>
+        </div>
+        <div class="slab-tri">
+          <div class="karta karta--salvia"><p class="stitok">Otázka pre seba</p><p class="slab-otazka">Kde vo vzťahu preberám zodpovednosť, ktorá nie je moja?</p></div>
+          <div class="karta karta--broskyna"><p class="stitok">Ak chcete, skúste</p><p>Požiadajte tento týždeň o&nbsp;pomoc jedného človeka, s&nbsp;ktorým ste sa o&nbsp;tom doteraz nerozprávali.</p></div>
+          <div class="karta"><p class="stitok">Na rozhovor s&nbsp;blízkym</p><p class="slab-otazka">Na koho sa môžeme obrátiť, keď je toho na nás priveľa?</p></div>
+        </div>
+        <p class="slab-kompas">Aj preto v&nbsp;Kompase Regenerácie budujeme <a class="odkaz" href="/komunita/">komunitu</a>, v&nbsp;ktorej ľudia nemusia byť na všetko sami.</p>
+        <button class="tl tl--druhe tl--male slab-hotovo" type="button" data-kap="5" data-a="Mám prejdené" data-b="Prejdené ✓" hidden>Mám prejdené</button>
+      </div>
+    </details>
+    <details class="rozbal slab-kap" id="kapitola-6" data-kap="6">
+      <summary><span class="slab-c" aria-hidden="true">6</span><span class="slab-sum"><span class="slab-meta">Kapitola 6 · asi 4 minút videa<span class="slab-je" hidden> · Prejdené</span></span><h3>Lieky a pomoc</h3><span class="slab-o">Kedy zvážiť lieky, ako ich vysadiť a&nbsp;kde hľadať ďalšiu pomoc.</span></span></summary>
+      <div class="slab-telo">
+        <div class="slab-dva">
+          <div>
+            <p class="stitok">Čo si pozrieť</p>
+            <p class="slab-mala">Klik pustí video od tohto miesta.</p>
+            <ol class="kap-zoznam klipy"><li><button type="button" data-t="5020"><span class="kap-cas">1:23:40</span><span class="kap-nazov">Kedy zvážiť lieky<span class="klip-dlzka">1:49</span></span></button></li><li><button type="button" data-t="5129"><span class="kap-cas">1:25:29</span><span class="kap-nazov">Ako prestať brať lieky<span class="klip-dlzka">0:57</span></span></button></li><li><button type="button" data-t="4667"><span class="kap-cas">1:17:47</span><span class="kap-nazov">EMDR a hraničná porucha osobnosti<span class="klip-dlzka">1:28</span></span></button></li></ol>
+          </div>
+          <div>
+            <p class="stitok">Čo Gabor hovorí</p>
+            <ul class="zoznam slab-mysl"><li>Gabor nie je proti liekom. Keď písal svoju prvú knihu, sám ich bral a&nbsp;pomohli mu.</li><li>Ak robíte, čo sa dá, pre spánok, pohyb, výživu aj emócie, máte terapiu a&nbsp;stále to nestačí, lieky sa podľa neho oplatí vyskúšať.</li><li>Ak lieky pomáhajú a&nbsp;nerobia problémy, netreba na seba tlačiť, aby ste ich prestali brať. Vysadzujú sa postupne.</li><li>Dieťa by do liekov nemalo byť nútené. Dá sa s&nbsp;ním o&nbsp;nich otvorene porozprávať.</li></ul>
+            <p class="slab-pozn">O&nbsp;liekoch sa vždy rozhodujte so svojím lekárom. Gabor hovorí o&nbsp;vlastnej skúsenosti a&nbsp;svojom pohľade.</p>
+          </div>
+        </div>
+        <div class="slab-tri">
+          <div class="karta karta--salvia"><p class="stitok">Otázka pre seba</p><p class="slab-otazka">Čo všetko už pre seba robím a&nbsp;čo mi ešte chýba?</p></div>
+          <div class="karta karta--broskyna"><p class="stitok">Ak chcete, skúste</p><p>Spíšte si otázky, s&nbsp;ktorými chcete ísť za lekárom alebo terapeutom.</p></div>
+          <div class="karta"><p class="stitok">Na rozhovor s&nbsp;blízkym</p><p class="slab-otazka">S&nbsp;kým by som sa o&nbsp;tomto rozhodnutí chcel poradiť?</p></div>
+        </div>
+        
+        <button class="tl tl--druhe tl--male slab-hotovo" type="button" data-kap="6" data-a="Mám prejdené" data-b="Prejdené ✓" hidden>Mám prejdené</button>
+      </div>
+    </details>
+    <div class="karta karta--salvia slab-knihy" data-rast>
+      <h3>Knihy, ktoré Gabor na večere spomenul</h3>
+      <ul class="zoznam"><li><i>Scattered Minds</i>, jeho prvá kniha, o&nbsp;ADHD</li><li><i>In the Realm of Hungry Ghosts</i>, o&nbsp;závislostiach</li><li><i>The Myth of Normal</i>, o&nbsp;tom, odkiaľ pochádzajú psychické ťažkosti</li><li><i>Hold On to Your Kids</i>, s&nbsp;Gordonom Neufeldom, o&nbsp;vzťahu rodičov a&nbsp;dospievajúcich</li><li><i>Brainstorm</i> od Daniela J. Siegela, o&nbsp;mozgu dospievajúcich</li></ul>
+      <p class="slab-mala">Názvy uvádzame v&nbsp;origináli.</p>
+    </div>
+    <details class="rozbal slab-cely">
+      <summary><h3>Celý záznam po minútach</h3></summary>
+      <ol class="kap-zoznam"><li><button type="button" data-t="0"><span class="kap-cas">0:00</span><span class="kap-nazov">Úvod</span></button></li><li><button type="button" data-t="98"><span class="kap-cas">1:38</span><span class="kap-nazov">Prečo Gabor hovorí o ADHD práve teraz</span></button></li><li><button type="button" data-t="219"><span class="kap-cas">3:39</span><span class="kap-nazov">Tri pohľady na správanie detí a záhradník</span></button></li><li><button type="button" data-t="315"><span class="kap-cas">5:15</span><span class="kap-nazov">Čo Gabor o genetike a traume naozaj tvrdí</span></button></li><li><button type="button" data-t="365"><span class="kap-cas">6:05</span><span class="kap-nazov">Diagnóza opisuje, ale nevysvetľuje</span></button></li><li><button type="button" data-t="432"><span class="kap-cas">7:12</span><span class="kap-nazov">Gaborov vlastný príbeh s ADHD</span></button></li><li><button type="button" data-t="593"><span class="kap-cas">9:53</span><span class="kap-nazov">Predispozícia nie je predurčenie</span></button></li><li><button type="button" data-t="873"><span class="kap-cas">14:33</span><span class="kap-nazov">Ako sa vyvíja mozog: gény a skúsenosti</span></button></li><li><button type="button" data-t="1288"><span class="kap-cas">21:28</span><span class="kap-nazov">Vzťah ako najdôležitejšie prostredie</span></button></li><li><button type="button" data-t="1440"><span class="kap-cas">24:00</span><span class="kap-nazov">Odpojenie ako spôsob, ako zvládnuť stres</span></button></li><li><button type="button" data-t="1548"><span class="kap-cas">25:48</span><span class="kap-nazov">Prečo diagnóz pribúda</span></button></li><li><button type="button" data-t="1605"><span class="kap-cas">26:45</span><span class="kap-nazov">Citlivosť: dar aj zranenie</span></button></li><li><button type="button" data-t="1795"><span class="kap-cas">29:55</span><span class="kap-nazov">Mozog sa dokáže meniť</span></button></li><li><button type="button" data-t="1980"><span class="kap-cas">33:00</span><span class="kap-nazov">Stres rodičov a naladenie na dieťa</span></button></li></ol><h4 class="kap-pod">Otázky z&nbsp;publika</h4><ol class="kap-zoznam"><li><button type="button" data-t="2215"><span class="kap-cas">36:55</span><span class="kap-nazov">Ako dokončiť jednu vec, keď vidím päť ďalších</span></button></li><li><button type="button" data-t="2397"><span class="kap-cas">39:57</span><span class="kap-nazov">Ako posilniť sebaistotu dieťaťa</span></button></li><li><button type="button" data-t="2642"><span class="kap-cas">44:02</span><span class="kap-nazov">ADHD a kreativita</span></button></li><li><button type="button" data-t="2824"><span class="kap-cas">47:04</span><span class="kap-nazov">Život s partnerom s ADHD</span></button></li><li><button type="button" data-t="3033"><span class="kap-cas">50:33</span><span class="kap-nazov">ADHD a materstvo</span></button></li><li><button type="button" data-t="3244"><span class="kap-cas">54:04</span><span class="kap-nazov">Návyky, ktoré mi škodia</span></button></li><li><button type="button" data-t="3448"><span class="kap-cas">57:28</span><span class="kap-nazov">Strach, že sklamem druhých</span></button></li><li><button type="button" data-t="3650"><span class="kap-cas">1:00:50</span><span class="kap-nazov">ADHD a závislosti</span></button></li><li><button type="button" data-t="3853"><span class="kap-cas">1:04:13</span><span class="kap-nazov">Ženy a muži, cesty liečby</span></button></li><li><button type="button" data-t="4073"><span class="kap-cas">1:07:53</span><span class="kap-nazov">Vyčerpaný nervový systém dospievajúcich</span></button></li><li><button type="button" data-t="4232"><span class="kap-cas">1:10:32</span><span class="kap-nazov">Ako sa ADHD prejavuje<span class="kap-pozn kap-pozn--sk">Asi minútu tu nie je počuť tlmočenie.</span></span></button></li><li><button type="button" data-t="4499"><span class="kap-cas">1:14:59</span><span class="kap-nazov">Keď sa dieťa v puberte zmení</span></button></li><li><button type="button" data-t="4667"><span class="kap-cas">1:17:47</span><span class="kap-nazov">EMDR a hraničná porucha osobnosti</span></button></li><li><button type="button" data-t="4755"><span class="kap-cas">1:19:15</span><span class="kap-nazov">Ako pomôcť dieťaťu rozpoznať, že mu niekto ubližuje</span></button></li><li><button type="button" data-t="4877"><span class="kap-cas">1:21:17</span><span class="kap-nazov">Impulzívne reakcie u detí</span></button></li><li><button type="button" data-t="5020"><span class="kap-cas">1:23:40</span><span class="kap-nazov">Kedy zvážiť lieky</span></button></li><li><button type="button" data-t="5129"><span class="kap-cas">1:25:29</span><span class="kap-nazov">Ako prestať brať lieky<span class="kap-pozn">O&nbsp;liekoch sa vždy rozhodujte so svojím lekárom. Gabor tu hovorí o&nbsp;vlastnej skúsenosti.</span></span></button></li><li><button type="button" data-t="5186"><span class="kap-cas">1:26:26</span><span class="kap-nazov">Záver a poďakovanie</span></button></li></ol>
+    </details>
+  </div>
+</section>
+<section class="sekcia dalej" aria-label="Podporte túto prácu">
+  <div class="obal obal--uzky">
+    <div class="karta karta--salvia" data-rast><p class="slab-otazka">V&nbsp;januári pripravujeme spoločné pozeranie záznamu a&nbsp;Kruhy. Pozvánku vám pošleme e-mailom.</p></div>
+    <div class="karta" data-rast>
+      <h3>Podporte túto prácu</h3>
+      <p>Večer bol zadarmo a&nbsp;záznam aj šlabikár ostávajú zadarmo pre všetkých. Ak vám niečo dali a&nbsp;môžete, podporte nás darom. Pomôžete Kompasu Regenerácie v&nbsp;ďalšej práci.</p>
+      <div class="sumy"><a class="tl tl--druhe" href="https://donate.stripe.com/4gMdRa9Qt4dH59dcIT6kg05">20 €</a><a class="tl tl--druhe" href="https://donate.stripe.com/6oU3cwgeRaC559d6kv6kg04">10 €</a><a class="tl tl--druhe" href="https://donate.stripe.com/3cIbJ2bYB11v6dh9wH6kg03">5 €</a><a class="tl tl--druhe" href="https://donate.stripe.com/14AeVe2o1h0tbxB5gr6kg02">Iná suma</a></div>
+      <p class="drobne">Platby bezpečne spracúva Stripe. Dary prijíma občianske združenie Kruh Zeme, ktoré stojí za Kompasom Regenerácie.</p>
+    </div>
+    <div class="karta karta--broskyna" data-rast>
+      <h3>Ak je vám ťažko</h3>
+      <ul class="krizove-linky"><li>Slovensko: Linka dôvery Nezábudka <a href="tel:0800800566">0800&nbsp;800&nbsp;566</a> (nonstop), Krízová linka pomoci IPčko <a href="tel:0800500333">0800&nbsp;500&nbsp;333</a> (nonstop, aj chat na <a href="https://ipcko.sk">ipcko.sk</a>)</li><li>Česko: Linka první psychické pomoci <a href="tel:116123">116&nbsp;123</a> (nonstop)</li><li>V&nbsp;ohrození života volajte <a href="tel:112">112</a>.</li></ul>
+    </div>
   </div>
 </section>
 <section class="sekcia tma svetla" data-tma data-ticho aria-labelledby="n-svetla">
   <div class="obal obal--uzky svetla__text">
     <h2 id="n-svetla">Nie ste v&nbsp;tom sami</h2>
-    <p class="uvodny">Každé svetielko je jeden človek, ktorý sa prihlásil na dnešný večer. Zo Slovenska aj z&nbsp;Česka.</p>
-    <p class="svetla__pocet" aria-live="polite" hidden>Dnes večer nás je <b data-pocet>0</b>.</p>
+    <p class="uvodny">Každé svetielko je jeden človek, ktorý sa prihlásil na večer s&nbsp;Gaborom. Zo Slovenska aj z&nbsp;Česka.</p>
+    <p class="svetla__pocet" aria-live="polite" hidden>Prihlásilo sa nás <b data-pocet>0</b>.</p>
     <p class="svetla__cakame">Svetielka sa načítavajú.</p>
   </div>
   <div class="svetla__siet" data-zdroj="/gabor-qa/registracie.json" aria-hidden="true"><canvas></canvas></div>
@@ -136,18 +365,19 @@
       moj.className = 'tl tl--hlavne'; iny.className = 'tl tl--druhe';
       moj.parentNode.insertBefore(moj, moj.parentNode.firstElementChild);
       document.getElementById('volby').hidden = false;
-      document.getElementById('h').textContent = "Vyberte si, ako chcete sledovať.";
-      document.getElementById('p').innerHTML = "Začíname vo štvrtok 17. decembra o&nbsp;18:00. Gabor bude hovoriť po anglicky.";
+      document.getElementById('h').textContent = "Záznam večera s&nbsp;Gaborom";
+      document.getElementById('p').innerHTML = "Vyberte si, ako chcete pozerať.";
       document.querySelector('.nazivo .stitok').textContent = "Gabor Maté: Porozumieť ADHD";
       if(n == 2) hotovo = true;
     });
   }
   var linky = {}, hra = '';
   function id(y){ var m = /(?:[?&]v=|youtu\.be\/|\/live\/|\/embed\/)([\w-]{11})/.exec(y||''); return m ? m[1] : ''; }
-  function pust(k){
-    if(!linky[k] || hra === k) return;
+  function pust(k, t){
+    if(!linky[k] || (hra === k && t === undefined)) return;
     hra = k;
-    document.getElementById('yt').src = 'https://www.youtube-nocookie.com/embed/' + id(linky[k]) + '?playsinline=1&rel=0&autoplay=1';
+    document.getElementById('yt').src = 'https://www.youtube-nocookie.com/embed/' + id(linky[k]) + '?playsinline=1&rel=0' + (t === undefined ? '' : '&autoplay=1&start=' + t);
+    [].forEach.call(document.querySelectorAll('.kap-pozn--sk'), function(x){ x.hidden = k !== 'sk'; });
     document.getElementById('yt-link').href = linky[k];
     [].forEach.call(document.querySelectorAll('#prep button'), function(b){ b.setAttribute('aria-pressed', b.dataset.k === k); });
   }
@@ -161,13 +391,44 @@
       document.querySelector('.nazivo-plagat').hidden = true;
       document.getElementById('uvod').hidden = true;
       document.getElementById('zv').hidden = false;
-      document.getElementById('otazky').hidden = false;
-      if(!window.oqStart){ var s = document.createElement('script'); s.src = '/assets/otazky.js?v=4'; document.body.appendChild(s); window.oqStart = 1; }
       pust(ma);
     }
     if(linky.sk && linky.en) hotovo = true;
     return true;
   }
+  /* Šlabikár: úseky videa, kde začať, prejdené kapitoly (pamätá si to len tento prehliadač) */
+  [].forEach.call(document.querySelectorAll('button[data-t]'), function(b){ b.onclick = function(){
+    if(!hra) return;
+    [].forEach.call(document.querySelectorAll('button[data-t]'), function(x){ x.removeAttribute('aria-current'); });
+    b.setAttribute('aria-current', 'true');
+    pust(hra, Math.max(0, +b.dataset.t - (hra === 'en' ? 5 : 0)));
+    document.getElementById('zv').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  }; });
+  [].forEach.call(document.querySelectorAll('.slab-volby button'), function(b){ b.onclick = function(){
+    [].forEach.call(document.querySelectorAll('.slab-volby li'), function(x){ x.classList.remove('je'); });
+    b.parentNode.classList.add('je');
+    var d = document.getElementById('kapitola-' + b.dataset.kap);
+    d.open = true;
+    d.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  }; });
+  var KLUC = 'kompas-slabikar-gabor', hot = {};
+  try{ hot = JSON.parse(localStorage.getItem(KLUC) || '{}') || {}; }catch(e){}
+  function stav(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll('.slab-hotovo'), function(b){
+      var je = !!hot[b.dataset.kap], d = document.getElementById('kapitola-' + b.dataset.kap);
+      b.hidden = false; b.setAttribute('aria-pressed', je); b.textContent = je ? b.dataset.b : b.dataset.a;
+      d.classList.toggle('prejdena', je); d.querySelector('.slab-je').hidden = !je;
+      if(je) n++;
+    });
+    var s = document.querySelector('.slab-stav'); s.hidden = !n; s.querySelector('[data-hotovych]').textContent = n;
+  }
+  [].forEach.call(document.querySelectorAll('.slab-hotovo'), function(b){ b.onclick = function(){
+    hot[b.dataset.kap] = !hot[b.dataset.kap];
+    try{ localStorage.setItem(KLUC, JSON.stringify(hot)); }catch(e){}
+    stav();
+  }; });
+  stav();
   skus();
   setInterval(skus, 30000);
   document.addEventListener('visibilitychange', skus);
