@@ -166,7 +166,7 @@ S = '''<!DOCTYPE html>
 <main id="obsah">
 <section class="tma nazivo">
   <img class="nazivo-plagat" src="/gabor-qa/plagat-nazivo.jpg?v=1" srcset="/gabor-qa/plagat-nazivo-960.jpg?v=1 960w, /gabor-qa/plagat-nazivo.jpg?v=1 1920w" sizes="100vw" width="1920" height="1005" alt="@znacka@: Gabor Maté, 17. 12. 2026, 18:00">
-  <div class="zv" id="zv" hidden>
+  <div class="zv" id="zv" data-ticho hidden>
     <div class="zv-prepinac" id="prep">
       <button type="button" data-k="@kluc@" aria-pressed="true">@pr_kluc@</button>
       <button type="button" data-k="@iny@" aria-pressed="false">@pr_iny@</button>
