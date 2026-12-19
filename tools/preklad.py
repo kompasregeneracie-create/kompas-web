@@ -51,7 +51,8 @@ PREKLADY = [
     ('aria-label="Jazyk: slovenčina"', 'aria-label="Jazyk: čeština"', 'aria-label="Language: English"'),
     ('<a href="#co-robime">Čo robíme</a>', '<a href="#co-robime">Co děláme</a>', '<a href="#co-robime">What we do</a>', 2),
     ('<a href="#pripravujeme">Podujatia</a>', '<a href="#pripravujeme">Akce</a>', '<a href="#pripravujeme">Events</a>', 2),
-    ('<a href="#ekodedina">Ekodedina</a>', '<a href="#ekodedina">Ekovesnice</a>', '<a href="#ekodedina">Ecovillage</a>', 2),
+    ('<a href="komunita/">Ekodedina</a>', '<a href="#ekodedina">Ekovesnice</a>', '<a href="#ekodedina">Ecovillage</a>', 2),   # stránka Komunita je zatiaľ len po slovensky
+    ('<a class="tl tl--tmave" href="komunita/#zapojte-sa">', '<a class="tl tl--tmave" href="#spojme-sa" data-tema="komunita">', '<a class="tl tl--tmave" href="#spojme-sa" data-tema="komunita">'),
     ('<a href="#ludia">O nás</a>', '<a href="#ludia">O nás</a>', '<a href="#ludia">About us</a>', 2),
     ('href="#spojme-sa">Kontakt</a>', 'href="#spojme-sa">Kontakt</a>', 'href="#spojme-sa">Contact</a>', 2),
     ('data-stoj="Zastaviť pohyb" data-pusti="Pustiť pohyb" hidden>Zastaviť pohyb</button>', 'data-stoj="Zastavit pohyb" data-pusti="Pustit pohyb" hidden>Zastavit pohyb</button>', 'data-stoj="Pause motion" data-pusti="Play motion" hidden>Pause motion</button>'),
@@ -439,7 +440,7 @@ PREKLADY_GABOR = [
     ('aria-label="Hlavné menu"', 'aria-label="Hlavní menu"', 2),
     ('<a href="../#pripravujeme">Podujatia</a>', '<a href="../#pripravujeme">Akce</a>', 2),
     ('<a href="../#co-robime">Čo robíme</a>', '<a href="../#co-robime">Co děláme</a>', 2),
-    ('<a href="../#ekodedina">Ekodedina</a>', '<a href="../#ekodedina">Ekovesnice</a>', 2),
+    ('<a href="../komunita/">Ekodedina</a>', '<a href="../#ekodedina">Ekovesnice</a>', 2),
     ('<a href="../#ludia">O nás</a>', '<a href="../#ludia">O nás</a>', 2),
     ('href="../#spojme-sa">Kontakt</a>', 'href="../#spojme-sa">Kontakt</a>', 2),
     ('href="#registracia">Registrácia</a>', 'href="#registracia">Registrace</a>'),

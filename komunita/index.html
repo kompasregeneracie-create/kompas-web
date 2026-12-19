@@ -25,6 +25,11 @@
 <link rel="stylesheet" href="../assets/kompas.css?v=464cccf9">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b1449ffb-ae8c-48b8-b8af-92217741756c" data-domains="kompasregeneracie.sk,www.kompasregeneracie.sk"></script>
 <script defer src="/assets/suhlas.js?v=d74b8701"></script>
+<style>
+.prihlaska{margin-top:clamp(24px,4vw,36px);max-width:560px}
+.prihlaska h3{font-size:clamp(1.2rem,2.4vw,1.45rem);margin:0 0 6px}
+.prihlaska__uvod{margin:0 0 18px}
+</style>
 </head>
 <body class="stranka-podujatia stranka-komunity">
 <!-- OZNAM · lišta úplne hore nad hlavičkou; po podujatí celý blok odstrániť -->
@@ -276,10 +281,23 @@
         <li><span class="program__cas">3 · Stretnutie skupiny</span><span>Každý druhý štvrtok od 18:00 do 19:30. Tému si vopred prečítate.</span></li>
         <li><span class="program__cas">4 · Hodina týždenne</span><span>Toľko približne daruje projektu každý člen. Raz za dva až tri mesiace si vezmete na starosť jednu tému.</span></li>
       </ol>
-      <div class="tlacidla">
-        <a class="tl tl--hlavne" href="mailto:michal@kompasregeneracie.sk?subject=%C3%9Avodn%C3%A9%20stretnutie%20ekodediny">Prihlásiť sa na úvodné stretnutie</a>
-      </div>
     </div>
+    <form class="formular prihlaska" id="prihlaska" action="prihlaska.php" method="post" data-rast
+      data-ok="Ďakujeme, ste prihlásený/á. Čas a&nbsp;odkaz na pripojenie vám pošleme e-mailom pred stretnutím."
+      data-chyba="Prihlášku sa nepodarilo odoslať. Skúste to prosím o&nbsp;chvíľu znova alebo napíšte na michal@kompasregeneracie.sk."
+      data-email="Skontrolujte prosím e-mailovú adresu." data-caka="Odosielam…">
+      <h3>Najbližšie úvodné stretnutie: utorok 12.&nbsp;januára&nbsp;2027, online</h3>
+      <p class="prihlaska__uvod">Prihláste sa a&nbsp;odkaz na pripojenie vám pošleme e-mailom.</p>
+      <div class="pasca" aria-hidden="true"><label>Web <input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <label for="p-meno">Meno</label>
+      <input id="p-meno" name="meno" type="text" autocomplete="name" required maxlength="120">
+      <label for="p-mail">E-mail</label>
+      <input id="p-mail" name="email" type="email" autocomplete="email" required maxlength="200">
+      <label class="suhlas"><input type="checkbox" name="novinky" value="ano"> <span>Chcem dostávať aj novinky Kompasu Regenerácie o&nbsp;komunite, podujatiach a&nbsp;kurzoch.</span></label>
+      <p class="gdpr">Prihlásením potvrdzujete, že ste sa oboznámili so <a href="https://kompasregeneracie.sk/ochrana-sukromia/">zásadami ochrany osobných údajov</a>. E-mail použijeme na pozvánku na úvodné stretnutie a&nbsp;informácie o&nbsp;ekodedine, ktoré s&nbsp;ním súvisia.</p>
+      <button class="tl tl--hlavne" type="submit">Prihlásiť sa na úvodné stretnutie</button>
+      <p class="formular__sprava" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -518,5 +536,24 @@
 
 </main>
 <script src="../assets/kompas.js?v=ea8c1e7e"></script>
+<script>
+/* Prihláška na úvodné stretnutie ekodediny: odoslanie bez odchodu zo stránky */
+(function(){
+  var f = document.getElementById('prihlaska'); if(!f || !window.fetch) return;
+  var sp = f.querySelector('.formular__sprava'), q = new URLSearchParams(location.search).get('prihlaska');
+  function hotovo(){ [].forEach.call(f.querySelectorAll('label,input,.gdpr,button,.prihlaska__uvod'), function(x){ x.hidden = true; }); sp.innerHTML = f.dataset.ok; }
+  if(q === 'ok') hotovo(); else if(q) sp.innerHTML = q === 'email' ? f.dataset.email : f.dataset.chyba;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!f.meno.value.trim()){ f.meno.focus(); return; }
+    if(!f.email.checkValidity()){ sp.innerHTML = f.dataset.email; f.email.focus(); return; }
+    var b = f.querySelector('button'); b.disabled = true; sp.textContent = f.dataset.caka;
+    fetch(f.action, {method:'POST', body:new FormData(f), headers:{'Accept':'application/json'}}).then(function(r){ return r.json(); }).then(function(x){
+      if(x.ok){ hotovo(); if(window.umami) try{ umami.track('ekodedina-prihlaska'); }catch(e){} }
+      else { sp.innerHTML = x.kod === 'email' ? f.dataset.email : f.dataset.chyba; b.disabled = false; }
+    }).catch(function(){ sp.innerHTML = f.dataset.chyba; b.disabled = false; });
+  });
+})();
+</script>
 </body>
 </html>
