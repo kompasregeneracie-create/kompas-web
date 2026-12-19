@@ -117,6 +117,24 @@ S = '''<!DOCTYPE html>
 .slab-dik{background:var(--salvia-jemna);border-radius:14px;padding:12px 16px;margin:6px 0 0}
 .slab-pocet{margin:0 0 4px;color:var(--salvia-text);font-size:.92rem}
 .slab-knihy{margin-top:clamp(28px,4vw,44px)}
+.slab-kniznica{list-style:none;margin:6px 0 14px;padding:0;display:grid;gap:12px}
+.slab-kniznica li{display:flex;flex-direction:column;gap:2px;line-height:1.45}
+.slab-kniha__n{font-family:var(--pismo-nadpis);font-size:1.12rem;color:var(--les);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.slab-kniha__n::after{content:" ↗";font-size:.85em}
+.slab-kniha__n:hover{text-decoration-thickness:2px}
+.slab-kniznica span{font-size:.93rem}
+.slab-kniha-kap{margin:20px 0 0;font-size:.95rem;line-height:1.5}
+.slab-kniha-kap .stitok{display:flex;margin-bottom:4px}
+.slab-vchod{padding-bottom:clamp(20px,3vw,32px)}
+.slab-vchod .slab-preco{margin:18px 0 22px}
+.slab-pribeh--vchod{margin:0;padding:0;border:0}
+.slab-podel{margin-top:6px}
+.slab-podel>summary{list-style:none;cursor:pointer;display:inline-block;padding:10px 0;font-weight:600;color:var(--les);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.slab-podel>summary::-webkit-details-marker{display:none}
+.slab-podel>summary::before{content:"+ ";font-weight:400}
+.slab-podel[open]>summary::before{content:"– "}
+.slab-podel>summary:focus-visible{outline:2px solid var(--les);outline-offset:3px}
+.slab-podel .slab-form{margin-top:8px}
 .slab-cely>summary h3{font-size:1.15rem}
 .kap-pod{font-family:var(--pismo-nadpis);font-size:1.1rem;margin:22px 0 4px}
 .kap-zoznam{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
@@ -187,6 +205,7 @@ S = '''<!DOCTYPE html>
     <p class="pomoc">@pomoc@ <a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a></p>
   </div>
 </section>
+@celkovo@
 @slabikar@
 @dalej@
 <section class="sekcia tma svetla" data-tma data-ticho aria-labelledby="n-svetla">
@@ -305,7 +324,7 @@ S = '''<!DOCTYPE html>
     fetch(PR + 'verejne.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(v){
       if(!v) return;
       if(v.pocet > 2){ var e = document.querySelector('.slab-pocet'); e.hidden = false; e.querySelector('[data-pribehov]').textContent = v.pocet; }
-      [].forEach.call(document.querySelectorAll('.slab-kap'), function(d){
+      [].forEach.call(document.querySelectorAll('.slab-pribeh'), function(d){
         var zoz = d.querySelector('.slab-citaty'), moje = (v.pribehy || []).filter(function(x){ return String(x.kap) === d.dataset.kap; }).slice(0, 3);
         zoz.textContent = '';
         moje.forEach(function(x){ var li = document.createElement('li'); li.textContent = '„' + x.text + '“'; var m = document.createElement('small'); m.textContent = x.meno || zoz.dataset.anon; li.appendChild(m); zoz.appendChild(li); });
@@ -329,6 +348,7 @@ S = '''<!DOCTYPE html>
         dik.hidden = false; dik.innerHTML = f.dataset.dik;
         [].forEach.call(f.querySelectorAll('textarea,input,fieldset,label,.slab-mala,button'), function(x){ x.hidden = true; });
         if(window.umami) try{ umami.track('pribeh', {kap:f.dataset.kap}); }catch(e){}
+        var pd = f.closest('.slab-podel'); if(pd){ pd.querySelector('summary').hidden = true; }
       }).catch(function(){ dik.hidden = false; dik.textContent = f.dataset.chyba; b.disabled = false; });
     };
   });
@@ -390,7 +410,7 @@ for (lang, kluc), var in V.items():
     t['pr_kluc'] = t['pr_' + kluc]; t['pr_iny'] = t['pr_' + t['iny']]
     t['stitok0_js'] = json.dumps(t['stitok'], ensure_ascii=False)
     s = VZOR
-    d = dict(t, lang=lang, css=css, js=js, slabikar=slabikar.html(lang), dalej=dalej(lang), uvod_video=slabikar.T[lang]['uvod_video'], ideme_js=json.dumps(t['ideme'], ensure_ascii=False), ideme_p_js=json.dumps(t['ideme_p'], ensure_ascii=False))
+    d = dict(t, lang=lang, css=css, js=js, slabikar=slabikar.html(lang), celkovo=slabikar.celkovo(lang), dalej=dalej(lang), uvod_video=slabikar.T[lang]['uvod_video'], ideme_js=json.dumps(t['ideme'], ensure_ascii=False), ideme_p_js=json.dumps(t['ideme_p'], ensure_ascii=False))
     for k, v in d.items(): s = s.replace('@'+k+'@', v)
     os.makedirs(f"{K}/{t['cesta']}", exist_ok=True)
     open(f"{K}/{t['cesta']}/index.html", 'w', encoding='utf-8').write(s)

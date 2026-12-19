@@ -90,6 +90,24 @@
 .slab-dik{background:var(--salvia-jemna);border-radius:14px;padding:12px 16px;margin:6px 0 0}
 .slab-pocet{margin:0 0 4px;color:var(--salvia-text);font-size:.92rem}
 .slab-knihy{margin-top:clamp(28px,4vw,44px)}
+.slab-kniznica{list-style:none;margin:6px 0 14px;padding:0;display:grid;gap:12px}
+.slab-kniznica li{display:flex;flex-direction:column;gap:2px;line-height:1.45}
+.slab-kniha__n{font-family:var(--pismo-nadpis);font-size:1.12rem;color:var(--les);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.slab-kniha__n::after{content:" ↗";font-size:.85em}
+.slab-kniha__n:hover{text-decoration-thickness:2px}
+.slab-kniznica span{font-size:.93rem}
+.slab-kniha-kap{margin:20px 0 0;font-size:.95rem;line-height:1.5}
+.slab-kniha-kap .stitok{display:flex;margin-bottom:4px}
+.slab-vchod{padding-bottom:clamp(20px,3vw,32px)}
+.slab-vchod .slab-preco{margin:18px 0 22px}
+.slab-pribeh--vchod{margin:0;padding:0;border:0}
+.slab-podel{margin-top:6px}
+.slab-podel>summary{list-style:none;cursor:pointer;display:inline-block;padding:10px 0;font-weight:600;color:var(--les);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.slab-podel>summary::-webkit-details-marker{display:none}
+.slab-podel>summary::before{content:"+ ";font-weight:400}
+.slab-podel[open]>summary::before{content:"– "}
+.slab-podel>summary:focus-visible{outline:2px solid var(--les);outline-offset:3px}
+.slab-podel .slab-form{margin-top:8px}
 .slab-cely>summary h3{font-size:1.15rem}
 .kap-pod{font-family:var(--pismo-nadpis);font-size:1.1rem;margin:22px 0 4px}
 .kap-zoznam{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
@@ -160,6 +178,34 @@
     <p class="pomoc">Ak niečo nefunguje, napíšte na <a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a></p>
   </div>
 </section>
+<section class="sekcia slab-vchod" id="vase-slova" aria-labelledby="n-vase">
+  <div class="obal obal--uzky">
+    <p class="stitok">Vaše slová</p>
+    <h2 id="n-vase">Čo vo vás z&nbsp;večera ostalo?</h2>
+    <p class="uvodny">Boli ste na večere naživo alebo ste si záznam už pozreli? Stačí jedna veta: čo vás zasiahlo, čo ste pochopili, s&nbsp;čím odchádzate.</p>
+    <div class="slab-preco"><p class="slab-preco__h">Prečo zbierame vaše slová</p><p>Mnohí ľudia s&nbsp;ADHD a&nbsp;ich blízki si dlho myslia, že sú v&nbsp;tom sami. Keď si niekto prečíta, čo prežíva iný človek, často prvýkrát pocíti, že mu niekto rozumie. Vaša jedna veta môže byť presne to, čo potrebuje počuť. Preto ich s&nbsp;vaším súhlasom zdieľame ďalej, tu na stránke aj na sociálnych sieťach, bez mena. Tak spolu tvoríme svet, v&nbsp;ktorom človek nie je so svojím trápením sám.</p></div>
+    <p class="slab-pocet" hidden>Čo v&nbsp;nich ostalo, už napísalo <b data-pribehov>0</b> ľudí.</p>
+    <div class="slab-pribeh slab-pribeh--vchod" data-kap="0"><div class="slab-ini" hidden><p class="stitok">Čo ostalo v&nbsp;iných</p><ul class="slab-citaty" data-anon="anonymne"></ul></div>
+          <form class="slab-form" data-kap="0" data-jazyk="sk" data-dik="Ďakujeme. Vaše slová sme dostali a&nbsp;s&nbsp;úctou ich prečítame." data-chyba="Nepodarilo sa odoslať. Skúste to prosím o&nbsp;chvíľu znova." data-kratke="Napíšte prosím aspoň pár slov." data-vyber="Vyberte prosím, čo s&nbsp;vašimi slovami môžeme urobiť." hidden novalidate>
+            <label for="p0" class="slab-form__h">Napíšte jednu vetu</label>
+            <textarea id="p0" name="text" rows="3" maxlength="900"></textarea>
+            <label for="m0">Meno alebo prezývka (nepovinné)</label>
+            <input id="m0" name="meno" maxlength="40" autocomplete="off">
+            
+            <fieldset>
+              <legend>Čo s&nbsp;tým môžeme urobiť?</legend>
+              <label class="volba"><input type="radio" name="suhlas" value="web"> <span>Zverejniť tu na stránke bez mena</span></label>
+              <label class="volba"><input type="radio" name="suhlas" value="meno"> <span>Zverejniť aj s&nbsp;mojím menom</span></label>
+              <label class="volba"><input type="radio" name="suhlas" value="tim"> <span>Len si to prečítať v&nbsp;tíme Kompasu a&nbsp;poslať Gaborovi</span></label>
+              <label class="volba volba--socky" hidden><input type="checkbox" name="socky" value="ano"> <span>Môžete to použiť aj na sociálnych sieťach Kompasu Regenerácie. Ak ste vybrali „bez mena“, aj tam bude bez mena.</span></label>
+            </fieldset>
+            <input class="pasca" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="slab-mala">Prosím, nepíšte mená iných ľudí ani nič, podľa čoho by vás niekto spoznal. Každý text najprv prečíta človek z&nbsp;nášho tímu. Ak budete chcieť svoj text stiahnuť, napíšte na michal@kompasregeneracie.sk. Viac v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany súkromia</a>. Ak je vám ťažko, krízové linky sú nižšie na stránke.</p>
+            <button class="tl tl--tmave tl--male" type="submit">Poslať</button>
+            <p class="slab-dik" role="status" hidden></p>
+          </form></div>
+  </div>
+</section>
 <section class="sekcia slab" id="slabikar" aria-labelledby="n-slab">
   <div class="obal obal--uzky">
     <p class="stitok">Šlabikár</p>
@@ -169,7 +215,6 @@
       <p class="slab-start__h">Začnite tam, kde ste vy</p>
       <ul class="temy temy--jemne slab-volby"><li><button type="button" data-kap="4">Mám ADHD</button></li><li><button type="button" data-kap="3">Som rodič</button></li><li><button type="button" data-kap="5">Som partner alebo blízky</button></li><li><button type="button" data-kap="1">Zisťujem, či sa ma to týka</button></li></ul>
     </div>
-    <p class="slab-pocet" hidden>Čo v&nbsp;nich ostalo, už napísalo <b data-pribehov>0</b> ľudí.</p>
     <p class="slab-stav" hidden>Prejdené kapitoly: <b data-hotovych>0</b> zo 6</p>
     <details class="rozbal slab-kap" id="kapitola-1" data-kap="1">
       <summary><span class="slab-c" aria-hidden="true">1</span><span class="slab-sum"><span class="slab-meta">Kapitola 1 · asi 15 minút videa<span class="slab-je" hidden> · Prejdené</span></span><h3>Iný pohľad na ADHD</h3><span class="slab-o">Prečo sa Gabor nepýta, čo je s&nbsp;nami zle, ale čo sa nám stalo.</span></span></summary>
@@ -192,15 +237,15 @@
           <div class="karta"><p class="stitok">Na rozhovor s&nbsp;blízkym</p><p class="slab-otazka">V&nbsp;čom je moja citlivosť darom a&nbsp;kedy ma bolí?</p></div>
         </div>
         
-        <div class="slab-pribeh">
-          <div class="slab-ini" hidden><p class="stitok">Čo ostalo v&nbsp;iných</p><ul class="slab-citaty" data-anon="anonymne"></ul></div>
+        
+        <div class="slab-pribeh" data-kap="1"><div class="slab-ini" hidden><p class="stitok">Čo ostalo v&nbsp;iných</p><ul class="slab-citaty" data-anon="anonymne"></ul></div>
+          <details class="slab-podel"><summary>Podeliť sa, čo vo mne z&nbsp;tejto kapitoly ostalo</summary>
           <form class="slab-form" data-kap="1" data-jazyk="sk" data-dik="Ďakujeme. Vaše slová sme dostali a&nbsp;s&nbsp;úctou ich prečítame." data-chyba="Nepodarilo sa odoslať. Skúste to prosím o&nbsp;chvíľu znova." data-kratke="Napíšte prosím aspoň pár slov." data-vyber="Vyberte prosím, čo s&nbsp;vašimi slovami môžeme urobiť." hidden novalidate>
-            <p class="stitok">Vaše slová</p>
             <label for="p1" class="slab-form__h">Čo vo vás z&nbsp;tejto kapitoly ostalo? Stačí jedna veta.</label>
             <textarea id="p1" name="text" rows="3" maxlength="900"></textarea>
             <label for="m1">Meno alebo prezývka (nepovinné)</label>
             <input id="m1" name="meno" maxlength="40" autocomplete="off">
-            <div class="slab-preco"><p class="slab-preco__h">Prečo zbierame vaše slová</p><p>Mnohí ľudia s&nbsp;ADHD a&nbsp;ich blízki si dlho myslia, že sú v&nbsp;tom sami. Keď si niekto prečíta, čo prežíva iný človek, často prvýkrát pocíti, že mu niekto rozumie. Vaša jedna veta môže byť presne to, čo potrebuje počuť. Preto ich s&nbsp;vaším súhlasom zdieľame ďalej, tu na stránke aj na sociálnych sieťach, bez mena. Tak spolu tvoríme svet, v&nbsp;ktorom človek nie je so svojím trápením sám.</p></div>
+            <p class="slab-mala">Prečo zbierame vaše slová, píšeme <a href="#vase-slova">hore pod videom</a>.</p>
             <fieldset>
               <legend>Čo s&nbsp;tým môžeme urobiť?</legend>
               <label class="volba"><input type="radio" name="suhlas" value="web"> <span>Zverejniť tu na stránke bez mena</span></label>
@@ -212,7 +257,7 @@
             <p class="slab-mala">Prosím, nepíšte mená iných ľudí ani nič, podľa čoho by vás niekto spoznal. Každý text najprv prečíta človek z&nbsp;nášho tímu. Ak budete chcieť svoj text stiahnuť, napíšte na michal@kompasregeneracie.sk. Viac v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany súkromia</a>. Ak je vám ťažko, krízové linky sú nižšie na stránke.</p>
             <button class="tl tl--tmave tl--male" type="submit">Poslať</button>
             <p class="slab-dik" role="status" hidden></p>
-          </form>
+          </form></details>
         </div>
         <button class="tl tl--druhe tl--male slab-hotovo" type="button" data-kap="1" data-a="Mám prejdené" data-b="Prejdené ✓" hidden>Mám prejdené</button>
       </div>
@@ -238,15 +283,15 @@
           <div class="karta"><p class="stitok">Na rozhovor s&nbsp;blízkym</p><p class="slab-otazka">Aké bolo prostredie, v&nbsp;ktorom sme vyrastali? Čo z&nbsp;neho chceme odovzdať ďalej a&nbsp;čo nie?</p></div>
         </div>
         
-        <div class="slab-pribeh">
-          <div class="slab-ini" hidden><p class="stitok">Čo ostalo v&nbsp;iných</p><ul class="slab-citaty" data-anon="anonymne"></ul></div>
+        <p class="slab-kniha-kap"><span class="stitok">Ak chcete čítať ďalej</span> <a class="odkaz" href="https://www.martinus.sk/2329547-mytus-normalnosti/kniha" target="_blank" rel="sponsored noopener" data-umami-event="kniha" data-umami-event-kniha="mytus">Mýtus normálnosti</a>. O&nbsp;tom, odkiaľ pochádzajú psychické ťažkosti.</p>
+        <div class="slab-pribeh" data-kap="2"><div class="slab-ini" hidden><p class="stitok">Čo ostalo v&nbsp;iných</p><ul class="slab-citaty" data-anon="anonymne"></ul></div>
+          <details class="slab-podel"><summary>Podeliť sa, čo vo mne z&nbsp;tejto kapitoly ostalo</summary>
           <form class="slab-form" data-kap="2" data-jazyk="sk" data-dik="Ďakujeme. Vaše slová sme dostali a&nbsp;s&nbsp;úctou ich prečítame." data-chyba="Nepodarilo sa odoslať. Skúste to prosím o&nbsp;chvíľu znova." data-kratke="Napíšte prosím aspoň pár slov." data-vyber="Vyberte prosím, čo s&nbsp;vašimi slovami môžeme urobiť." hidden novalidate>
-            <p class="stitok">Vaše slová</p>
             <label for="p2" class="slab-form__h">Čo vo vás z&nbsp;tejto kapitoly ostalo? Stačí jedna veta.</label>
             <textarea id="p2" name="text" rows="3" maxlength="900"></textarea>
             <label for="m2">Meno alebo prezývka (nepovinné)</label>
             <input id="m2" name="meno" maxlength="40" autocomplete="off">
-            <div class="slab-preco"><p class="slab-preco__h">Prečo zbierame vaše slová</p><p>Mnohí ľudia s&nbsp;ADHD a&nbsp;ich blízki si dlho myslia, že sú v&nbsp;tom sami. Keď si niekto prečíta, čo prežíva iný človek, často prvýkrát pocíti, že mu niekto rozumie. Vaša jedna veta môže byť presne to, čo potrebuje počuť. Preto ich s&nbsp;vaším súhlasom zdieľame ďalej, tu na stránke aj na sociálnych sieťach, bez mena. Tak spolu tvoríme svet, v&nbsp;ktorom človek nie je so svojím trápením sám.</p></div>
+            <p class="slab-mala">Prečo zbierame vaše slová, píšeme <a href="#vase-slova">hore pod videom</a>.</p>
             <fieldset>
               <legend>Čo s&nbsp;tým môžeme urobiť?</legend>
               <label class="volba"><input type="radio" name="suhlas" value="web"> <span>Zverejniť tu na stránke bez mena</span></label>
@@ -258,7 +303,7 @@
             <p class="slab-mala">Prosím, nepíšte mená iných ľudí ani nič, podľa čoho by vás niekto spoznal. Každý text najprv prečíta človek z&nbsp;nášho tímu. Ak budete chcieť svoj text stiahnuť, napíšte na michal@kompasregeneracie.sk. Viac v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany súkromia</a>. Ak je vám ťažko, krízové linky sú nižšie na stránke.</p>
             <button class="tl tl--tmave tl--male" type="submit">Poslať</button>
             <p class="slab-dik" role="status" hidden></p>
-          </form>
+          </form></details>
         </div>
         <button class="tl tl--druhe tl--male slab-hotovo" type="button" data-kap="2" data-a="Mám prejdené" data-b="Prejdené ✓" hidden>Mám prejdené</button>
       </div>
@@ -284,15 +329,15 @@
           <div class="karta"><p class="stitok">Na rozhovor s&nbsp;blízkym</p><p class="slab-otazka">Čo nás ako rodičov najviac stresuje a&nbsp;kto by nám mohol pomôcť?</p></div>
         </div>
         
-        <div class="slab-pribeh">
-          <div class="slab-ini" hidden><p class="stitok">Čo ostalo v&nbsp;iných</p><ul class="slab-citaty" data-anon="anonymne"></ul></div>
+        <p class="slab-kniha-kap"><span class="stitok">Ak chcete čítať ďalej</span> <a class="odkaz" href="https://www.martinus.sk/830061-drzte-sa-svojich-deti/kniha" target="_blank" rel="sponsored noopener" data-umami-event="kniha" data-umami-event-kniha="deti">Držte sa svojich detí</a>. S&nbsp;Gordonom Neufeldom, o&nbsp;vzťahu rodičov a&nbsp;detí až po dospievanie.</p>
+        <div class="slab-pribeh" data-kap="3"><div class="slab-ini" hidden><p class="stitok">Čo ostalo v&nbsp;iných</p><ul class="slab-citaty" data-anon="anonymne"></ul></div>
+          <details class="slab-podel"><summary>Podeliť sa, čo vo mne z&nbsp;tejto kapitoly ostalo</summary>
           <form class="slab-form" data-kap="3" data-jazyk="sk" data-dik="Ďakujeme. Vaše slová sme dostali a&nbsp;s&nbsp;úctou ich prečítame." data-chyba="Nepodarilo sa odoslať. Skúste to prosím o&nbsp;chvíľu znova." data-kratke="Napíšte prosím aspoň pár slov." data-vyber="Vyberte prosím, čo s&nbsp;vašimi slovami môžeme urobiť." hidden novalidate>
-            <p class="stitok">Vaše slová</p>
             <label for="p3" class="slab-form__h">Čo vo vás z&nbsp;tejto kapitoly ostalo? Stačí jedna veta.</label>
             <textarea id="p3" name="text" rows="3" maxlength="900"></textarea>
             <label for="m3">Meno alebo prezývka (nepovinné)</label>
             <input id="m3" name="meno" maxlength="40" autocomplete="off">
-            <div class="slab-preco"><p class="slab-preco__h">Prečo zbierame vaše slová</p><p>Mnohí ľudia s&nbsp;ADHD a&nbsp;ich blízki si dlho myslia, že sú v&nbsp;tom sami. Keď si niekto prečíta, čo prežíva iný človek, často prvýkrát pocíti, že mu niekto rozumie. Vaša jedna veta môže byť presne to, čo potrebuje počuť. Preto ich s&nbsp;vaším súhlasom zdieľame ďalej, tu na stránke aj na sociálnych sieťach, bez mena. Tak spolu tvoríme svet, v&nbsp;ktorom človek nie je so svojím trápením sám.</p></div>
+            <p class="slab-mala">Prečo zbierame vaše slová, píšeme <a href="#vase-slova">hore pod videom</a>.</p>
             <fieldset>
               <legend>Čo s&nbsp;tým môžeme urobiť?</legend>
               <label class="volba"><input type="radio" name="suhlas" value="web"> <span>Zverejniť tu na stránke bez mena</span></label>
@@ -304,7 +349,7 @@
             <p class="slab-mala">Prosím, nepíšte mená iných ľudí ani nič, podľa čoho by vás niekto spoznal. Každý text najprv prečíta človek z&nbsp;nášho tímu. Ak budete chcieť svoj text stiahnuť, napíšte na michal@kompasregeneracie.sk. Viac v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany súkromia</a>. Ak je vám ťažko, krízové linky sú nižšie na stránke.</p>
             <button class="tl tl--tmave tl--male" type="submit">Poslať</button>
             <p class="slab-dik" role="status" hidden></p>
-          </form>
+          </form></details>
         </div>
         <button class="tl tl--druhe tl--male slab-hotovo" type="button" data-kap="3" data-a="Mám prejdené" data-b="Prejdené ✓" hidden>Mám prejdené</button>
       </div>
@@ -330,15 +375,15 @@
           <div class="karta"><p class="stitok">Na rozhovor s&nbsp;blízkym</p><p class="slab-otazka">Kedy som sa ako dieťa cítil prijatý len preto, že som bol?</p></div>
         </div>
         
-        <div class="slab-pribeh">
-          <div class="slab-ini" hidden><p class="stitok">Čo ostalo v&nbsp;iných</p><ul class="slab-citaty" data-anon="anonymne"></ul></div>
+        <p class="slab-kniha-kap"><span class="stitok">Ak chcete čítať ďalej</span> <a class="odkaz" href="https://www.martinus.sk/870799-rozptylena-mysel/kniha" target="_blank" rel="sponsored noopener" data-umami-event="kniha" data-umami-event-kniha="mysel">Rozptýlená myseľ</a>. Gaborova prvá kniha, o&nbsp;ADHD. Napísal ju krátko po tom, ako mu ADHD diagnostikovali.</p>
+        <div class="slab-pribeh" data-kap="4"><div class="slab-ini" hidden><p class="stitok">Čo ostalo v&nbsp;iných</p><ul class="slab-citaty" data-anon="anonymne"></ul></div>
+          <details class="slab-podel"><summary>Podeliť sa, čo vo mne z&nbsp;tejto kapitoly ostalo</summary>
           <form class="slab-form" data-kap="4" data-jazyk="sk" data-dik="Ďakujeme. Vaše slová sme dostali a&nbsp;s&nbsp;úctou ich prečítame." data-chyba="Nepodarilo sa odoslať. Skúste to prosím o&nbsp;chvíľu znova." data-kratke="Napíšte prosím aspoň pár slov." data-vyber="Vyberte prosím, čo s&nbsp;vašimi slovami môžeme urobiť." hidden novalidate>
-            <p class="stitok">Vaše slová</p>
             <label for="p4" class="slab-form__h">Čo vo vás z&nbsp;tejto kapitoly ostalo? Stačí jedna veta.</label>
             <textarea id="p4" name="text" rows="3" maxlength="900"></textarea>
             <label for="m4">Meno alebo prezývka (nepovinné)</label>
             <input id="m4" name="meno" maxlength="40" autocomplete="off">
-            <div class="slab-preco"><p class="slab-preco__h">Prečo zbierame vaše slová</p><p>Mnohí ľudia s&nbsp;ADHD a&nbsp;ich blízki si dlho myslia, že sú v&nbsp;tom sami. Keď si niekto prečíta, čo prežíva iný človek, často prvýkrát pocíti, že mu niekto rozumie. Vaša jedna veta môže byť presne to, čo potrebuje počuť. Preto ich s&nbsp;vaším súhlasom zdieľame ďalej, tu na stránke aj na sociálnych sieťach, bez mena. Tak spolu tvoríme svet, v&nbsp;ktorom človek nie je so svojím trápením sám.</p></div>
+            <p class="slab-mala">Prečo zbierame vaše slová, píšeme <a href="#vase-slova">hore pod videom</a>.</p>
             <fieldset>
               <legend>Čo s&nbsp;tým môžeme urobiť?</legend>
               <label class="volba"><input type="radio" name="suhlas" value="web"> <span>Zverejniť tu na stránke bez mena</span></label>
@@ -350,7 +395,7 @@
             <p class="slab-mala">Prosím, nepíšte mená iných ľudí ani nič, podľa čoho by vás niekto spoznal. Každý text najprv prečíta človek z&nbsp;nášho tímu. Ak budete chcieť svoj text stiahnuť, napíšte na michal@kompasregeneracie.sk. Viac v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany súkromia</a>. Ak je vám ťažko, krízové linky sú nižšie na stránke.</p>
             <button class="tl tl--tmave tl--male" type="submit">Poslať</button>
             <p class="slab-dik" role="status" hidden></p>
-          </form>
+          </form></details>
         </div>
         <button class="tl tl--druhe tl--male slab-hotovo" type="button" data-kap="4" data-a="Mám prejdené" data-b="Prejdené ✓" hidden>Mám prejdené</button>
       </div>
@@ -376,15 +421,15 @@
           <div class="karta"><p class="stitok">Na rozhovor s&nbsp;blízkym</p><p class="slab-otazka">Na koho sa môžeme obrátiť, keď je toho na nás priveľa?</p></div>
         </div>
         <p class="slab-kompas">Aj preto v&nbsp;Kompase Regenerácie budujeme <a class="odkaz" href="/komunita/">komunitu</a>, v&nbsp;ktorej ľudia nemusia byť na všetko sami.</p>
-        <div class="slab-pribeh">
-          <div class="slab-ini" hidden><p class="stitok">Čo ostalo v&nbsp;iných</p><ul class="slab-citaty" data-anon="anonymne"></ul></div>
+        
+        <div class="slab-pribeh" data-kap="5"><div class="slab-ini" hidden><p class="stitok">Čo ostalo v&nbsp;iných</p><ul class="slab-citaty" data-anon="anonymne"></ul></div>
+          <details class="slab-podel"><summary>Podeliť sa, čo vo mne z&nbsp;tejto kapitoly ostalo</summary>
           <form class="slab-form" data-kap="5" data-jazyk="sk" data-dik="Ďakujeme. Vaše slová sme dostali a&nbsp;s&nbsp;úctou ich prečítame." data-chyba="Nepodarilo sa odoslať. Skúste to prosím o&nbsp;chvíľu znova." data-kratke="Napíšte prosím aspoň pár slov." data-vyber="Vyberte prosím, čo s&nbsp;vašimi slovami môžeme urobiť." hidden novalidate>
-            <p class="stitok">Vaše slová</p>
             <label for="p5" class="slab-form__h">Čo vo vás z&nbsp;tejto kapitoly ostalo? Stačí jedna veta.</label>
             <textarea id="p5" name="text" rows="3" maxlength="900"></textarea>
             <label for="m5">Meno alebo prezývka (nepovinné)</label>
             <input id="m5" name="meno" maxlength="40" autocomplete="off">
-            <div class="slab-preco"><p class="slab-preco__h">Prečo zbierame vaše slová</p><p>Mnohí ľudia s&nbsp;ADHD a&nbsp;ich blízki si dlho myslia, že sú v&nbsp;tom sami. Keď si niekto prečíta, čo prežíva iný človek, často prvýkrát pocíti, že mu niekto rozumie. Vaša jedna veta môže byť presne to, čo potrebuje počuť. Preto ich s&nbsp;vaším súhlasom zdieľame ďalej, tu na stránke aj na sociálnych sieťach, bez mena. Tak spolu tvoríme svet, v&nbsp;ktorom človek nie je so svojím trápením sám.</p></div>
+            <p class="slab-mala">Prečo zbierame vaše slová, píšeme <a href="#vase-slova">hore pod videom</a>.</p>
             <fieldset>
               <legend>Čo s&nbsp;tým môžeme urobiť?</legend>
               <label class="volba"><input type="radio" name="suhlas" value="web"> <span>Zverejniť tu na stránke bez mena</span></label>
@@ -396,7 +441,7 @@
             <p class="slab-mala">Prosím, nepíšte mená iných ľudí ani nič, podľa čoho by vás niekto spoznal. Každý text najprv prečíta človek z&nbsp;nášho tímu. Ak budete chcieť svoj text stiahnuť, napíšte na michal@kompasregeneracie.sk. Viac v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany súkromia</a>. Ak je vám ťažko, krízové linky sú nižšie na stránke.</p>
             <button class="tl tl--tmave tl--male" type="submit">Poslať</button>
             <p class="slab-dik" role="status" hidden></p>
-          </form>
+          </form></details>
         </div>
         <button class="tl tl--druhe tl--male slab-hotovo" type="button" data-kap="5" data-a="Mám prejdené" data-b="Prejdené ✓" hidden>Mám prejdené</button>
       </div>
@@ -422,15 +467,15 @@
           <div class="karta"><p class="stitok">Na rozhovor s&nbsp;blízkym</p><p class="slab-otazka">S&nbsp;kým by som sa o&nbsp;tomto rozhodnutí chcel poradiť?</p></div>
         </div>
         
-        <div class="slab-pribeh">
-          <div class="slab-ini" hidden><p class="stitok">Čo ostalo v&nbsp;iných</p><ul class="slab-citaty" data-anon="anonymne"></ul></div>
+        
+        <div class="slab-pribeh" data-kap="6"><div class="slab-ini" hidden><p class="stitok">Čo ostalo v&nbsp;iných</p><ul class="slab-citaty" data-anon="anonymne"></ul></div>
+          <details class="slab-podel"><summary>Podeliť sa, čo vo mne z&nbsp;tejto kapitoly ostalo</summary>
           <form class="slab-form" data-kap="6" data-jazyk="sk" data-dik="Ďakujeme. Vaše slová sme dostali a&nbsp;s&nbsp;úctou ich prečítame." data-chyba="Nepodarilo sa odoslať. Skúste to prosím o&nbsp;chvíľu znova." data-kratke="Napíšte prosím aspoň pár slov." data-vyber="Vyberte prosím, čo s&nbsp;vašimi slovami môžeme urobiť." hidden novalidate>
-            <p class="stitok">Vaše slová</p>
             <label for="p6" class="slab-form__h">Čo vo vás z&nbsp;tejto kapitoly ostalo? Stačí jedna veta.</label>
             <textarea id="p6" name="text" rows="3" maxlength="900"></textarea>
             <label for="m6">Meno alebo prezývka (nepovinné)</label>
             <input id="m6" name="meno" maxlength="40" autocomplete="off">
-            <div class="slab-preco"><p class="slab-preco__h">Prečo zbierame vaše slová</p><p>Mnohí ľudia s&nbsp;ADHD a&nbsp;ich blízki si dlho myslia, že sú v&nbsp;tom sami. Keď si niekto prečíta, čo prežíva iný človek, často prvýkrát pocíti, že mu niekto rozumie. Vaša jedna veta môže byť presne to, čo potrebuje počuť. Preto ich s&nbsp;vaším súhlasom zdieľame ďalej, tu na stránke aj na sociálnych sieťach, bez mena. Tak spolu tvoríme svet, v&nbsp;ktorom človek nie je so svojím trápením sám.</p></div>
+            <p class="slab-mala">Prečo zbierame vaše slová, píšeme <a href="#vase-slova">hore pod videom</a>.</p>
             <fieldset>
               <legend>Čo s&nbsp;tým môžeme urobiť?</legend>
               <label class="volba"><input type="radio" name="suhlas" value="web"> <span>Zverejniť tu na stránke bez mena</span></label>
@@ -442,15 +487,15 @@
             <p class="slab-mala">Prosím, nepíšte mená iných ľudí ani nič, podľa čoho by vás niekto spoznal. Každý text najprv prečíta človek z&nbsp;nášho tímu. Ak budete chcieť svoj text stiahnuť, napíšte na michal@kompasregeneracie.sk. Viac v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany súkromia</a>. Ak je vám ťažko, krízové linky sú nižšie na stránke.</p>
             <button class="tl tl--tmave tl--male" type="submit">Poslať</button>
             <p class="slab-dik" role="status" hidden></p>
-          </form>
+          </form></details>
         </div>
         <button class="tl tl--druhe tl--male slab-hotovo" type="button" data-kap="6" data-a="Mám prejdené" data-b="Prejdené ✓" hidden>Mám prejdené</button>
       </div>
     </details>
     <div class="karta karta--salvia slab-knihy" data-rast>
       <h3>Knihy, ktoré Gabor na večere spomenul</h3>
-      <ul class="zoznam"><li><i>Scattered Minds</i>, jeho prvá kniha, o&nbsp;ADHD</li><li><i>In the Realm of Hungry Ghosts</i>, o&nbsp;závislostiach</li><li><i>The Myth of Normal</i>, o&nbsp;tom, odkiaľ pochádzajú psychické ťažkosti</li><li><i>Hold On to Your Kids</i>, s&nbsp;Gordonom Neufeldom, o&nbsp;vzťahu rodičov a&nbsp;dospievajúcich</li><li><i>Brainstorm</i> od Daniela J. Siegela, o&nbsp;mozgu dospievajúcich</li></ul>
-      <p class="slab-mala">Názvy uvádzame v&nbsp;origináli.</p>
+      <ul class="slab-kniznica"><li><a class="slab-kniha__n" href="https://www.martinus.sk/870799-rozptylena-mysel/kniha" target="_blank" rel="sponsored noopener" data-umami-event="kniha" data-umami-event-kniha="mysel">Rozptýlená myseľ</a><span>Gaborova prvá kniha, o&nbsp;ADHD. Napísal ju krátko po tom, ako mu ADHD diagnostikovali.</span></li><li><a class="slab-kniha__n" href="https://www.martinus.sk/830061-drzte-sa-svojich-deti/kniha" target="_blank" rel="sponsored noopener" data-umami-event="kniha" data-umami-event-kniha="deti">Držte sa svojich detí</a><span>S&nbsp;Gordonom Neufeldom, o&nbsp;vzťahu rodičov a&nbsp;detí až po dospievanie.</span></li><li><a class="slab-kniha__n" href="https://www.martinus.sk/2329547-mytus-normalnosti/kniha" target="_blank" rel="sponsored noopener" data-umami-event="kniha" data-umami-event-kniha="mytus">Mýtus normálnosti</a><span>O&nbsp;tom, odkiaľ pochádzajú psychické ťažkosti.</span></li><li><a class="slab-kniha__n" href="https://www.martinus.sk/803419-v-risi-hladnych-duchov/kniha" target="_blank" rel="sponsored noopener" data-umami-event="kniha" data-umami-event-kniha="duchovia">V&nbsp;ríši hladných duchov</a><span>O&nbsp;závislostiach.</span></li><li><a class="slab-kniha__n" href="https://www.martinus.sk/3051969-brainstorm/kniha" target="_blank" rel="sponsored noopener" data-umami-event="kniha" data-umami-event-kniha="brainstorm">Brainstorm</a><span>Od Daniela J. Siegela, o&nbsp;mozgu dospievajúcich. Len v&nbsp;angličtine.</span></li></ul>
+      <p class="slab-mala">Odkazy vedú do kníhkupectva Martinus. Keď cez ne knihu kúpite, Kompas Regenerácie dostane malú províziu a&nbsp;vás to nestojí nič navyše. Knihy si môžete požičať aj v&nbsp;knižnici.</p>
     </div>
     <details class="rozbal slab-cely">
       <summary><h3>Celý záznam po minútach</h3></summary>
@@ -589,7 +634,7 @@
     fetch(PR + 'verejne.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(v){
       if(!v) return;
       if(v.pocet > 2){ var e = document.querySelector('.slab-pocet'); e.hidden = false; e.querySelector('[data-pribehov]').textContent = v.pocet; }
-      [].forEach.call(document.querySelectorAll('.slab-kap'), function(d){
+      [].forEach.call(document.querySelectorAll('.slab-pribeh'), function(d){
         var zoz = d.querySelector('.slab-citaty'), moje = (v.pribehy || []).filter(function(x){ return String(x.kap) === d.dataset.kap; }).slice(0, 3);
         zoz.textContent = '';
         moje.forEach(function(x){ var li = document.createElement('li'); li.textContent = '„' + x.text + '“'; var m = document.createElement('small'); m.textContent = x.meno || zoz.dataset.anon; li.appendChild(m); zoz.appendChild(li); });
@@ -613,6 +658,7 @@
         dik.hidden = false; dik.innerHTML = f.dataset.dik;
         [].forEach.call(f.querySelectorAll('textarea,input,fieldset,label,.slab-mala,button'), function(x){ x.hidden = true; });
         if(window.umami) try{ umami.track('pribeh', {kap:f.dataset.kap}); }catch(e){}
+        var pd = f.closest('.slab-podel'); if(pd){ pd.querySelector('summary').hidden = true; }
       }).catch(function(){ dik.hidden = false; dik.textContent = f.dataset.chyba; b.disabled = false; });
     };
   });

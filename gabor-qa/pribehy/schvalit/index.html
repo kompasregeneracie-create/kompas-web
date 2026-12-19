@@ -36,7 +36,7 @@ input{width:100%;box-sizing:border-box;min-height:42px;border-radius:12px;border
   var d = {pribehy:[]}, info = document.getElementById('info'), kto = document.getElementById('kto');
   try{ kto.value = localStorage.getItem('kompas-pribehy-kto') || ''; }catch(e){}
   kto.oninput = function(){ try{ localStorage.setItem('kompas-pribehy-kto', kto.value); }catch(e){} };
-  var KAP = ['', '1 Iný pohľad na ADHD', '2 Odkiaľ sa ADHD berie', '3 Deti a rodičia', '4 Ja sám so sebou', '5 Vzťahy a podpora', '6 Lieky a pomoc'];
+  var KAP = ['Celkovo z večera', '1 Iný pohľad na ADHD', '2 Odkiaľ sa ADHD berie', '3 Deti a rodičia', '4 Ja sám so sebou', '5 Vzťahy a podpora', '6 Lieky a pomoc'];
   var SUH = {tim:'Len pre tím a Gabora', web:'Zverejniť bez mena', meno:'Zverejniť s menom'};
   var T = {caka:[['ok','Schváliť','ano'],['skryty','Skryť','']], ok:[['caka','Vrátiť medzi čakajúce',''],['skryty','Skryť','']], skryty:[['caka','Vrátiť späť','']]};
   function api(co, id){

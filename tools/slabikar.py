@@ -206,16 +206,24 @@ T = {
   ot='Otázka pre seba', sk='Ak chcete, skúste', roz='Na rozhovor s&nbsp;blízkym',
   hotovo='Mám prejdené', hotovo_je='Prejdené',
   knihy_h='Knihy, ktoré Gabor na večere spomenul',
-  knihy=['<i>Scattered Minds</i>, jeho prvá kniha, o&nbsp;ADHD', '<i>In the Realm of Hungry Ghosts</i>, o&nbsp;závislostiach',
-         '<i>The Myth of Normal</i>, o&nbsp;tom, odkiaľ pochádzajú psychické ťažkosti', '<i>Hold On to Your Kids</i>, s&nbsp;Gordonom Neufeldom, o&nbsp;vzťahu rodičov a&nbsp;dospievajúcich',
-         '<i>Brainstorm</i> od Daniela J. Siegela, o&nbsp;mozgu dospievajúcich'],
-  knihy_p='Názvy uvádzame v&nbsp;origináli.',
+  knihy={'mysel': ('Rozptýlená myseľ', '870799-rozptylena-mysel', 'Gaborova prvá kniha, o&nbsp;ADHD. Napísal ju krátko po tom, ako mu ADHD diagnostikovali.'),
+         'deti': ('Držte sa svojich detí', '830061-drzte-sa-svojich-deti', 'S&nbsp;Gordonom Neufeldom, o&nbsp;vzťahu rodičov a&nbsp;detí až po dospievanie.'),
+         'mytus': ('Mýtus normálnosti', '2329547-mytus-normalnosti', 'O&nbsp;tom, odkiaľ pochádzajú psychické ťažkosti.'),
+         'duchovia': ('V&nbsp;ríši hladných duchov', '803419-v-risi-hladnych-duchov', 'O&nbsp;závislostiach.'),
+         'brainstorm': ('Brainstorm', '3051969-brainstorm', 'Od Daniela J. Siegela, o&nbsp;mozgu dospievajúcich. Len v&nbsp;angličtine.')},
+  knihy_p='Odkazy vedú do kníhkupectva Martinus. Keď cez ne knihu kúpite, Kompas Regenerácie dostane malú províziu a&nbsp;vás to nestojí nič navyše. Knihy si môžete požičať aj v&nbsp;knižnici.',
+  kniha_tl='Na Martinus', kniha_dalej='Ak chcete čítať ďalej',
   cely='Celý záznam po minútach', otazky='Otázky z&nbsp;publika',
   uvod_video='Záznam si môžete pozrieť celý naraz alebo po kapitolách v&nbsp;<a href="#slabikar">šlabikári pod videom</a>.',
   ini='Čo ostalo v&nbsp;iných', anon='anonymne', f_st='Vaše slová', f_h='Čo vo vás z&nbsp;tejto kapitoly ostalo? Stačí jedna veta.',
   f_meno='Meno alebo prezývka (nepovinné)', f_leg='Čo s&nbsp;tým môžeme urobiť?',
   f_tim='Len si to prečítať v&nbsp;tíme Kompasu a&nbsp;poslať Gaborovi', f_web='Zverejniť tu na stránke bez mena', f_meno_r='Zverejniť aj s&nbsp;mojím menom',
   f_socky='Môžete to použiť aj na sociálnych sieťach Kompasu Regenerácie. Ak ste vybrali „bez mena“, aj tam bude bez mena.',
+  c_h='Čo vo vás z&nbsp;večera ostalo?',
+  c_p='Boli ste na večere naživo alebo ste si záznam už pozreli? Stačí jedna veta: čo vás zasiahlo, čo ste pochopili, s&nbsp;čím odchádzate.',
+  f_h0='Napíšte jednu vetu',
+  podel='Podeliť sa, čo vo mne z&nbsp;tejto kapitoly ostalo',
+  f_preco_k='Prečo zbierame vaše slová, píšeme <a href="#vase-slova">hore pod videom</a>.',
   f_preco_h='Prečo zbierame vaše slová',
   f_preco='Mnohí ľudia s&nbsp;ADHD a&nbsp;ich blízki si dlho myslia, že sú v&nbsp;tom sami. Keď si niekto prečíta, čo prežíva iný človek, často prvýkrát pocíti, že mu niekto rozumie. Vaša jedna veta môže byť presne to, čo potrebuje počuť. Preto ich s&nbsp;vaším súhlasom zdieľame ďalej, tu na stránke aj na sociálnych sieťach, bez mena. Tak spolu tvoríme svet, v&nbsp;ktorom človek nie je so svojím trápením sám.',
   f_vyber='Vyberte prosím, čo s&nbsp;vašimi slovami môžeme urobiť.',
@@ -232,16 +240,24 @@ T = {
   ot='Otázka pro sebe', sk='Pokud chcete, zkuste', roz='Na rozhovor s&nbsp;blízkým',
   hotovo='Mám prošlé', hotovo_je='Prošlé',
   knihy_h='Knihy, které Gabor na večeru zmínil',
-  knihy=['<i>Scattered Minds</i>, jeho první kniha, o&nbsp;ADHD', '<i>In the Realm of Hungry Ghosts</i>, o&nbsp;závislostech',
-         '<i>The Myth of Normal</i>, o&nbsp;tom, odkud pocházejí psychické potíže', '<i>Hold On to Your Kids</i>, s&nbsp;Gordonem Neufeldem, o&nbsp;vztahu rodičů a&nbsp;dospívajících',
-         '<i>Brainstorm</i> od Daniela J. Siegela, o&nbsp;mozku dospívajících'],
-  knihy_p='Názvy uvádíme v&nbsp;originále.',
+  knihy={'mysel': ('Roztěkaná mysl', '947381-roztekana-mysl', 'Gaborova první kniha, o&nbsp;ADHD. Napsal ji krátce poté, co mu ADHD diagnostikovali.'),
+         'deti': ('Držte si své děti', '964609-drzte-si-sve-deti', 'S&nbsp;Gordonem Neufeldem, o&nbsp;vztahu rodičů a&nbsp;dětí až po dospívání.'),
+         'mytus': ('Mýtus normálnosti', '872735-mytus-normalnosti', 'O&nbsp;tom, odkud pocházejí psychické potíže.'),
+         'duchovia': ('V&nbsp;říši hladových duchů', '1012269-v-risi-hladovych-duchu', 'O&nbsp;závislostech.'),
+         'brainstorm': ('Brainstorm', '3051969-brainstorm', 'Od Daniela J. Siegela, o&nbsp;mozku dospívajících. Jen v&nbsp;angličtině.')},
+  knihy_p='Odkazy vedou do knihkupectví Martinus. Když přes ně knihu koupíte, Kompas Regenerace dostane malou provizi a&nbsp;vás to nestojí nic navíc. Knihy si můžete půjčit i&nbsp;v&nbsp;knihovně.',
+  kniha_tl='Na Martinus', kniha_dalej='Pokud chcete číst dál',
   cely='Celý záznam po minutách', otazky='Otázky z&nbsp;publika',
   uvod_video='Záznam si můžete pustit celý najednou nebo po kapitolách ve <a href="#slabikar">slabikáři pod videem</a>.',
   ini='Co zůstalo v&nbsp;jiných', anon='anonymně', f_st='Vaše slova', f_h='Co ve vás z&nbsp;této kapitoly zůstalo? Stačí jedna věta.',
   f_meno='Jméno nebo přezdívka (nepovinné)', f_leg='Co s&nbsp;tím můžeme udělat?',
   f_tim='Jen si to přečíst v&nbsp;týmu Kompasu a&nbsp;poslat Gaborovi', f_web='Zveřejnit tady na stránce bez jména', f_meno_r='Zveřejnit i&nbsp;s&nbsp;mým jménem',
   f_socky='Můžete to použít i&nbsp;na sociálních sítích Kompasu Regenerace. Pokud jste vybrali „bez jména“, i&nbsp;tam bude bez jména.',
+  c_h='Co ve vás z&nbsp;večera zůstalo?',
+  c_p='Byli jste na večeru naživo nebo jste si záznam už pustili? Stačí jedna věta: co vás zasáhlo, co jste pochopili, s&nbsp;čím odcházíte.',
+  f_h0='Napište jednu větu',
+  podel='Podělit se, co ve mně z&nbsp;této kapitoly zůstalo',
+  f_preco_k='Proč sbíráme vaše slova, píšeme <a href="#vase-slova">nahoře pod videem</a>.',
   f_preco_h='Proč sbíráme vaše slova',
   f_preco='Mnoho lidí s&nbsp;ADHD a&nbsp;jejich blízkých si dlouho myslí, že jsou v&nbsp;tom sami. Když si někdo přečte, co prožívá jiný člověk, často poprvé ucítí, že mu někdo rozumí. Vaše jedna věta může být přesně to, co potřebuje slyšet. Proto je s&nbsp;vaším souhlasem sdílíme dál, tady na stránce i&nbsp;na sociálních sítích, bez jména. Tak spolu tvoříme svět, ve kterém člověk není se svým trápením sám.',
   f_vyber='Vyberte prosím, co s&nbsp;vašimi slovy můžeme udělat.',
@@ -249,6 +265,20 @@ T = {
   f_tl='Odeslat', f_dik='Děkujeme. Vaše slova jsme dostali a&nbsp;s&nbsp;úctou je přečteme.', f_chyba='Nepodařilo se odeslat. Zkuste to prosím za chvíli znovu.', f_kratke='Napište prosím aspoň pár slov.',
   pocet='Co v&nbsp;nich zůstalo, už napsalo <b data-pribehov>0</b> lidí.'),
 }
+
+# Partnerský odkaz Martinus: keď Michal pošle odkaz z Generátora odkazov,
+# doplní sa sem šablóna, napr. '{url}?z=XXXXX'. Prázdna = obyčajný odkaz bez provízie.
+MARTINUS_SABLONA = ''
+# Knihy, ktoré sa jemne ponúknu na konci kapitoly (najviac jedna na kapitolu)
+KNIHA_KAP = {2: 'mytus', 3: 'deti', 4: 'mysel'}
+
+def martinus(kod, lang):
+    url = 'https://www.martinus.%s/%s/kniha' % ('sk' if lang == 'sk' else 'cz', kod)
+    return MARTINUS_SABLONA.format(url=url) if MARTINUS_SABLONA else url
+
+def kniha_a(k, lang, trieda='odkaz'):
+    n, kod, _ = T[lang]['knihy'][k]
+    return f'<a class="{trieda}" href="{martinus(kod, lang)}" target="_blank" rel="sponsored noopener" data-umami-event="kniha" data-umami-event-kniha="{k}">{n}</a>'
 
 def cas(t):
     return '%d:%02d' % (t // 60, t % 60) if t < 3600 else '%d:%02d:%02d' % (t // 3600, t % 3600 // 60, t % 60)
@@ -294,22 +324,42 @@ def kapitola(i, k, lang):
           <div class="karta"><p class="stitok">{t['roz']}</p><p class="slab-otazka">{d['roz']}</p></div>
         </div>
         {kompas}
+        {kniha_kap(i, lang)}
         {pribeh(i, lang)}
         <button class="tl tl--druhe tl--male slab-hotovo" type="button" data-kap="{i}" data-a="{t['hotovo']}" data-b="{t['hotovo_je']} ✓" hidden>{t['hotovo']}</button>
       </div>
     </details>'''
 
+def kniha_kap(i, lang):
+    k = KNIHA_KAP.get(i)
+    if not k: return ''
+    t = T[lang]
+    return f'<p class="slab-kniha-kap"><span class="stitok">{t["kniha_dalej"]}</span> {kniha_a(k, lang)}. {t["knihy"][k][2]}</p>'
+
+def celkovo(lang):
+    t = T[lang]
+    return f'''<section class="sekcia slab-vchod" id="vase-slova" aria-labelledby="n-vase">
+  <div class="obal obal--uzky">
+    <p class="stitok">{t['f_st']}</p>
+    <h2 id="n-vase">{t['c_h']}</h2>
+    <p class="uvodny">{t['c_p']}</p>
+    <div class="slab-preco"><p class="slab-preco__h">{t['f_preco_h']}</p><p>{t['f_preco']}</p></div>
+    <p class="slab-pocet" hidden>{t['pocet']}</p>
+    {pribeh(0, lang)}
+  </div>
+</section>'''
+
 def pribeh(i, lang):
     t = T[lang]
-    return f'''<div class="slab-pribeh">
-          <div class="slab-ini" hidden><p class="stitok">{t['ini']}</p><ul class="slab-citaty" data-anon="{t['anon']}"></ul></div>
+    nad = t['f_h0'] if i == 0 else t['f_h']
+    preco = '' if i == 0 else f'<p class="slab-mala">{t["f_preco_k"]}</p>'
+    vnutro = f'''
           <form class="slab-form" data-kap="{i}" data-jazyk="{lang}" data-dik="{t['f_dik']}" data-chyba="{t['f_chyba']}" data-kratke="{t['f_kratke']}" data-vyber="{t['f_vyber']}" hidden novalidate>
-            <p class="stitok">{t['f_st']}</p>
-            <label for="p{i}" class="slab-form__h">{t['f_h']}</label>
+            <label for="p{i}" class="slab-form__h">{nad}</label>
             <textarea id="p{i}" name="text" rows="3" maxlength="900"></textarea>
             <label for="m{i}">{t['f_meno']}</label>
             <input id="m{i}" name="meno" maxlength="40" autocomplete="off">
-            <div class="slab-preco"><p class="slab-preco__h">{t['f_preco_h']}</p><p>{t['f_preco']}</p></div>
+            {preco}
             <fieldset>
               <legend>{t['f_leg']}</legend>
               <label class="volba"><input type="radio" name="suhlas" value="web"> <span>{t['f_web']}</span></label>
@@ -321,14 +371,19 @@ def pribeh(i, lang):
             <p class="slab-mala">{t['f_pozn']}</p>
             <button class="tl tl--tmave tl--male" type="submit">{t['f_tl']}</button>
             <p class="slab-dik" role="status" hidden></p>
-          </form>
+          </form>'''
+    ini = f'''<div class="slab-ini" hidden><p class="stitok">{t['ini']}</p><ul class="slab-citaty" data-anon="{t['anon']}"></ul></div>'''
+    if i == 0:
+        return f'<div class="slab-pribeh slab-pribeh--vchod" data-kap="0">{ini}{vnutro}</div>'
+    return f'''<div class="slab-pribeh" data-kap="{i}">{ini}
+          <details class="slab-podel"><summary>{t['podel']}</summary>{vnutro}</details>
         </div>'''
 
 def html(lang):
     t = T[lang]
     volby = ''.join(f'<li><button type="button" data-kap="{n}">{s}</button></li>' for s, n in t['volby'])
     kap = '\n    '.join(kapitola(i + 1, k, lang) for i, k in enumerate(KAP))
-    knihy = ''.join(f'<li>{x}</li>' for x in t['knihy'])
+    knihy = ''.join(f'<li>{kniha_a(k, lang, "slab-kniha__n")}<span>{v[2]}</span></li>' for k, v in t['knihy'].items())
     return f'''<section class="sekcia slab" id="slabikar" aria-labelledby="n-slab">
   <div class="obal obal--uzky">
     <p class="stitok">{t['st']}</p>
@@ -338,12 +393,11 @@ def html(lang):
       <p class="slab-start__h">{t['zac']}</p>
       <ul class="temy temy--jemne slab-volby">{volby}</ul>
     </div>
-    <p class="slab-pocet" hidden>{t['pocet']}</p>
     <p class="slab-stav" hidden>{t['stav']} <b data-hotovych>0</b> {t['z']} {len(KAP)}</p>
     {kap}
     <div class="karta karta--salvia slab-knihy" data-rast>
       <h3>{t['knihy_h']}</h3>
-      <ul class="zoznam">{knihy}</ul>
+      <ul class="slab-kniznica">{knihy}</ul>
       <p class="slab-mala">{t['knihy_p']}</p>
     </div>
     <details class="rozbal slab-cely">
