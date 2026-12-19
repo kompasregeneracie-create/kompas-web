@@ -980,3 +980,5 @@ html:not(.js) .podujatie--vypredane .podujatie__pilier{margin-top:0}
 .kapitoly-zaznamu{margin:12px 0 16px;padding-left:1.3em;display:grid;gap:6px;font-family:var(--pismo-nadpis);font-size:1.08rem;line-height:1.35}
 .kapitoly-zaznamu li::marker{color:var(--salvia-text);font-family:var(--pismo-text);font-size:.9rem;font-weight:600}
 @media (min-width:821px){.info-pas--4{grid-template-columns:repeat(4,1fr)}}
+.podujatie__foto--plagat{height:auto;aspect-ratio:16/9;object-position:left center}
+.podujatie--foto .vypredane-stitok{left:auto;right:12px}
