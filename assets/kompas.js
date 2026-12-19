@@ -885,11 +885,11 @@
             try { sessionStorage.setItem('kompas-meta-reg', Date.now().toString(36) + Math.random().toString(36).slice(2, 8)); } catch(e){}
             if((document.documentElement.lang||'') !== 'sk' && window.kompasSuhlas) window.kompasSuhlas.registracia();
           }
-          // registrácia → uvítacia stránka; česká pre českú stránku aj pre toho, kto na slovenskej zaklikol Česko (napr. cez ?ref=bmu).
-          // Kód v adrese je zašifrovaný e-mail, meno ide len cez sessionStorage.
+          // registrácia → stránka so záznamom (od 19. 12. 2026; predtým uvítacia stránka /gabor-qa/vitajte/);
+          // česká pre českú stránku aj pre toho, kto na slovenskej zaklikol Česko (napr. cez ?ref=bmu).
           var jazykStr = document.documentElement.lang || '';
           var kr2 = f.querySelector('input[name="krajina"]:checked');
-          var vitajte = (jazykStr === 'cs' || (jazykStr === 'sk' && kr2 && kr2.value === 'cz')) ? '/cz/gabor-qa/vitajte/' : (jazykStr === 'sk' ? '/gabor-qa/vitajte/' : '');
+          var vitajte = (jazykStr === 'cs' || (jazykStr === 'sk' && kr2 && kr2.value === 'cz')) ? '/cz/gabor-qa/nazivo/' : (jazykStr === 'sk' ? '/gabor-qa/nazivo/' : '');
           if(d && d.ok && gaborReg && vitajte){
             try {
               var m = f.querySelector('input[name="meno"]'), nv = f.querySelector('input[name="novinky"]');
