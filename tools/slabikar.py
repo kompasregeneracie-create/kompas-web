@@ -268,13 +268,14 @@ T = {
 
 # Partnerský odkaz Martinus: keď Michal pošle odkaz z Generátora odkazov,
 # doplní sa sem šablóna, napr. '{url}?z=XXXXX'. Prázdna = obyčajný odkaz bez provízie.
-MARTINUS_SABLONA = ''
+MARTINUS_SABLONA = '{url}?z=BNRSIG&utm_source=z%3DBNRSIG&utm_medium=url&utm_campaign=partner'
 # Knihy, ktoré sa jemne ponúknu na konci kapitoly (najviac jedna na kapitolu)
 KNIHA_KAP = {2: 'mytus', 3: 'deti', 4: 'mysel'}
 
 def martinus(kod, lang):
     url = 'https://www.martinus.%s/%s/kniha' % ('sk' if lang == 'sk' else 'cz', kod)
-    return MARTINUS_SABLONA.format(url=url) if MARTINUS_SABLONA else url
+    # Partnerský kód platí len pre martinus.sk; martinus.cz má vlastný program cez CJ
+    return MARTINUS_SABLONA.format(url=url) if MARTINUS_SABLONA and lang == 'sk' else url
 
 def kniha_a(k, lang, trieda='odkaz'):
     n, kod, _ = T[lang]['knihy'][k]
