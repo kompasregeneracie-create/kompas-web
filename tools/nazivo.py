@@ -96,6 +96,17 @@ S = '''<!DOCTYPE html>
 .slab-hotovo{margin-top:22px;color:var(--les)}
 .slab-hotovo[aria-pressed=true]{background:var(--salvia-jemna);border-color:var(--salvia)}
 .slab-pribeh{margin-top:26px;padding-top:22px;border-top:1px solid var(--salvia-hlbsia)}
+.slab-most{margin:22px 0 0;font-size:.98rem}
+.slab-most a{color:var(--les);font-weight:600}
+.slab-stopy{margin:10px 0 0;font-size:.9rem;color:var(--salvia-text)}
+.slab-blizky{margin-top:12px}
+.slab-form__pod{display:block;font-family:var(--pismo-text);font-size:.9rem;font-weight:400;margin-top:6px}
+.januar h3{margin-top:0}
+.januar-form{margin-top:16px;display:grid;gap:8px;max-width:440px}
+.januar-form label{font-weight:600;font-size:.92rem}
+.januar-form input:not([type=hidden]):not(.pasca){padding:12px 14px;border-radius:12px;border:1px solid var(--salvia);font:inherit;background:var(--krem)}
+.januar-form button{justify-self:start;margin-top:8px}
+.januar-sprava{font-weight:600;margin:6px 0 0}
 .slab-citaty{list-style:none;margin:6px 0 22px;padding:0;display:grid;gap:12px}
 .slab-citaty li{background:var(--salvia-jemna);border-radius:16px;padding:14px 18px;font-family:var(--pismo-nadpis);font-size:1.08rem;line-height:1.45}
 .slab-citaty small{display:block;margin-top:6px;font-family:var(--pismo-text);font-size:.8rem;color:var(--salvia-text)}
@@ -274,7 +285,7 @@ S = '''<!DOCTYPE html>
     ['sk','en'].forEach(function(k){ var y = ok(v[0][k]) || ok(v[1][k]); if(y && id(y)) linky[k] = y; });
     var ma = linky['@kluc@'] ? '@kluc@' : (linky['@iny@'] ? '@iny@' : '');
     if(!ma) return false;
-    [].forEach.call(document.querySelectorAll('#prep button'), function(b){ b.hidden = !linky[b.dataset.k]; b.onclick = function(){ pust(b.dataset.k); }; });
+    [].forEach.call(document.querySelectorAll('#prep button'), function(b){ b.hidden = !linky[b.dataset.k]; b.onclick = function(){ pust(b.dataset.k); sleduj('video', {jazyk:b.dataset.k}); }; });
     document.getElementById('prep').hidden = !(linky.sk && linky.en);
     if(!hra){
       document.querySelector('.nazivo-plagat').hidden = true;
@@ -285,17 +296,25 @@ S = '''<!DOCTYPE html>
     if(linky.sk && linky.en) hotovo = true;
     return true;
   }
+  /* Meranie (Umami, anonymne): ako ľudia prechádzajú šlabikár */
+  function sleduj(n, d){ if(window.umami) try{ umami.track(n, d || {}); }catch(e){} }
+  var SD = {}; try{ SD = JSON.parse(document.getElementById('slab-data').textContent); }catch(e){}
+  var KTO = ''; try{ KTO = localStorage.getItem('kompas-slabikar-kto') || ''; }catch(e){}
+  [].forEach.call(document.querySelectorAll('.slab-kap'), function(d){ var raz = false; d.addEventListener('toggle', function(){ if(d.open && !raz){ raz = true; sleduj('kapitola', {kap:d.dataset.kap}); } }); });
   /* Šlabikár: úseky videa, kde začať, prejdené kapitoly (pamätá si to len tento prehliadač) */
   [].forEach.call(document.querySelectorAll('button[data-t]'), function(b){ b.onclick = function(){
     if(!hra) return;
     [].forEach.call(document.querySelectorAll('button[data-t]'), function(x){ x.removeAttribute('aria-current'); });
     b.setAttribute('aria-current', 'true');
     pust(hra, Math.max(0, +b.dataset.t - (hra === 'en' ? 5 : 0)));
+    sleduj('klip', {t:b.dataset.t});
     document.getElementById('zv').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
   }; });
   [].forEach.call(document.querySelectorAll('.slab-volby button'), function(b){ b.onclick = function(){
     [].forEach.call(document.querySelectorAll('.slab-volby li'), function(x){ x.classList.remove('je'); });
     b.parentNode.classList.add('je');
+    KTO = b.dataset.kto || ''; try{ localStorage.setItem('kompas-slabikar-kto', KTO); }catch(e){}
+    sleduj('start', {kto:KTO});
     var d = document.getElementById('kapitola-' + b.dataset.kap);
     d.open = true;
     d.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
@@ -316,6 +335,14 @@ S = '''<!DOCTYPE html>
     hot[b.dataset.kap] = !hot[b.dataset.kap];
     try{ localStorage.setItem(KLUC, JSON.stringify(hot)); }catch(e){}
     stav();
+    if(hot[b.dataset.kap]){
+      var st = {}; try{ st = JSON.parse(localStorage.getItem('kompas-slabikar-stopy') || '{}') || {}; }catch(e){}
+      sleduj('prejdene', {kap:b.dataset.kap});
+      if(!st[b.dataset.kap]){
+        st[b.dataset.kap] = 1; try{ localStorage.setItem('kompas-slabikar-stopy', JSON.stringify(st)); }catch(e){}
+        fetch(PR + 'api.php', {method:'POST', body:new URLSearchParams({akcia:'stopa', kap:b.dataset.kap, kto:KTO})}).catch(function(){});
+      }
+    }
   }; });
   stav();
   /* Príbehy: formulár pri kapitole a schválené príbehy z verejne.json */
@@ -324,6 +351,13 @@ S = '''<!DOCTYPE html>
     fetch(PR + 'verejne.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(v){
       if(!v) return;
       if(v.pocet > 2){ var e = document.querySelector('.slab-pocet'); e.hidden = false; e.querySelector('[data-pribehov]').textContent = v.pocet; }
+      [].forEach.call(document.querySelectorAll('.slab-stopy'), function(p){
+        var x = (v.stopy || {})[p.dataset.kap]; if(!x || x.spolu < 5 || !SD.stopy) return;
+        var t = SD.stopy.replace('{n}', x.spolu), sk = x.skupiny || {}, naj = '', max = 0;
+        Object.keys(sk).forEach(function(k){ if(k !== 'iny' && SD.skupiny[k] && sk[k] > max){ max = sk[k]; naj = k; } });
+        if(naj && max >= 3) t += ' ' + SD.naj.replace('{s}', SD.skupiny[naj]);
+        p.textContent = t; p.hidden = false;
+      });
       [].forEach.call(document.querySelectorAll('.slab-pribeh'), function(d){
         var zoz = d.querySelector('.slab-citaty'), moje = (v.pribehy || []).filter(function(x){ return String(x.kap) === d.dataset.kap; }).slice(0, 3);
         zoz.textContent = '';
@@ -345,13 +379,50 @@ S = '''<!DOCTYPE html>
       var data = new URLSearchParams({akcia:'pribeh', kap:f.dataset.kap, jazyk:f.dataset.jazyk, text:text, meno:f.meno.value, suhlas:f.suhlas.value, socky:f.socky.checked ? 'ano' : '', web:f.web.value});
       fetch(PR + 'api.php', {method:'POST', body:data}).then(function(r){ return r.json(); }).then(function(x){
         if(!x.ok) throw 0;
-        dik.hidden = false; dik.innerHTML = f.dataset.dik;
+        var verejne = f.suhlas.value !== 'tim';
+        dik.hidden = false; dik.innerHTML = verejne ? f.dataset.dikWeb : f.dataset.dik;
+        if(verejne){
+          var ob = f.closest('.slab-pribeh'), zz = ob.querySelector('.slab-citaty'), li = document.createElement('li'), mm = document.createElement('small');
+          li.textContent = '„' + text + '“'; mm.textContent = (f.suhlas.value === 'meno' && f.meno.value.trim()) || zz.dataset.anon; li.appendChild(mm);
+          zz.insertBefore(li, zz.firstChild); ob.querySelector('.slab-ini').hidden = false;
+        }
         [].forEach.call(f.querySelectorAll('textarea,input,fieldset,label,.slab-mala,button'), function(x){ x.hidden = true; });
         if(window.umami) try{ umami.track('pribeh', {kap:f.dataset.kap}); }catch(e){}
         var pd = f.closest('.slab-podel'); if(pd){ pd.querySelector('summary').hidden = true; }
       }).catch(function(){ dik.hidden = false; dik.textContent = f.dataset.chyba; b.disabled = false; });
     };
   });
+  /* Poslať otázku blízkemu: zdieľanie z mobilu, inak skopírovaný text */
+  [].forEach.call(document.querySelectorAll('.slab-blizky'), function(b){
+    if(!SD.roz) return;
+    b.hidden = false;
+    b.onclick = function(){
+      var k = b.dataset.kap, odk = SD.odkaz + '?utm_source=blizky&utm_medium=slabikar&utm_campaign=kapitola-' + k;
+      var text = SD.blizky + '\\n\\n„' + SD.roz[k] + '“\\n\\n' + SD.url + ' ' + odk;
+      sleduj('blizky', {kap:k});
+      var ok = b.parentNode.querySelector('.slab-blizky-ok');
+      if(navigator.share){ navigator.share({text:text}).catch(function(){}); return; }
+      var hotovo = function(){ ok.hidden = false; };
+      if(navigator.clipboard) navigator.clipboard.writeText(text).then(hotovo, function(){ prompt('', text); });
+      else prompt('', text);
+    };
+  });
+  /* Január: záujem o Kruhy */
+  var jf = document.querySelector('.januar-form');
+  if(jf){
+    var js = jf.querySelector('.januar-sprava');
+    var q = new URLSearchParams(location.search).get('kruhy');
+    if(q){ js.hidden = false; js.textContent = q === 'ok' ? jf.dataset.ok : (q === 'email' ? jf.dataset.email : jf.dataset.chyba); }
+    jf.onsubmit = function(e){
+      e.preventDefault();
+      var tl = jf.querySelector('button'); tl.disabled = true;
+      fetch(jf.action, {method:'POST', body:new FormData(jf), headers:{'Accept':'application/json'}}).then(function(r){ return r.json(); }).then(function(x){
+        js.hidden = false;
+        if(x.ok){ js.textContent = jf.dataset.ok; [].forEach.call(jf.querySelectorAll('label,input,button,.slab-mala'), function(el){ el.hidden = true; }); sleduj('kruhy-januar'); }
+        else { js.textContent = x.kod === 'email' ? jf.dataset.email : jf.dataset.chyba; tl.disabled = false; }
+      }).catch(function(){ js.hidden = false; js.textContent = jf.dataset.chyba; tl.disabled = false; });
+    };
+  }
   citaty();
   skus();
   setInterval(skus, 30000);
@@ -366,11 +437,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import slabikar
 DAL = {
  'sk': dict(jan='V&nbsp;januári pripravujeme spoločné pozeranie záznamu a&nbsp;Kruhy. Pozvánku vám pošleme e-mailom.',
+  jh='Porozprávajme sa o&nbsp;tom spolu', jp='V&nbsp;januári pripravujeme spoločné pozeranie záznamu a&nbsp;Kruhy, malé skupiny, v&nbsp;ktorých si ľudia s&nbsp;podobnou skúsenosťou navzájom vypočujú, čo v&nbsp;nich Gaborove slová otvorili. Termín vám pošleme e-mailom.',
+  jm='Meno', je='E-mail', jt='Chcem pozvánku do Kruhov', jok='Ďakujeme. Termín Kruhov vám pošleme e-mailom.', jch='Nepodarilo sa to odoslať. Skúste to prosím o&nbsp;chvíľu znova.', jem='Skontrolujte prosím e-mailovú adresu.',
+  jg='E-mail použijeme len na pozvánku do Kruhov a&nbsp;správy k&nbsp;nim. Viac v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany súkromia</a>.',
   kr='Ak je vám ťažko',
   krl='<li>Slovensko: Linka dôvery Nezábudka <a href="tel:0800800566">0800&nbsp;800&nbsp;566</a> (nonstop), Krízová linka pomoci IPčko <a href="tel:0800500333">0800&nbsp;500&nbsp;333</a> (nonstop, aj chat na <a href="https://ipcko.sk">ipcko.sk</a>)</li><li>Česko: Linka první psychické pomoci <a href="tel:116123">116&nbsp;123</a> (nonstop)</li><li>V&nbsp;ohrození života volajte <a href="tel:112">112</a>.</li>',
   ph='Podporte túto prácu', pp='Večer bol zadarmo a&nbsp;záznam aj šlabikár ostávajú zadarmo pre všetkých. Ak vám niečo dali a&nbsp;môžete, podporte nás darom. Pomôžete Kompasu Regenerácie v&nbsp;ďalšej práci.',
   ina='Iná suma', pd='Platby bezpečne spracúva Stripe. Dary prijíma občianske združenie Kruh Zeme, ktoré stojí za Kompasom Regenerácie.'),
  'cs': dict(jan='V&nbsp;lednu připravujeme společné sledování záznamu a&nbsp;Kruhy. Pozvánku vám pošleme e-mailem.',
+  jh='Promluvme si o&nbsp;tom spolu', jp='V&nbsp;lednu připravujeme společné sledování záznamu a&nbsp;Kruhy, malé skupiny, ve kterých si lidé s&nbsp;podobnou zkušeností navzájem vyslechnou, co v&nbsp;nich Gaborova slova otevřela. Termín vám pošleme e-mailem.',
+  jm='Jméno', je='E-mail', jt='Chci pozvánku do Kruhů', jok='Děkujeme. Termín Kruhů vám pošleme e-mailem.', jch='Nepodařilo se to odeslat. Zkuste to prosím za chvíli znovu.', jem='Zkontrolujte prosím e-mailovou adresu.',
+  jg='E-mail použijeme jen na pozvánku do Kruhů a&nbsp;zprávy k&nbsp;nim. Víc v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany soukromí</a>.',
   kr='Když je vám těžko',
   krl='<li>Česko: Linka první psychické pomoci <a href="tel:116123">116&nbsp;123</a> (nonstop)</li><li>Slovensko: Linka dôvery Nezábudka <a href="tel:0800800566">0800&nbsp;800&nbsp;566</a> (nonstop), Krízová linka pomoci IPčko <a href="tel:0800500333">0800&nbsp;500&nbsp;333</a> (nonstop, i chat na <a href="https://ipcko.sk">ipcko.sk</a>)</li><li>V&nbsp;ohrožení života volejte <a href="tel:112">112</a>.</li>',
   ph='Podpořte tuto práci', pp='Večer byl zdarma a&nbsp;záznam i&nbsp;slabikář zůstávají zdarma pro všechny. Pokud vám něco daly a&nbsp;můžete, podpořte nás darem. Pomůžete Kompasu Regenerace v&nbsp;další práci.',
@@ -380,7 +457,19 @@ def dalej(lang):
     d = DAL[lang]
     return f'''<section class="sekcia dalej" aria-label="{d['ph']}">
   <div class="obal obal--uzky">
-    <div class="karta karta--salvia" data-rast><p class="slab-otazka">{d['jan']}</p></div>
+    <div class="karta karta--salvia januar" id="januar" data-rast>
+      <h3>{d['jh']}</h3>
+      <p>{d['jp']}</p>
+      <form class="januar-form" action="/gabor-qa/kruhy-januar.php" method="post" data-ok="{d['jok']}" data-chyba="{d['jch']}" data-email="{d['jem']}">
+        <input type="hidden" name="jazyk" value="{'cs' if lang == 'cs' else 'sk'}">
+        <label for="j-meno">{d['jm']}</label><input id="j-meno" name="meno" required maxlength="120" autocomplete="name">
+        <label for="j-email">{d['je']}</label><input id="j-email" name="email" type="email" required maxlength="200" autocomplete="email">
+        <input class="pasca" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="tl tl--tmave" type="submit">{d['jt']}</button>
+        <p class="slab-mala">{d['jg']}</p>
+        <p class="januar-sprava" role="status" hidden></p>
+      </form>
+    </div>
     <div class="karta" data-rast>
       <h3>{d['ph']}</h3>
       <p>{d['pp']}</p>

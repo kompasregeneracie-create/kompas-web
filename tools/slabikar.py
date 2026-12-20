@@ -215,19 +215,27 @@ T = {
   kniha_tl='Na Martinus', kniha_dalej='Ak chcete čítať ďalej',
   cely='Celý záznam po minútach', otazky='Otázky z&nbsp;publika',
   uvod_video='Záznam si môžete pozrieť celý naraz alebo po kapitolách v&nbsp;<a href="#slabikar">šlabikári pod videom</a>.',
-  ini='Čo ostalo v&nbsp;iných', anon='anonymne', f_st='Vaše slová', f_h='Čo vo vás z&nbsp;tejto kapitoly ostalo? Stačí jedna veta.',
+  ini='Iní odpovedali', anon='anonymne', f_st='Vaše slová', f_h='Čo vo vás z&nbsp;tejto kapitoly ostalo? Stačí jedna veta.',
   f_meno='Meno alebo prezývka (nepovinné)', f_leg='Čo s&nbsp;tým môžeme urobiť?',
   f_tim='Len si to prečítať v&nbsp;tíme Kompasu a&nbsp;poslať Gaborovi', f_web='Zverejniť tu na stránke bez mena', f_meno_r='Zverejniť aj s&nbsp;mojím menom',
   f_socky='Môžete to použiť aj na sociálnych sieťach Kompasu Regenerácie. Ak ste vybrali „bez mena“, aj tam bude bez mena.',
   c_h='Čo vo vás z&nbsp;večera ostalo?',
   c_p='Boli ste na večere naživo alebo ste si záznam už pozreli? Stačí jedna veta: čo vás zasiahlo, čo ste pochopili, s&nbsp;čím odchádzate.',
   f_h0='Napíšte jednu vetu',
-  podel='Podeliť sa, čo vo mne z&nbsp;tejto kapitoly ostalo',
+  podel='Odpovedať aj ostatným',
+  f_hk='Vaša odpoveď, stačí jedna veta:',
+  f_dik_web='Ďakujeme. Vaše slová sú už na stránke a&nbsp;môžu niekomu pomôcť.',
+  stopy='Touto kapitolou už prešlo {n} ľudí.', stopy_naj='Najviac {s}.',
+  skupiny={'adhd': 'ľudí s&nbsp;ADHD', 'rodic': 'rodičov', 'partner': 'partnerov a&nbsp;blízkych', 'zistujem': 'tých, ktorí zisťujú, či sa ich to týka'},
+  blizky_tl='Poslať otázku blízkemu', blizky_ok='Text správy je skopírovaný. Vložte ho do správy pre blízkeho.',
+  blizky_txt='Pozerám záznam večera s Gaborom Matém o ADHD. Je v ňom otázka, o ktorej by sme sa mohli porozprávať:',
+  blizky_url='Záznam je zadarmo:',
+  most='Chcete sa o&nbsp;tom porozprávať aj s&nbsp;ďalšími ľuďmi? <a href="#januar">V&nbsp;januári sa stretneme v&nbsp;Kruhoch.</a>',
   f_preco_k='Prečo zbierame vaše slová, píšeme <a href="#vase-slova">hore pod videom</a>.',
   f_preco_h='Prečo zbierame vaše slová',
   f_preco='Mnohí ľudia s&nbsp;ADHD a&nbsp;ich blízki si dlho myslia, že sú v&nbsp;tom sami. Keď si niekto prečíta, čo prežíva iný človek, často prvýkrát pocíti, že mu niekto rozumie. Vaša jedna veta môže byť presne to, čo potrebuje počuť. Preto ich s&nbsp;vaším súhlasom zdieľame ďalej, tu na stránke aj na sociálnych sieťach, bez mena. Tak spolu tvoríme svet, v&nbsp;ktorom človek nie je so svojím trápením sám.',
   f_vyber='Vyberte prosím, čo s&nbsp;vašimi slovami môžeme urobiť.',
-  f_pozn='Prosím, nepíšte mená iných ľudí ani nič, podľa čoho by vás niekto spoznal. Každý text najprv prečíta človek z&nbsp;nášho tímu. Ak budete chcieť svoj text stiahnuť, napíšte na michal@kompasregeneracie.sk. Viac v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany súkromia</a>. Ak je vám ťažko, krízové linky sú nižšie na stránke.',
+  f_pozn='Prosím, nepíšte mená iných ľudí ani nič, podľa čoho by vás niekto spoznal. Text sa na stránke ukáže hneď, nevhodné texty skryjeme. Ak budete chcieť svoj text stiahnuť, napíšte na michal@kompasregeneracie.sk. Viac v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany súkromia</a>. Ak je vám ťažko, krízové linky sú nižšie na stránke.',
   f_tl='Poslať', f_dik='Ďakujeme. Vaše slová sme dostali a&nbsp;s&nbsp;úctou ich prečítame.', f_chyba='Nepodarilo sa odoslať. Skúste to prosím o&nbsp;chvíľu znova.', f_kratke='Napíšte prosím aspoň pár slov.',
   pocet='Čo v&nbsp;nich ostalo, už napísalo <b data-pribehov>0</b> ľudí.'),
  'cs': dict(
@@ -249,19 +257,27 @@ T = {
   kniha_tl='Na Martinus', kniha_dalej='Pokud chcete číst dál',
   cely='Celý záznam po minutách', otazky='Otázky z&nbsp;publika',
   uvod_video='Záznam si můžete pustit celý najednou nebo po kapitolách ve <a href="#slabikar">slabikáři pod videem</a>.',
-  ini='Co zůstalo v&nbsp;jiných', anon='anonymně', f_st='Vaše slova', f_h='Co ve vás z&nbsp;této kapitoly zůstalo? Stačí jedna věta.',
+  ini='Jiní odpověděli', anon='anonymně', f_st='Vaše slova', f_h='Co ve vás z&nbsp;této kapitoly zůstalo? Stačí jedna věta.',
   f_meno='Jméno nebo přezdívka (nepovinné)', f_leg='Co s&nbsp;tím můžeme udělat?',
   f_tim='Jen si to přečíst v&nbsp;týmu Kompasu a&nbsp;poslat Gaborovi', f_web='Zveřejnit tady na stránce bez jména', f_meno_r='Zveřejnit i&nbsp;s&nbsp;mým jménem',
   f_socky='Můžete to použít i&nbsp;na sociálních sítích Kompasu Regenerace. Pokud jste vybrali „bez jména“, i&nbsp;tam bude bez jména.',
   c_h='Co ve vás z&nbsp;večera zůstalo?',
   c_p='Byli jste na večeru naživo nebo jste si záznam už pustili? Stačí jedna věta: co vás zasáhlo, co jste pochopili, s&nbsp;čím odcházíte.',
   f_h0='Napište jednu větu',
-  podel='Podělit se, co ve mně z&nbsp;této kapitoly zůstalo',
+  podel='Odpovědět i&nbsp;ostatním',
+  f_hk='Vaše odpověď, stačí jedna věta:',
+  f_dik_web='Děkujeme. Vaše slova jsou už na stránce a&nbsp;můžou někomu pomoct.',
+  stopy='Touto kapitolou už prošlo {n} lidí.', stopy_naj='Nejvíc {s}.',
+  skupiny={'adhd': 'lidí s&nbsp;ADHD', 'rodic': 'rodičů', 'partner': 'partnerů a&nbsp;blízkých', 'zistujem': 'těch, kdo zjišťují, jestli se jich to týká'},
+  blizky_tl='Poslat otázku blízkému', blizky_ok='Text zprávy je zkopírovaný. Vložte ho do zprávy pro blízkého.',
+  blizky_txt='Koukám na záznam večera s Gaborem Matém o ADHD. Je v něm otázka, o které bychom si mohli promluvit:',
+  blizky_url='Záznam je zdarma:',
+  most='Chcete si o&nbsp;tom promluvit i&nbsp;s&nbsp;dalšími lidmi? <a href="#januar">V&nbsp;lednu se potkáme v&nbsp;Kruzích.</a>',
   f_preco_k='Proč sbíráme vaše slova, píšeme <a href="#vase-slova">nahoře pod videem</a>.',
   f_preco_h='Proč sbíráme vaše slova',
   f_preco='Mnoho lidí s&nbsp;ADHD a&nbsp;jejich blízkých si dlouho myslí, že jsou v&nbsp;tom sami. Když si někdo přečte, co prožívá jiný člověk, často poprvé ucítí, že mu někdo rozumí. Vaše jedna věta může být přesně to, co potřebuje slyšet. Proto je s&nbsp;vaším souhlasem sdílíme dál, tady na stránce i&nbsp;na sociálních sítích, bez jména. Tak spolu tvoříme svět, ve kterém člověk není se svým trápením sám.',
   f_vyber='Vyberte prosím, co s&nbsp;vašimi slovy můžeme udělat.',
-  f_pozn='Prosím, nepište jména jiných lidí ani nic, podle čeho by vás někdo poznal. Každý text nejdřív přečte člověk z&nbsp;našeho týmu. Pokud budete chtít svůj text stáhnout, napište na michal@kompasregeneracie.sk. Víc v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany soukromí</a>. Když je vám těžko, krizové linky jsou níže na stránce.',
+  f_pozn='Prosím, nepište jména jiných lidí ani nic, podle čeho by vás někdo poznal. Text se na stránce ukáže hned, nevhodné texty skryjeme. Pokud budete chtít svůj text stáhnout, napište na michal@kompasregeneracie.sk. Víc v&nbsp;<a href="/ochrana-sukromia/">zásadách ochrany soukromí</a>. Když je vám těžko, krizové linky jsou níže na stránce.',
   f_tl='Odeslat', f_dik='Děkujeme. Vaše slova jsme dostali a&nbsp;s&nbsp;úctou je přečteme.', f_chyba='Nepodařilo se odeslat. Zkuste to prosím za chvíli znovu.', f_kratke='Napište prosím aspoň pár slov.',
   pocet='Co v&nbsp;nich zůstalo, už napsalo <b data-pribehov>0</b> lidí.'),
 }
@@ -322,12 +338,14 @@ def kapitola(i, k, lang):
         <div class="slab-tri">
           <div class="karta karta--salvia"><p class="stitok">{t['ot']}</p><p class="slab-otazka">{d['ot']}</p></div>
           <div class="karta karta--broskyna"><p class="stitok">{t['sk']}</p><p>{d['sk_']}</p></div>
-          <div class="karta"><p class="stitok">{t['roz']}</p><p class="slab-otazka">{d['roz']}</p></div>
+          <div class="karta"><p class="stitok">{t['roz']}</p><p class="slab-otazka">{d['roz']}</p><button class="tl tl--druhe tl--male slab-blizky" type="button" data-kap="{i}" hidden>{t['blizky_tl']}</button><p class="slab-mala slab-blizky-ok" role="status" hidden>{t['blizky_ok']}</p></div>
         </div>
         {kompas}
         {kniha_kap(i, lang)}
-        {pribeh(i, lang)}
+        {pribeh(i, lang, d['ot'])}
+        <p class="slab-most">{t['most']}</p>
         <button class="tl tl--druhe tl--male slab-hotovo" type="button" data-kap="{i}" data-a="{t['hotovo']}" data-b="{t['hotovo_je']} ✓" hidden>{t['hotovo']}</button>
+        <p class="slab-stopy" data-kap="{i}" hidden></p>
       </div>
     </details>'''
 
@@ -350,12 +368,12 @@ def celkovo(lang):
   </div>
 </section>'''
 
-def pribeh(i, lang):
+def pribeh(i, lang, otazka=None):
     t = T[lang]
-    nad = t['f_h0'] if i == 0 else t['f_h']
+    nad = t['f_h0'] if i == 0 else f'{otazka}<span class="slab-form__pod">{t["f_hk"]}</span>'
     preco = '' if i == 0 else f'<p class="slab-mala">{t["f_preco_k"]}</p>'
     vnutro = f'''
-          <form class="slab-form" data-kap="{i}" data-jazyk="{lang}" data-dik="{t['f_dik']}" data-chyba="{t['f_chyba']}" data-kratke="{t['f_kratke']}" data-vyber="{t['f_vyber']}" hidden novalidate>
+          <form class="slab-form" data-kap="{i}" data-jazyk="{lang}" data-dik="{t['f_dik']}" data-dik-web="{t['f_dik_web']}" data-chyba="{t['f_chyba']}" data-kratke="{t['f_kratke']}" data-vyber="{t['f_vyber']}" hidden novalidate>
             <label for="p{i}" class="slab-form__h">{nad}</label>
             <textarea id="p{i}" name="text" rows="3" maxlength="900"></textarea>
             <label for="m{i}">{t['f_meno']}</label>
@@ -382,10 +400,17 @@ def pribeh(i, lang):
 
 def html(lang):
     t = T[lang]
-    volby = ''.join(f'<li><button type="button" data-kap="{n}">{s}</button></li>' for s, n in t['volby'])
+    volby = ''.join(f'<li><button type="button" data-kap="{n}" data-kto="{kto}">{s}</button></li>' for (s, n), kto in zip(t['volby'], ['adhd', 'rodic', 'partner', 'zistujem']))
     kap = '\n    '.join(kapitola(i + 1, k, lang) for i, k in enumerate(KAP))
     knihy = ''.join(f'<li>{kniha_a(k, lang, "slab-kniha__n")}<span>{v[2]}</span></li>' for k, v in t['knihy'].items())
-    return f'''<section class="sekcia slab" id="slabikar" aria-labelledby="n-slab">
+    import json as _j, html as _h, re as _re
+    cisty = lambda x: _h.unescape(_re.sub(r'<[^>]+>', '', x))
+    data = _j.dumps({'stopy': cisty(t['stopy']), 'naj': cisty(t['stopy_naj']), 'skupiny': {k: cisty(v) for k, v in t['skupiny'].items()},
+                     'blizky': cisty(t['blizky_txt']), 'url': cisty(t['blizky_url']),
+                     'odkaz': 'https://kompasregeneracie.sk' + ('/cz' if lang == 'cs' else '') + '/gabor-qa/',
+                     'roz': {i + 1: cisty(k[lang]['roz']) for i, k in enumerate(KAP)}}, ensure_ascii=False).replace('</', '<\\/')
+    return f'''<script type="application/json" id="slab-data">{data}</script>
+<section class="sekcia slab" id="slabikar" aria-labelledby="n-slab">
   <div class="obal obal--uzky">
     <p class="stitok">{t['st']}</p>
     <h2 id="n-slab">{t['h']}</h2>

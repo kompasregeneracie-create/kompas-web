@@ -2,8 +2,9 @@
 /**
  * Príbehy zo šlabikára (Gabor Maté: Porozumieť ADHD) – „Čo vo vás ostalo?“
  * Ľudia píšu pri kapitolách šlabikára na /gabor-qa/nazivo/ (SK aj CZ).
- * Nič sa nezverejní samo: každý príbeh najprv prečíta Michal alebo Sergej na /gabor-qa/pribehy/schvalit/.
- * Na stránke sa ukáže len schválený príbeh, pri ktorom človek súhlasil so zverejnením.
+ * Od 20. 12. 2026 (rozhodnutie Michala) sa príbehy zverejňujú hneď, bez schvaľovania, ak človek súhlasil so zverejnením.
+ * Výnimka: príbeh s krízovými slovami čaká, kým ho niekto prečíta (a príde o ňom mail). Nevhodný príbeh sa dá skryť na /gabor-qa/pribehy/schvalit/.
+ * Stopy: anonymné počty „Mám prejdené“ pri kapitolách (akcia stopa), bez mien a e-mailov.
  * Dáta sú v data/ (zvonka neprístupné), verejný výber v verejne.json.
  * Kľúč na schvaľovanie je ten istý ako pri otázkach pre Gabora.
  */
@@ -33,15 +34,19 @@ function zapis(string $cesta, string $obsah): void {
   $t = $cesta . '.tmp';
   if (file_put_contents($t, $obsah) === false || !rename($t, $cesta)) von(['chyba' => 'server'], 500);
 }
+function verejny(array $p): bool {
+  if ($p['suhlas'] === 'tim' || $p['stav'] === 'skryty') return false;
+  return $p['stav'] === 'ok' || empty($p['kriza']);   // krízový čaká na prečítanie
+}
 function verejne(): void {
   global $s;
   $v = []; $pocet = 0; $kap = [];
   foreach ($s['pribehy'] as $p) {
     if ($p['stav'] !== 'skryty') { $pocet++; $kap[$p['kap']] = ($kap[$p['kap']] ?? 0) + 1; }
-    if ($p['stav'] === 'ok' && $p['suhlas'] !== 'tim')
+    if (verejny($p))
       $v[] = ['id' => $p['id'], 'kap' => $p['kap'], 'text' => $p['text'], 'meno' => $p['suhlas'] === 'meno' ? $p['meno'] : '', 'jazyk' => $p['jazyk']];
   }
-  zapis(__DIR__ . '/verejne.json', json_encode(['pocet' => $pocet, 'kapitoly' => $kap, 'pribehy' => array_reverse($v)], JSON_UNESCAPED_UNICODE));
+  zapis(__DIR__ . '/verejne.json', json_encode(['pocet' => $pocet, 'kapitoly' => $kap, 'pribehy' => array_reverse($v), 'stopy' => (object)($s['stopy'] ?? [])], JSON_UNESCAPED_UNICODE));
 }
 function uloz(): void { global $s, $subor; zapis($subor, json_encode($s, JSON_UNESCAPED_UNICODE)); verejne(); }
 if (!is_file(__DIR__ . '/verejne.json')) verejne();
@@ -57,6 +62,25 @@ if ($akcia === 'admin') {
     unset($p); uloz();
   }
   von(['pribehy' => array_values($s['pribehy'])]);
+}
+
+if ($akcia === 'stopa') {
+  // „Mám prejdené“: jedna stopa za kapitolu z jednej IP adresy za deň, bez mien
+  $kap = (int)($_POST['kap'] ?? 0);
+  if ($kap < 1 || $kap > 6) von(['chyba' => 'kap'], 400);
+  $kto = in_array($_POST['kto'] ?? '', ['adhd', 'rodic', 'partner', 'zistujem'], true) ? $_POST['kto'] : 'iny';
+  $den = date('Ymd');
+  $kluc = substr(hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . "kompas-stopy-$den-$kap"), 0, 16);
+  $s['stopy_ip'] = array_filter($s['stopy_ip'] ?? [], function ($d) use ($den) { return $d === $den; });
+  if (!isset($s['stopy_ip'][$kluc])) {
+    $s['stopy_ip'][$kluc] = $den;
+    $st = $s['stopy'][$kap] ?? ['spolu' => 0, 'skupiny' => []];
+    $st['spolu']++;
+    $st['skupiny'][$kto] = ($st['skupiny'][$kto] ?? 0) + 1;
+    $s['stopy'][$kap] = $st;
+    uloz();
+  }
+  von(['ok' => true]);
 }
 
 if ($akcia !== 'pribeh') von(['chyba' => 'akcia'], 400);
