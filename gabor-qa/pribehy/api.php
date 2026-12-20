@@ -11,7 +11,7 @@
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
-const KLUC_HASH = '453ac9c5f574a235b43d0521e742448a0bdc5e64dfff66eab9cda24eaa1707f8';
+const KLUC_HASH = '87392f5aacd4ceb33af06732de15b2e88e4d53dbf69d2a108f5ebb7f679075e8';
 const MAX_ZNAKOV = 900;
 const LIMIT_POCET = 5;     // max. príbehov z jednej IP adresy…
 const LIMIT_OKNO = 600;    // …za 10 minút
