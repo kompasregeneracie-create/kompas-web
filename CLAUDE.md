@@ -28,7 +28,7 @@
 - Lokálne testovať cez server (`python3 -m http.server`), lebo odkazy na `cz/` a `en/` cez file:// nefungujú.
 
 ## Záznam z večera s Gaborom je za bránou
-- Stránky záznamu (`gabor-qa/nazivo/`, `/en/`, CZ) sa generujú cez `tools/nazivo.py` do zamknutého priečinka `gabor-qa/zaznam/`. V `nazivo/` leží len `index.php`, ktorý volá `gabor-qa/brana.php`. Nikdy nedávať záznam ako `index.html` do `nazivo/`.
+- Stránky záznamu (`gabor-qa/nazivo/`, `/en/`, CZ) sa generujú cez `tools/nazivo.py` do `gabor-qa/zaznam/<id>.php` (priamo cez adresu dá 403, ukáže ho len `gabor-qa/brana.php`). V `nazivo/` leží `index.php` (volá bránu) a prázdny zástupca `index.html` (len presmeruje na `index.php`; prepíše starý verejný súbor na hosting, lebo nahratie ZIP-u nič nemaže a `index.html` má pred `index.php` prednosť). Nikdy nedávať skutočný záznam ako `index.html` do `nazivo/` ani do `zaznam/*.html`.
 - Pustí len registrovaných: cookie po registrácii (`registracia.php`), osobný odkaz `?k=` alebo overenie e-mailu (`overenie.php`, hľadá v `odtlacky.dat`). Ostatní vidia výzvu na registráciu. Rozhodol Michal 21. 12. 2026.
 - Po zmene vždy otestuj: bez cookie ukáže bránu (a v kóde nie je odkaz na YouTube), po registrácii ukáže záznam.
 

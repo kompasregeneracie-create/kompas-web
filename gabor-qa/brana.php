@@ -6,7 +6,7 @@
  *   1) sa práve zaregistroval (registracia.php mu nastaví cookie),
  *   2) prišiel cez osobný odkaz z e-mailu (?k=…), alebo
  *   3) napísal e-mail, ktorý u nás už je zaregistrovaný (overenie.php).
- * Ostatní vidia výzvu na registráciu. Obsah stránok leží v gabor-qa/zaznam/ (cez prehliadač zamknuté).
+ * Ostatní vidia výzvu na registráciu. Obsah stránok leží v gabor-qa/zaznam/*.php (priamo cez adresu dá 403, ukáže ho len táto brána).
  *
  * Cookie je podpísané tajným kľúčom zo se-config.php, platí 180 dní a nenesie e-mail.
  * Ak tajný kľúč na hostingu chýba, brána sa nezatvorí (stránka sa ukáže), aby registrovaných nezamkla.
@@ -71,20 +71,20 @@ function brana(string $jazyk, string $id): void {
     header('X-LiteSpeed-Cache-Control: no-cache');
     header('X-Robots-Tag: noindex, nofollow');
     header('X-Content-Type-Options: nosniff');
-    $subor = __DIR__ . '/zaznam/' . $id . '.html';
+    $subor = __DIR__ . '/zaznam/' . $id . '.php';
     if (!is_file($subor)) { http_response_code(404); echo 'Stránka sa nenašla.'; exit; }
 
     // osobný odkaz z e-mailu: ?k=… → cookie a čistá adresa (kód sa nezdieľa spolu s adresou)
     $kod = (string)($_GET['k'] ?? '');
     if ($kod !== '' && precitaj_kod($kod) !== null) {
         brana_nastav_cookie();
-        $cesta = strtok((string)($_SERVER['REQUEST_URI'] ?? '/'), '?');
+        $cesta = preg_replace('~index\.php$~', '', (string)strtok((string)($_SERVER['REQUEST_URI'] ?? '/'), '?'));
         header('Location: ' . $cesta, true, 303);
         exit;
     }
 
-    if (kluc() === null) { error_log('[kompas brana] chýba tajny_kluc, brána je otvorená'); readfile($subor); exit; }
-    if (brana_ma_cookie()) { readfile($subor); exit; }
+    if (kluc() === null) { error_log('[kompas brana] chýba tajny_kluc, brána je otvorená'); define('BRANA_OK', 1); include $subor; exit; }
+    if (brana_ma_cookie()) { define('BRANA_OK', 1); include $subor; exit; }
 
     // zatvorené: výzva na registráciu
     $t = brana_texty($jazyk);
@@ -96,7 +96,7 @@ function brana(string $jazyk, string $id): void {
     if (isset($_GET['limit'])) $hlaska = $t['limit'];
     $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     $nasa = $_SERVER['REQUEST_URI'] ?? '/';
-    $kam = strtok($nasa, '?');
+    $kam = preg_replace('~index\.php$~', '', (string)strtok($nasa, '?'));
     http_response_code(200);
     header('Content-Type: text/html; charset=utf-8');
     ?><!DOCTYPE html>
