@@ -5,7 +5,7 @@
  * Stránku uvidí len ten, kto:
  *   1) sa práve zaregistroval (registracia.php mu nastaví cookie),
  *   2) prišiel cez osobný odkaz z e-mailu (?k=…), alebo
- *   3) napísal e-mail, ktorý u nás už je zaregistrovaný (overenie.php).
+ *   3) napísal e-mail, ktorý je zaregistrovaný (overenie.php: najprv odtlačky z webu, potom zoznam 117 v SmartEmailingu).
  * Ostatní vidia výzvu na registráciu. Obsah stránok leží v gabor-qa/zaznam/*.php (priamo cez adresu dá 403, ukáže ho len táto brána).
  *
  * Cookie je podpísané tajným kľúčom zo se-config.php, platí 180 dní a nenesie e-mail.
@@ -17,6 +17,7 @@ require_once __DIR__ . '/kod.php';
 const BRANA_COOKIE = 'kompas_zaznam';
 const BRANA_DNI    = 180;
 const BRANA_ODTLACKY = __DIR__ . '/odtlacky.dat';   // sha256 e-mailov z registracia.php
+const ZOZNAM_REGISTROVANI = 117;                    // SmartEmailing: všetci registrovaní na večer s Gaborom
 
 function brana_podpis(string $exp): string {
     $k = kluc();
@@ -42,8 +43,35 @@ function brana_ma_cookie(): bool {
 }
 
 function brana_email_je_registrovany(string $email): bool {
-    $odtlacok = hash('sha256', 'kompas-gabor|' . mb_strtolower(trim($email)));
-    return is_file(BRANA_ODTLACKY) && strpos((string)@file_get_contents(BRANA_ODTLACKY), $odtlacok) !== false;
+    $email = mb_strtolower(trim($email));
+    // 1) rýchla cesta: odtlačky e-mailov zo skutočných registrácií cez web
+    $odtlacok = hash('sha256', 'kompas-gabor|' . $email);
+    if (is_file(BRANA_ODTLACKY) && strpos((string)@file_get_contents(BRANA_ODTLACKY), $odtlacok) !== false) return true;
+    // 2) poistka: zoznam registrovaných v SmartEmailingu (GET /contacts?emailaddress=…, člen zoznamu 117 so stavom confirmed).
+    //    Pri chybe spojenia alebo nečakanej odpovedi sa nepustí nikto (brána sa neotvorí).
+    $s = nastavenia();
+    if (!$s || empty($s['email']) || empty($s['api_kluc']) || !function_exists('curl_init')) return false;
+    $url = (string)($s['api_kontakty'] ?? 'https://app.smartemailing.cz/api/v3/contacts');
+    $ch = curl_init($url . '?limit=1&emailaddress=' . rawurlencode($email));
+    curl_setopt_array($ch, [
+        CURLOPT_HTTPHEADER => ['Accept: application/json'],
+        CURLOPT_USERPWD => trim((string)$s['email']) . ':' . trim((string)$s['api_kluc']),
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_TIMEOUT => 8,
+    ]);
+    $odp = curl_exec($ch);
+    $stav = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($stav !== 200 || !is_string($odp)) { error_log('[kompas brana] SmartEmailing overenie: ' . $stav); return false; }
+    $j = json_decode($odp, true);
+    $kontakty = is_array($j['data'] ?? null) ? $j['data'] : [];
+    if ($kontakty && isset($kontakty['emailaddress'])) $kontakty = [$kontakty];   // jeden kontakt bez poľa
+    foreach ($kontakty as $k) {
+        if (mb_strtolower((string)($k['emailaddress'] ?? '')) !== $email) continue;
+        foreach ((array)($k['contactlists'] ?? []) as $z) {
+            if ((int)($z['contactlist_id'] ?? 0) === ZOZNAM_REGISTROVANI && ($z['status'] ?? '') === 'confirmed') return true;
+        }
+    }
+    return false;
 }
 
 function brana_texty(string $jazyk): array {
