@@ -511,7 +511,8 @@ for (lang, kluc), var in V.items():
     os.makedirs(f"{K}/{t['cesta']}", exist_ok=True)
     open(f"{K}/{t['cesta']}/index.html", 'w', encoding='utf-8').write(
         '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-        '<meta http-equiv="refresh" content="0;url=index.php"><title>Záznam</title></head>'
+        '<noscript><meta http-equiv="refresh" content="0;url=index.php"></noscript><title>Záznam</title>'
+        '<script>location.replace("index.php" + location.search + location.hash)</script></head>'
         '<body><a href="index.php">Pokračovať na záznam</a></body></html>\n')
     hlbka = t['cesta'].count('/') + 1
     open(f"{K}/{t['cesta']}/index.php", 'w', encoding='utf-8').write(
