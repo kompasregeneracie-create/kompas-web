@@ -27,6 +27,11 @@
 - Štýly sú v `assets/kompas.css`, živá vrstva v `assets/kompas.js`, spoločné pre všetky jazyky. Po zmene štýlov alebo skriptu vždy spusti `python3 tools/preklad.py`, ktorý obnoví značku `?v=` pri odkazoch, aby prehliadače nebrali starú verziu z pamäte.
 - Lokálne testovať cez server (`python3 -m http.server`), lebo odkazy na `cz/` a `en/` cez file:// nefungujú.
 
+## Záznam z večera s Gaborom je za bránou
+- Stránky záznamu (`gabor-qa/nazivo/`, `/en/`, CZ) sa generujú cez `tools/nazivo.py` do zamknutého priečinka `gabor-qa/zaznam/`. V `nazivo/` leží len `index.php`, ktorý volá `gabor-qa/brana.php`. Nikdy nedávať záznam ako `index.html` do `nazivo/`.
+- Pustí len registrovaných: cookie po registrácii (`registracia.php`), osobný odkaz `?k=` alebo overenie e-mailu (`overenie.php`, hľadá v `odtlacky.dat`). Ostatní vidia výzvu na registráciu. Rozhodol Michal 21. 12. 2026.
+- Po zmene vždy otestuj: bez cookie ukáže bránu (a v kóde nie je odkaz na YouTube), po registrácii ukáže záznam.
+
 ## Postup pri zmene
 - Každú zmenu skontrolovať na mobile (390 px) aj počítači, bez chýb v konzole.
 - Kontrolovať aj susedov: celú sekciu a prvky nad a pod zmeneným prvkom, nie len prvok samotný (na mobile sú karty pod sebou a prvky z dvoch kariet sa môžu stretnúť).

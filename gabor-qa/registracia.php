@@ -18,7 +18,7 @@
  * v súbore se-config.php vedľa tohto skriptu, podľa vzoru se-config.example.php.
  */
 declare(strict_types=1);
-require __DIR__ . '/kod.php';   // osobný kód pre uvítaciu stránku a maily
+require __DIR__ . '/brana.php';   // osobný kód pre uvítaciu stránku a maily + brána k záznamu (kod.php sa načíta cez ňu)
 
 const ZOZNAM_VSETCI = 117;
 const ZOZNAM_KRUH   = 120;   // potvrdené miesta v kruhoch (ručne)
@@ -152,6 +152,7 @@ if ($stav === 200 || $stav === 201) {
     $pocet = 0;
     $d = is_file(POCITADLO) ? json_decode((string)@file_get_contents(POCITADLO), true) : null;
     if (is_array($d)) $pocet = (int)($d['pocet'] ?? 0);
+    brana_nastav_cookie();   // po registrácii hneď pustí na záznam
     koniec(true, 'ok', 200, ['k' => $osobnyKod, 'pocet' => $pocet]);
 }
 

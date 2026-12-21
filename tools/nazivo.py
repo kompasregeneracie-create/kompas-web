@@ -501,8 +501,16 @@ for (lang, kluc), var in V.items():
     s = VZOR
     d = dict(t, lang=lang, css=css, js=js, slabikar=slabikar.html(lang), celkovo=slabikar.celkovo(lang), dalej=dalej(lang), uvod_video=slabikar.T[lang]['uvod_video'], ideme_js=json.dumps(t['ideme'], ensure_ascii=False), ideme_p_js=json.dumps(t['ideme_p'], ensure_ascii=False))
     for k, v in d.items(): s = s.replace('@'+k+'@', v)
+    # obsah leží v zamknutom priečinku gabor-qa/zaznam/ a ukáže ho len brána (gabor-qa/brana.php)
+    idz = ('cs' if lang == 'cs' else 'sk') + ('-en' if kluc == 'en' else '')
+    os.makedirs(f"{K}/gabor-qa/zaznam", exist_ok=True)
+    open(f"{K}/gabor-qa/zaznam/{idz}.html", 'w', encoding='utf-8').write(s)
     os.makedirs(f"{K}/{t['cesta']}", exist_ok=True)
-    open(f"{K}/{t['cesta']}/index.html", 'w', encoding='utf-8').write(s)
-    print(t['cesta'])
+    if os.path.exists(f"{K}/{t['cesta']}/index.html"): os.remove(f"{K}/{t['cesta']}/index.html")
+    hlbka = t['cesta'].count('/') + 1
+    open(f"{K}/{t['cesta']}/index.php", 'w', encoding='utf-8').write(
+        "<?php\n// Vyrobené cez tools/nazivo.py. Stránku ukáže brána len registrovaným.\nrequire '" + '/'.join(['..'] * hlbka) + "/gabor-qa/brana.php';\n"
+        "brana('" + ('cs' if lang == 'cs' else 'sk') + "', '" + idz + "');\n")
+    print(t['cesta'], '→ zaznam/' + idz + '.html')
 p = f'{K}/gabor-qa/nazivo/link.json'
 if not os.path.exists(p): open(p, 'w').write('{"sk": "", "en": ""}\n')
