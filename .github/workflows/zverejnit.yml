@@ -28,7 +28,7 @@ jobs:
       - name: Kontrola, či sú preklady aktuálne
         run: |
           python3 tools/preklad.py
-          git diff --exit-code -- cz en || (echo "Česká alebo anglická verzia nie je aktuálna. Spusti python3 tools/preklad.py a ulož zmeny." && exit 1)
+          git diff --exit-code -- cz en index.html clanky || (echo "Česká alebo anglická verzia nie je aktuálna. Spusti python3 tools/preklad.py a ulož zmeny." && exit 1)
 
       - name: Pripraviť SSH kľúč
         env:
@@ -48,7 +48,7 @@ jobs:
         run: |
           rsync -rlvz --checksum \
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
-            index.html cz en assets gabor-qa pod-povrchom saman komunita obrazky \
+            index.html cz en assets gabor-qa pod-povrchom saman komunita clanky obrazky \
             "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
 
       - name: Upratať kľúč

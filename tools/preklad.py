@@ -363,6 +363,7 @@ JAZYKY = {
 
 def vyrob(jazyk, stlpec):
     s = open(os.path.join(KOREN, 'index.html'), encoding='utf-8').read()
+    s = bez_len_sk(s)
     chyby = []
     if s.count(JAZYKY_SK) != 2:   # v hlavičke (počítač) a v paneli pri ikonke jazyka (mobil)
         chyby.append('prepínač jazykov v index.html sa zmenil, uprav JAZYKY_SK')
@@ -381,6 +382,13 @@ def vyrob(jazyk, stlpec):
     os.makedirs(os.path.join(KOREN, jazyk), exist_ok=True)
     open(os.path.join(KOREN, jazyk, 'index.html'), 'w', encoding='utf-8').write(s)
     print('hotovo:', jazyk + '/index.html')
+
+def bez_len_sk(s):
+    """Články sú zatiaľ len po slovensky: v CZ a EN sa ich bloky vynechajú a ostane pôvodný Blog."""
+    import re
+    s = re.sub(r'<!--LEN-SK-->.*?<!--/LEN-SK-->', '', s, flags=re.S)
+    return re.sub(r'<!--LEN-INE (.*?) LEN-INE-->', r'\1', s, flags=re.S)
+
 
 def znacka_verzie():
     """Za odkaz na kompas.css a kompas.js pridá ?v=… podľa obsahu súboru,
@@ -605,6 +613,8 @@ def vyrob_gabor():
     print('hotovo: cz/gabor-qa/index.html')
 
 if __name__ == '__main__':
+    import clanky
+    clanky.vyrob()
     znacka_verzie()
     vyrob('cz', 1)
     vyrob('en', 2)

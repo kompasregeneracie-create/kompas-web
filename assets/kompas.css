@@ -982,3 +982,90 @@ html:not(.js) .podujatie--vypredane .podujatie__pilier{margin-top:0}
 @media (min-width:821px){.info-pas--4{grid-template-columns:repeat(4,1fr)}}
 .podujatie__foto--plagat{height:auto;aspect-ratio:16/9;object-position:left center}
 .podujatie--foto .vypredane-stitok{left:auto;right:12px}
+
+/* =========================================================
+   ČLÁNKY · zoznam, stránka článku, pás na úvodnej stránke
+   ========================================================= */
+.skryte{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.clanky-uvod{padding-block:clamp(24px,5vh,56px) 0}
+.clanok-karta{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.clanok-karta__foto{display:block}
+.clanok-karta__foto img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
+.clanok-karta__telo{padding:clamp(22px,3vw,32px)}
+.clanok-karta__telo .stitok{margin-bottom:10px}
+.clanok-karta h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:12px}
+.clanok-udaje{font-size:.84rem!important;line-height:1.5!important;color:var(--salvia-text)}
+.clanok-karta .odkaz{display:inline-block;padding:8px 0}
+@media (min-width:900px){
+  .clanok-karta--velka{display:grid;grid-template-columns:1.2fr 1fr;align-items:center}
+  .clanok-karta--velka .clanok-karta__foto{height:100%}
+}
+.clanky-mriezka{margin-top:22px}
+.clanky-este{text-align:center}
+.clanky-pata{padding:0;margin-top:clamp(40px,6vw,72px)}
+.clanky-pata .paticka{margin-top:0;border-top:0}
+
+.clanok-uvod{padding-top:clamp(12px,3vh,32px);padding-bottom:clamp(20px,3vw,32px)}
+.clanok-uvod h1{font-size:clamp(2.3rem,6vw,4rem)}
+.clanok-uvod .stitok a{text-decoration:none}
+.clanok-podnadpis{font-weight:600;font-size:clamp(1.15rem,2.2vw,1.4rem);line-height:1.45;color:var(--salvia-text);margin:14px 0 22px}
+.autor{display:flex;align-items:center;gap:14px}
+.autor img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.autor p{margin:0}
+.ukazka-pas{margin-bottom:18px}
+
+.clanok-text{font-size:1.0625rem}
+.clanok-text>p,.clanok-text>.clen{max-width:62ch}
+.clanok-text .perex{font-size:clamp(1.15rem,2vw,1.3rem);line-height:1.6}
+.clanok-text h2{font-size:clamp(1.6rem,3.6vw,2.2rem);margin:clamp(52px,8vw,80px) 0 20px}
+.kotva{font-family:var(--pismo-text);font-size:.6em;color:var(--salvia);text-decoration:none;padding:6px 8px}
+.pozn{line-height:0;margin-left:2px}
+.pozn a{display:inline-block;padding:2px 4px;font-weight:600;color:var(--salvia-text)}
+.nadych-foto{position:relative;z-index:2;margin:clamp(32px,6vw,56px) calc(50% - 50vw);width:100vw}
+.nadych-foto img{display:block;width:100%;height:auto;max-width:1120px;margin-inline:auto;aspect-ratio:16/9;object-fit:cover}
+.nadych-foto figcaption,.video figcaption,.graf figcaption{font-size:.8rem;line-height:1.5;color:var(--salvia-text);margin-top:8px}
+.nadych-foto figcaption{max-width:1120px;margin-inline:auto;padding-inline:20px}
+@media (max-width:640px){.nadych-foto img{aspect-ratio:4/3}}
+.clanok>.nadych-foto{margin-top:0;width:100%;margin-inline:0}
+@media (min-width:1180px){.nadych-foto img{border-radius:var(--r-velky)}}
+.velke-cislo{margin:36px 0;border-top:1px solid var(--salvia-hlbsia);border-bottom:1px solid var(--salvia-hlbsia);padding:28px 0;text-align:center}
+.velke-cislo .cislo{font-size:clamp(3.6rem,17vw,7rem)}
+.velke-cislo p{margin:12px auto 0;max-width:34ch}
+.graf{margin:36px 0}
+.graf__svg{display:block;width:100%;height:auto;font:600 13px var(--pismo-text);fill:var(--salvia-text)}
+.graf__os{stroke:var(--salvia-hlbsia);stroke-width:1}
+.graf__plocha{fill:var(--salvia);opacity:.16}
+.graf__ciara{fill:none;stroke:var(--les);stroke-width:2;stroke-linejoin:round}
+.graf__bod{fill:var(--les)}
+/* rámik „Čo máme v rukách“ · hlavný opakujúci sa prvok */
+.ruky{margin:36px 0 0;background:var(--salvia-jemna);border-radius:var(--r);padding:clamp(20px,4vw,28px);border-left:6px solid var(--les)}
+.ruky__nazov{font-family:var(--pismo-nadpis);font-size:1.45rem;font-weight:600;line-height:1.15;margin-bottom:10px}
+.ruky__kam{margin-top:14px;padding-top:12px;border-top:1px solid var(--salvia);font-size:.92rem;line-height:1.5}
+.ruky__kam a{display:inline-block;padding:6px 0;font-weight:600}
+.ruky__kam a::after{content:" →"}
+.krabica{margin:28px 0 0;background:var(--broskyna);box-shadow:none}
+.krabica ul{padding-left:1.15em;margin:0 0 14px;display:grid;gap:6px}
+.video{margin:28px 0}
+.video__nahlad,.video iframe{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r);background:var(--les);color:var(--krem);text-decoration:none;font-weight:600}
+.video__hrat{width:64px;height:64px;border-radius:50%;background:var(--krem);position:relative}
+.video__hrat::after{content:"";position:absolute;left:25px;top:19px;border-left:20px solid var(--les);border-top:13px solid transparent;border-bottom:13px solid transparent}
+.v-clanku,.clanok-zdroje{border-top:1px solid var(--salvia-hlbsia);border-bottom:1px solid var(--salvia-hlbsia);margin:0 0 28px}
+.clanok-zdroje{margin-top:clamp(48px,7vw,72px);font-size:.9rem}
+.v-clanku summary,.clanok-zdroje summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:48px}
+.v-clanku li,.clanok-zdroje li{padding:5px 0;line-height:1.5;overflow-wrap:anywhere}
+.clanok-zdroje li:target{background:var(--broskyna)}
+.spat{display:inline-block;padding:0 8px;text-decoration:none}
+.clanok-koniec{margin-top:48px;text-align:center}
+.clanok-koniec .citat{margin:0 auto;font-size:clamp(1.3rem,3vw,1.7rem)}
+.clanok-koniec .tlacidla{justify-content:center}
+.zdielat__sprava{margin-top:12px;font-size:.92rem;font-weight:600}
+.citanie-ukazovatel{position:fixed;left:0;right:0;top:0;height:3px;z-index:60}
+.citanie-ukazovatel span{display:block;height:100%;background:var(--salvia);transform-origin:0 50%;transform:scaleX(0)}
+.citanie-ostava{position:fixed;right:12px;bottom:12px;z-index:60;margin:0;background:var(--les);color:var(--krem);border-radius:999px;padding:4px 12px;font-size:.75rem;line-height:1.5}
+.citanie-ostava[hidden],.citanie-ukazovatel[hidden]{display:none}
+/* šiesta položka menu: nezalamovať; na užšej obrazovke sú Články len v pätičke a na úvodnej stránke */
+.menu{gap:clamp(14px,1.7vw,26px)}
+.menu a{white-space:nowrap}
+.logo img{flex:none}
+@media (min-width:761px) and (max-width:979px){.menu a[href$="clanky/"]{display:none}.hlavicka .logo img{height:24px}}
+.velke-cislo .cislo{letter-spacing:.02em}

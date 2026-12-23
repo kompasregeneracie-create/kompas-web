@@ -44,3 +44,9 @@
 - Každý čet, ktorý mení web, najprv spraví `git pull` a na konci svoje zmeny pošle na GitHub (`git push`).
 - ZIP na nahratie sa robí len z GitHubu po pushi (`python3 tools/balik.py`).
 - Keď čet nemôže zapisovať na GitHub, ZIP nerobí a povie to Michalovi. Inak nahratý ZIP prepíše zmeny z iných četov (13. 12. 2026 sa tak stratila cookie lišta a Meta pixel).
+
+## Články
+- Stránky v `clanky/` sa neupravujú ručne: vyrába ich `tools/clanky.py` (spúšťa ho `tools/preklad.py`). Text článku je v `tools/clanky-zdroj/`, zoznam článkov a prepojenia „Čo máme v rukách“ v `tools/clanky.py`.
+- Zatiaľ len po slovensky: bloky `<!--LEN-SK-->` v index.html sa do CZ a EN neprenesú.
+- Kým má článok `ukazka=True`, stránka má štítok ukážky a noindex. Vetvu `clanky` nezlučovať do main bez Michalovho súhlasu.
+- Pri zverejnení ešte presmerovať starú adresu /blog/ na /clanky/ (na hostingu, najprv overiť WordPress).
