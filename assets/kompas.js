@@ -832,6 +832,23 @@
 
   // REGISTRÁCIA · odošle sa na pozadí, človek ostáva na stránke v našom dizajne.
   // Bez JavaScriptu sa formulár odošle normálne a skript ho vráti späť s ?registracia=…
+  // novinky (pás Newsletter): komunita/novinky.php → SmartEmailing
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-novinky]'), function(f){
+    var sp = f.querySelector('.formular__sprava'), tl = f.querySelector('button[type=submit]');
+    function hlaska(ok, kod){
+      if(sp) sp.textContent = f.getAttribute(ok ? 'data-ok' : (kod === 'email' ? 'data-email' : 'data-chyba'));
+      if(ok){ f.classList.add('formular--hotovo'); if(window.umami) umami.track('novinky'); }
+    }
+    var v = /[?&]novinky=([a-z]+)/.exec(location.search); if(v) hlaska(v[1] === 'ok', v[1]);
+    if(!window.fetch || !window.FormData) return;
+    f.addEventListener('submit', function(e){
+      e.preventDefault(); if(tl.disabled) return;
+      tl.disabled = true; if(sp) sp.textContent = f.getAttribute('data-caka');
+      fetch(f.action, {method:'POST', body:new FormData(f), headers:{'Accept':'application/json'}})
+        .then(function(r){ return r.json(); }).then(function(d){ hlaska(d && d.ok, d && d.kod); })
+        .catch(function(){ hlaska(false, 'server'); }).then(function(){ tl.disabled = false; });
+    });
+  });
   var reg = document.querySelectorAll('form[data-registracia]');
   // partnerský odkaz (?ref=bmu): zapamätá sa, odošle s registráciou a ukáže políčko partnera
   var ref = '';

@@ -1,0 +1,92 @@
+/* Články: ukazovateľ čítania, zdieľanie, video až po ťuknutí. Bez JavaScriptu stránka funguje aj tak. */
+(function(){
+  'use strict';
+  var cl = document.querySelector('.clanok'); if(!cl) return;
+  var min = +cl.getAttribute('data-minuty') || 1;
+  var lista = document.querySelector('.citanie');
+  if(lista) zastavky(); else ukazovatel();
+
+  // článok bez zastávok: tenký pásik hore a zostávajúci čas dole
+  function ukazovatel(){
+    var pas = document.querySelector('.citanie-ukazovatel'), ost = document.querySelector('.citanie-ostava'); if(!pas) return;
+    function skrol(){
+      var r = cl.getBoundingClientRect(), dl = r.height - innerHeight; if(dl <= 0) return;
+      var p = Math.min(1, Math.max(0, -r.top / dl));
+      pas.hidden = false; pas.firstChild.style.transform = 'scaleX(' + p + ')';
+      ost.hidden = !(p > .04 && p < .93);
+      ost.textContent = 'ešte ' + Math.max(1, Math.round(min * (1 - p))) + ' min';
+    }
+    addEventListener('scroll', skrol, {passive:true}); skrol();
+  }
+
+  // článok so zastávkami: lišta hore (3 z 8 · Klíma · ešte 11 min), dieliky podľa dĺžky, po ťuknutí zoznam
+  function zastavky(){
+    var tl = lista.querySelector('button'), kde = lista.querySelector('.citanie__kde'), ost = lista.querySelector('.citanie__ostava');
+    var pas = lista.querySelector('.citanie__pas'), zoz = lista.querySelector('.citanie__zoznam');
+    var odk = document.querySelectorAll('.zastavky a'), telo = document.querySelector('.clanok-text');
+    var koniec = document.querySelector('.clanok-zdroje') || document.querySelector('.clanok-koniec'), hl = document.querySelector('.hlavicka');
+    var uvod = +lista.getAttribute('data-uvod') || 0, spolu = uvod, z = [], teraz = -2, videne = {};
+    Array.prototype.forEach.call(odk, function(a, i){
+      var id = a.getAttribute('href').slice(1), w = +a.getAttribute('data-slova'), d = document.createElement('span'), li = a.parentNode.cloneNode(true);
+      d.style.flexGrow = w; d.appendChild(document.createElement('i')); pas.appendChild(d); zoz.appendChild(li);
+      spolu += w; z.push({h:document.getElementById(id), w:w, d:d.firstChild, a:li.firstChild, n:a.querySelector('span').textContent});
+    });
+    function otvor(ano){ zoz.hidden = !ano; tl.setAttribute('aria-expanded', ano ? 'true' : 'false'); lista.classList.toggle('citanie--otvorene', ano); }
+    tl.addEventListener('click', function(){ otvor(zoz.hidden); });
+    zoz.addEventListener('click', function(e){ if(e.target.closest('a')) otvor(false); });
+    document.addEventListener('click', function(e){ if(!zoz.hidden && !lista.contains(e.target)) otvor(false); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !zoz.hidden){ otvor(false); tl.focus(); } });
+    function skrol(){
+      cakaj = false;
+      var ciara = innerHeight * .45, zac = telo.getBoundingClientRect().top, kon = koniec.getBoundingClientRect().top, i, t = -1, preslo = 0;
+      var body = z.map(function(x){ return x.h.getBoundingClientRect().top; }); body.push(kon);
+      for(i = 0; i < z.length; i++) if(body[i] <= ciara) t = i;
+      function podiel(a, b){ return Math.min(1, Math.max(0, (ciara - a) / Math.max(1, b - a))); }
+      preslo = uvod * podiel(zac, body[0]);
+      for(i = 0; i < z.length; i++){ var p = podiel(body[i], body[i + 1]); preslo += z[i].w * p; z[i].d.style.transform = 'scaleX(' + p + ')'; }
+      var vidno = zac < 0 && kon > 80;
+      if(!vidno && !zoz.hidden) otvor(false);
+      lista.hidden = !vidno;
+      ost.textContent = 'ešte ' + Math.max(1, Math.round(min * (1 - preslo / spolu))) + ' min';
+      if(t !== teraz){
+        teraz = t; kde.innerHTML = '';
+        if(t < 0) kde.textContent = 'Úvod'; else { var b = document.createElement('b'); b.textContent = (t + 1) + ' z ' + z.length; kde.appendChild(b); kde.appendChild(document.createTextNode(' · ' + z[t].n)); }
+        z.forEach(function(x, k){ x.a.classList.toggle('je', k === t); x.a.classList.toggle('bolo', k < t); if(k === t) x.a.setAttribute('aria-current', 'true'); else x.a.removeAttribute('aria-current'); });
+      }
+      // anonymné počítanie: po ktorú zastávku ľudia dočítajú (bez cookies)
+      if(t >= 0 && !videne[t] && window.umami){ videne[t] = 1; umami.track('zastavka', {cislo:t + 1, nazov:z[t].n}); }
+      if(kon < innerHeight && !videne.k && window.umami){ videne.k = 1; umami.track('clanok-docitany'); }
+    }
+    var cakaj = false;
+    function naplanuj(){ if(!cakaj){ cakaj = true; requestAnimationFrame(skrol); } }
+    // keď sa pri skrolovaní nahor vráti menu webu, lišta sa posunie pod neho
+    function podMenu(){ lista.style.transform = hl && !hl.classList.contains('skryta') ? 'translateY(' + hl.offsetHeight + 'px)' : ''; }
+    if(hl && window.MutationObserver) new MutationObserver(podMenu).observe(hl, {attributes:true, attributeFilter:['class']});
+    addEventListener('scroll', naplanuj, {passive:true}); addEventListener('resize', function(){ podMenu(); naplanuj(); }); podMenu(); skrol();
+  }
+
+  // staršie prehliadače samy nerozbalia zoznam zdrojov pri skoku z čísla v texte
+  var zd = document.querySelector('.clanok-zdroje');
+  Array.prototype.forEach.call(document.querySelectorAll('.pozn a'), function(a){
+    a.addEventListener('click', function(){ if(zd) zd.open = true; });
+  });
+
+  var z = document.querySelector('.zdielat');
+  if(z) z.addEventListener('click', function(e){
+    var url = document.querySelector('link[rel="canonical"]').href, titul = document.querySelector('h1').textContent;
+    var sp = document.querySelector('.zdielat__sprava');
+    if(navigator.share){ e.preventDefault(); navigator.share({title:titul, url:url}).catch(function(){}); }
+    else if(navigator.clipboard){ e.preventDefault(); navigator.clipboard.writeText(url).then(function(){ sp.textContent = 'Odkaz je skopírovaný.'; }, function(){ location.href = z.href; }); }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-video]'), function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-video') + '?autoplay=1';
+      f.title = a.getAttribute('data-nazov'); f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      a.replaceWith(f);
+    });
+  });
+})();

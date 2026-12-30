@@ -36,7 +36,7 @@
     C (použitá ako nadpis sekcie Prečo práve teraz): „V dobe umelej inteligencie veríme v rozvoj ľudského potenciálu.“
   Miesta označené triedou .doplnit čakajú na údaj od Michala.
 -->
-<link rel="stylesheet" href="assets/kompas.css?v=c90ec179">
+<link rel="stylesheet" href="assets/kompas.css?v=6ba09af3">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b1449ffb-ae8c-48b8-b8af-92217741756c" data-domains="kompasregeneracie.sk,www.kompasregeneracie.sk"></script>
 <script defer src="/assets/suhlas.js?v=d74b8701"></script>
 </head>
@@ -60,6 +60,7 @@
         <a href="#co-robime">Čo robíme</a>
         <a href="#pripravujeme">Podujatia</a>
         <a href="komunita/">Ekodedina</a>
+        <!--LEN-SK--><a href="clanky/">Články</a><!--/LEN-SK-->
         <a href="#ludia">O nás</a>
         <a class="menu__hlavny" href="#spojme-sa">Kontakt</a>
       </nav>
@@ -79,6 +80,7 @@
       <a href="#co-robime">Čo robíme</a>
       <a href="#pripravujeme">Podujatia</a>
       <a href="komunita/">Ekodedina</a>
+      <!--LEN-SK--><a href="clanky/">Články</a><!--/LEN-SK-->
       <a href="#ludia">O nás</a>
       <a href="#spojme-sa">Kontakt</a>
     </nav>
@@ -156,12 +158,14 @@
         <h2 id="n-newsletter" class="h3">Zostaňme prepojení.</h2>
         <p>Pridajte sa k&nbsp;približne 5&nbsp;000 ľuďom. Pošleme vám pozvánky na podujatia a&nbsp;novinky z&nbsp;komunity.</p>
       </div>
-      <form class="newsletter__form" action="#" method="post" data-sprava="Prihlasovanie sa práve pripája. Ďakujeme za trpezlivosť.">
+      <form class="newsletter__form" action="/komunita/novinky.php" method="post" data-novinky data-ok="Ďakujeme. Ste prihlásení na novinky Kompasu." data-chyba="Nepodarilo sa to odoslať. Skúste to prosím o chvíľu znova alebo napíšte na michal@kompasregeneracie.sk." data-email="Skontrolujte prosím e-mailovú adresu." data-caka="Odosielam…">
+        <div class="pasca" aria-hidden="true"><label>Web <input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
         <label for="n-mail">E-mail</label>
         <div class="newsletter__riadok">
           <input id="n-mail" name="email" type="email" autocomplete="email" required placeholder="vas@email.sk">
           <button class="tl tl--hlavne" type="submit">Prihlásiť sa</button>
         </div>
+        <p class="gdpr">Prihlásením súhlasíte so zasielaním noviniek. Odhlásiť sa môžete kedykoľvek. <a href="https://kompasregeneracie.sk/ochrana-sukromia/">Ochrana súkromia</a></p>
         <p class="formular__sprava" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -365,6 +369,26 @@
   </div>
 </section>
 
+<!--LEN-SK-->
+<!--PAS-CLANKY-->
+<section class="sekcia" id="clanok" aria-labelledby="n-clanok">
+  <div class="obal">
+    <div class="hlava" data-rast><p class="stitok">Z&nbsp;Článkov</p><h2 id="n-clanok">Najnovší článok</h2></div>
+    <article class="karta clanok-karta clanok-karta--velka">
+  <a class="clanok-karta__foto" href="clanky/ako-sa-zorientovat-v-2027/" tabindex="-1" aria-hidden="true"><img src="clanky/obrazky/svitanie-800.webp" srcset="clanky/obrazky/svitanie-800.webp 800w, clanky/obrazky/svitanie-1400.webp 1400w" sizes="(min-width:900px) 560px, 100vw" alt="Kresba: svitanie nad horami" width="1400" height="933" loading="lazy"></a>
+  <div class="clanok-karta__telo">
+    <p class="stitok">Svet</p>
+    <h3>Svet sa trasie. Poďme postaviť lepší.</h3>
+    <p>AI, klíma, mier, elektrina a ceny sa hýbu naraz. Hľadám, ako spolu súvisia a čo máme vo vlastných rukách.</p>
+    <p class="clanok-udaje">Michal Marguš · <time datetime="2026-12-30">30. decembra 2026</time> · 17 min čítania</p>
+    <a class="odkaz" href="clanky/ako-sa-zorientovat-v-2027/">Čítať článok<span class="skryte">: Svet sa trasie. Poďme postaviť lepší.</span></a>
+  </div>
+</article>
+  </div>
+</section>
+<!--/PAS-CLANKY-->
+<!--/LEN-SK-->
+
 <div class="pas" aria-hidden="true"><span class="uzol dych-jas" style="--x:64%"></span></div>
 
 <!-- ===================== 8 · ĽUDIA ZA KOMPASOM ===================== -->
@@ -436,7 +460,7 @@
         <a class="odkaz" href="https://kompasregeneracie.sk/podporte-nas/">Ako darovať 2&nbsp;%</a>
       </div>
     </div>
-    <form class="formular" id="formular" action="#" method="post" data-rast data-sprava="Formulár sa práve pripája. Kým bude hotový, napíšte nám prosím na sociálnych sieťach.">
+    <form class="formular" id="formular" action="#" method="post" data-rast data-sprava="Formulár ešte pripájame. Napíšte nám prosím na michal@kompasregeneracie.sk.">
       <input type="hidden" id="f-tema" name="tema" value="">
       <label for="f-meno">Meno</label>
       <input id="f-meno" name="meno" type="text" autocomplete="name" required>
@@ -464,7 +488,8 @@
     <!-- ODKAZY NA STARÝ WEB · podstránky, ktoré zatiaľ bežia na WordPresse -->
     <div class="obal paticka__odkazy">
       <nav aria-label="Ďalšie stránky">
-        <a href="https://kompasregeneracie.sk/blog/">Blog</a>
+        <!--LEN-SK--><a href="clanky/">Články</a>
+        <a href="kruhy/">Kruhy</a><!--/LEN-SK--><!--LEN-INE <a href="https://kompasregeneracie.sk/blog/">Blog</a> LEN-INE-->
         <a href="https://kompasregeneracie.sk/gabor-mate/">Záznam konferencie s&nbsp;Gaborom Matém</a>
         <a href="https://kompasregeneracie.sk/najdi-v-sebe-pokoj/">Telo ako kompas</a>
         <a href="https://kompasregeneracie.sk/projekty/compassionate-inquiry/">Compassionate Inquiry</a>
@@ -482,6 +507,6 @@
 
 </main>
 
-<script src="assets/kompas.js?v=80e1710c"></script>
+<script src="assets/kompas.js?v=a70a3649"></script>
 </body>
 </html>
