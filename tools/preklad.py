@@ -74,7 +74,7 @@ PREKLADY = [
      'Pomáháme jim objevit jejich plný potenciál a&nbsp;propojujeme je s&nbsp;lidmi, kteří mají podobné hodnoty.',
      'We help them discover their full potential and connect them with people who share similar values.'),
     ('Komunita a&nbsp;ekodedina', 'Komunita a&nbsp;ekovesnice', 'Community and ecovillage', 1),
-    ('<a class="tl tl--hlavne" href="gabor-qa/">Získať záznam zadarmo</a>', '<a class="tl tl--hlavne" href="../cz/gabor-qa/">Získat záznam zdarma</a>', '<a class="tl tl--hlavne" href="../gabor-qa/">Get the recording for free (page in Slovak)</a>'),
+    ('<a class="tl tl--tmave" href="gabor-qa/">Získať záznam zadarmo</a>', '<a class="tl tl--tmave" href="../cz/gabor-qa/">Získat záznam zdarma</a>', '<a class="tl tl--tmave" href="../gabor-qa/">Get the recording for free (page in Slovak)</a>'),
     ('href="gabor-qa/"', 'href="gabor-qa/"', 'href="../gabor-qa/"', 3),
     ('Záznam večera s&nbsp;Gaborom Matém o&nbsp;ADHD. <span class="oznam__cta">Zaregistrujte sa zadarmo a&nbsp;pošleme vám ho</span>',
      'Záznam večera s&nbsp;Gaborem Matém o&nbsp;ADHD. <span class="oznam__cta">Zaregistrujte se zdarma a&nbsp;pošleme vám ho</span>',
@@ -120,9 +120,21 @@ PREKLADY = [
     ('<a class="tl tl--tmave" href="saman/#zaujem">Chcem premietanie v&nbsp;mojom meste</a>',
      '<a class="tl tl--tmave" href="../saman/#zaujem">Chci promítání ve svém městě</a>',
      '<a class="tl tl--tmave" href="../saman/#zaujem">I want a screening in my town</a>'),
-    ('<strong>Pripravujeme:</strong> Traumality, premiéry dokumentárneho filmu v&nbsp;Bratislave a&nbsp;Prahe, január 2027.',
-     '<strong>Připravujeme:</strong> Traumality, premiéry dokumentárního filmu v&nbsp;Bratislavě a&nbsp;Praze, leden 2027.',
-     '<strong>Coming up:</strong> Traumality, premieres of the documentary in Bratislava and Prague, January 2027.'),
+    # Traumality · hlavná karta (stránky traumality/ a cz/traumality/; anglická nie je)
+    ('src="traumality/plagat-1280.jpg" srcset="traumality/plagat-800.jpg 800w, traumality/plagat-1280.jpg 1280w"',
+     'src="../traumality/plagat-1280.jpg" srcset="../traumality/plagat-800.jpg 800w, ../traumality/plagat-1280.jpg 1280w"',
+     'src="../traumality/plagat-1280.jpg" srcset="../traumality/plagat-800.jpg 800w, ../traumality/plagat-1280.jpg 1280w"'),
+    ('alt="Plagát filmu Traumality"', 'alt="Plakát filmu Traumality"', 'alt="Poster of the film Traumality"'),
+    ('<p class="podujatie__pilier">Pripravujeme</p>', '<p class="podujatie__pilier">Připravujeme</p>', '<p class="podujatie__pilier">Coming up</p>'),
+    ('<span class="termin">Február 2027</span>', '<span class="termin">Únor 2027</span>', '<span class="termin">February 2027</span>'),
+    ('<span class="termin-miesto">Bratislava a&nbsp;Praha</span>', '<span class="termin-miesto">Praha a&nbsp;Bratislava</span>', '<span class="termin-miesto">Bratislava and Prague</span>'),
+    ('Slovenská a&nbsp;česká premiéra filmu o&nbsp;tom, ako súvisia traumy z&nbsp;detstva s&nbsp;psychickými diagnózami. Po filme diskusia s&nbsp;odborníkmi.',
+     'Česká a&nbsp;slovenská premiéra filmu o&nbsp;tom, jak souvisejí traumata z&nbsp;dětství s&nbsp;psychickými diagnózami. Po filmu diskuse s&nbsp;odborníky.',
+     'The Slovak and Czech premieres of a film about how childhood trauma relates to mental health diagnoses. A discussion with experts follows.'),
+    ('Zvýhodnené lístky ponúkneme ako prvým ľuďom z&nbsp;čakacej listiny.', 'Zvýhodněné vstupenky nabídneme jako prvním lidem z&nbsp;čekací listiny.', 'People on the waiting list will be the first to be offered discounted tickets.'),
+    ('<a class="tl tl--hlavne" href="traumality/#zaujem">Zapísať sa na čakaciu listinu</a>',
+     '<a class="tl tl--hlavne" href="traumality/#zaujem">Zapsat se na čekací listinu</a>',
+     '<a class="tl tl--hlavne" href="../traumality/#zaujem" hreflang="sk">Join the waiting list (page in Slovak)</a>'),
 
     # ---- newsletter ----
     ('>Zostaňme prepojení.</h2>', '>Zůstaňme propojení.</h2>', '>Let’s stay connected.</h2>'),
@@ -396,7 +408,7 @@ def znacka_verzie():
     """Za odkaz na kompas.css a kompas.js pridá ?v=… podľa obsahu súboru,
     aby prehliadače po zmene nenačítali starú verziu z pamäte."""
     import hashlib, re
-    for subor in ('index.html', os.path.join('gabor-qa', 'index.html'), os.path.join('pod-povrchom', 'index.html'), os.path.join('komunita', 'index.html'), os.path.join('saman', 'index.html'), os.path.join('ochrana-sukromia', 'index.html'),
+    for subor in ('index.html', os.path.join('gabor-qa', 'index.html'), os.path.join('pod-povrchom', 'index.html'), os.path.join('komunita', 'index.html'), os.path.join('saman', 'index.html'), os.path.join('traumality', 'index.html'), os.path.join('ochrana-sukromia', 'index.html'),
                   os.path.join('gabor-qa', 'vitajte', 'index.html'), os.path.join('gabor-qa', 'dakujeme-za-podporu', 'index.html'), os.path.join('cz', 'gabor-qa', 'vitajte', 'index.html'),
                   os.path.join('gabor-qa', 'kruh', 'potvrdit', 'index.html'), os.path.join('gabor-qa', 'kruh', 'uvolnit', 'index.html'),
                   os.path.join('gabor-qa', 'len-odkaz', 'index.html'), os.path.join('gabor-qa', 'kruh', 'cakacka', 'index.html'),
@@ -615,6 +627,81 @@ def vyrob_gabor():
     open(os.path.join(KOREN, 'cz', 'gabor-qa', 'index.html'), 'w', encoding='utf-8').write(s)
     print('hotovo: cz/gabor-qa/index.html')
 
+# =====================================================================
+#  TRAUMALITY · traumality/index.html (SK, zdroj) → cz/traumality/index.html
+# =====================================================================
+JAZYKY_T_SK = JAZYKY_G_SK.replace('JAZYKY-G', 'JAZYKY-T').replace('gabor-qa', 'traumality')
+JAZYKY_T_CZ = JAZYKY_G_CZ.replace('JAZYKY-G', 'JAZYKY-T').replace('gabor-qa', 'traumality')
+PREKLADY_TRAUMALITY = [
+    ('<html lang="sk" data-mobil-ticho>', '<html lang="cs" data-mobil-ticho>'),
+    ('<title>Traumality · slovenská a česká premiéra · Kompas Regenerácie</title>', '<title>Traumality · česká a slovenská premiéra · Kompas Regenerace</title>'),
+    ('<meta name="description" content="Slovenská a česká premiéra filmu Traumality s diskusiou, február 2027, Bratislava a Praha. Zapíšte sa na čakaciu listinu a zvýhodnené lístky ponúkneme najprv vám.">',
+     '<meta name="description" content="Česká a slovenská premiéra filmu Traumality s diskusí, únor 2027, Praha a Bratislava. Zapište se na čekací listinu a zvýhodněné vstupenky nabídneme nejdřív vám.">'),
+    ('<link rel="canonical" href="https://kompasregeneracie.sk/traumality/">', '<link rel="canonical" href="https://kompasregeneracie.sk/cz/traumality/">'),
+    ('content="sk_SK"', 'content="cs_CZ"'),
+    ('<meta property="og:url" content="https://kompasregeneracie.sk/traumality/">', '<meta property="og:url" content="https://kompasregeneracie.sk/cz/traumality/">'),
+    ('content="Traumality. Slovenská a česká premiéra filmu s diskusiou."', 'content="Traumality. Česká a slovenská premiéra filmu s diskusí."'),
+    ('content="Február 2027, Bratislava a Praha. Zvýhodnené lístky ponúkneme najprv ľuďom z čakacej listiny."', 'content="Únor 2027, Praha a Bratislava. Zvýhodněné vstupenky nabídneme nejdřív lidem z čekací listiny."'),
+    ('href="../assets/', 'href="../../assets/'),
+    ('src="../assets/', 'src="../../assets/', 3),
+    ('src="plagat-1280.jpg" srcset="plagat-800.jpg 800w, plagat-1280.jpg 1280w"', 'src="../../traumality/plagat-1280.jpg" srcset="../../traumality/plagat-800.jpg 800w, ../../traumality/plagat-1280.jpg 1280w"'),
+    ('alt="Oficiálny plagát filmu Traumality režiséra Tona Mazzoneho"', 'alt="Oficiální plakát filmu Traumality režiséra Tona Mazzoneho"'),
+    ('Preskočiť na obsah', 'Přeskočit na obsah'),
+    ('aria-label="Kompas Regenerácie, domov"', 'aria-label="Kompas Regenerácie, domů"'),
+    ('aria-label="Hlavné menu"', 'aria-label="Hlavní menu"', 2),
+    ('<a href="../#pripravujeme">Podujatia</a>', '<a href="../#pripravujeme">Akce</a>', 2),
+    ('<a href="../#co-robime">Čo robíme</a>', '<a href="../#co-robime">Co děláme</a>', 2),
+    ('<a href="../komunita/">Ekodedina</a>', '<a href="../#ekodedina">Ekovesnice</a>', 2),
+    ('aria-label="Jazyk: slovenčina"', 'aria-label="Jazyk: čeština"'),
+    ('href="#zaujem">Čakacia listina</a>', 'href="#zaujem">Čekací listina</a>', 2),
+    ('<p class="stitok">Február 2027 · Bratislava a&nbsp;Praha</p>', '<p class="stitok">Únor 2027 · Praha a&nbsp;Bratislava</p>'),
+    ('Slovenská a&nbsp;česká premiéra filmu s&nbsp;diskusiou', 'Česká a&nbsp;slovenská premiéra filmu s&nbsp;diskusí'),
+    ('Film o&nbsp;tom, ako súvisia traumy z&nbsp;detstva s&nbsp;psychickými diagnózami.', 'Film o&nbsp;tom, jak souvisejí traumata z&nbsp;dětství s&nbsp;psychickými diagnózami.'),
+    ('>Zapísať sa na čakaciu listinu</', '>Zapsat se na čekací listinu</', 2),
+    ('<p class="stitok">O&nbsp;filme</p>', '<p class="stitok">O&nbsp;filmu</p>'),
+    ('>Čo vás čaká</h2>', '>Co vás čeká</h2>'),
+    ('Traumality je britský dokument režiséra Tona Mazzoneho z&nbsp;roku 2026. Trvá 96&nbsp;minút. Vystupujú v&nbsp;ňom svetoví odborníci na traumu, medzi nimi Peter Levine, Richard Schwartz, Deb Dana a&nbsp;Janina Fisher.',
+     'Traumality je britský dokument režiséra Tona Mazzoneho z&nbsp;roku 2026. Trvá 96&nbsp;minut. Vystupují v&nbsp;něm světoví odborníci na trauma, mezi nimi Peter Levine, Richard Schwartz, Deb Dana a&nbsp;Janina Fisher.'),
+    ('Po premietaní pokračujeme diskusiou s&nbsp;odborníkmi, v&nbsp;Bratislave so slovenskými a&nbsp;v&nbsp;Prahe s&nbsp;českými.', 'Po promítání pokračujeme diskusí s&nbsp;odborníky, v&nbsp;Praze s&nbsp;českými a&nbsp;v&nbsp;Bratislavě se slovenskými.'),
+    ('<p class="stitok">Čakacia listina</p>', '<p class="stitok">Čekací listina</p>'),
+    ('>Buďte pri lístkoch medzi prvými</h2>', '>Buďte u&nbsp;vstupenek mezi prvními</h2>'),
+    ('Presný dátum a&nbsp;miesto práve uzatvárame. Keď spustíme predaj, ozveme sa najprv vám.', 'Přesné datum a&nbsp;místo právě uzavíráme. Až spustíme prodej, ozveme se nejdřív vám.'),
+    ('Zvýhodnené lístky ponúkneme ako prvým ľuďom z&nbsp;čakacej listiny.', 'Zvýhodněné vstupenky nabídneme jako prvním lidem z&nbsp;čekací listiny.'),
+    ('Dátum a&nbsp;miesto vám pošleme e-mailom.', 'Datum a&nbsp;místo vám pošleme e-mailem.'),
+    ('Zápis vás k&nbsp;ničomu nezaväzuje.', 'Zápis vás k&nbsp;ničemu nezavazuje.'),
+    ('data-ok="Ďakujeme, ste na čakacej listine. Keď spustíme predaj, ozveme sa vám e-mailom ako prvým."', 'data-ok="Děkujeme, jste na čekací listině. Až spustíme prodej, ozveme se vám e-mailem jako prvním."'),
+    ('data-chyba="Nepodarilo sa odoslať. Skúste to prosím o chvíľu znova alebo nám napíšte na michal@kompasregeneracie.sk."', 'data-chyba="Nepodařilo se odeslat. Zkuste to prosím za chvíli znovu nebo nám napište na michal@kompasregeneracie.sk."'),
+    ('data-email="Skontrolujte prosím e-mailovú adresu."', 'data-email="Zkontrolujte prosím e-mailovou adresu."'),
+    ('data-caka="Odosielam…"', 'data-caka="Odesílám…"'),
+    ('name="jazyk" value="sk"', 'name="jazyk" value="cs"'),
+    ('<label for="f-meno">Meno</label>', '<label for="f-meno">Jméno</label>'),
+    ('<legend>Kam chcete prísť?</legend>', '<legend>Kam chcete přijít?</legend>'),
+    ('        <label><input type="checkbox" name="mesta[]" value="Bratislava" checked><span>Bratislava</span></label>\n        <label><input type="checkbox" name="mesta[]" value="Praha"><span>Praha</span></label>',
+     '        <label><input type="checkbox" name="mesta[]" value="Praha" checked><span>Praha</span></label>\n        <label><input type="checkbox" name="mesta[]" value="Bratislava"><span>Bratislava</span></label>'),
+    ('Chcem dostávať aj novinky Kompasu Regenerácie a&nbsp;pozvánky na ďalšie podujatia. <span class="suhlas__pozn">Súhlas môžem kedykoľvek odvolať.</span>', 'Chci dostávat i&nbsp;novinky Kompasu Regenerace a&nbsp;pozvánky na další akce. <span class="suhlas__pozn">Souhlas mohu kdykoli odvolat.</span>'),
+    ('Odoslaním potvrdzujete, že ste sa oboznámili so <a href="https://kompasregeneracie.sk/ochrana-sukromia/">zásadami ochrany osobných údajov</a>. Váš kontakt použijeme na informácie o&nbsp;premiére filmu Traumality a&nbsp;lístkoch. Odhlásiť sa môžete kedykoľvek.',
+     'Odesláním potvrzujete, že jste se seznámili se <a href="https://kompasregeneracie.sk/ochrana-sukromia/">zásadami ochrany osobních údajů</a>. Váš kontakt použijeme pro informace o&nbsp;premiéře filmu Traumality a&nbsp;vstupenkách. Odhlásit se můžete kdykoli.'),
+    ('Smerom k&nbsp;regeneratívnej budúcnosti a&nbsp;vnútornej rovnováhe.', 'Směrem k&nbsp;regenerativní budoucnosti a&nbsp;vnitřní rovnováze.'),
+    ('aria-label="Ďalšie stránky"', 'aria-label="Další stránky"'),
+    ('<a href="../">Úvodná stránka</a>', '<a href="../">Úvodní stránka</a>'),
+    ('aria-label="Právne informácie"', 'aria-label="Právní informace"'),
+    ('>Ochrana súkromia</a>', '>Ochrana soukromí</a>'),
+]
+def vyrob_traumality():
+    s = bez_len_sk(open(os.path.join(KOREN, 'traumality', 'index.html'), encoding='utf-8').read())
+    chyby = [] if s.count(JAZYKY_T_SK) == 2 else ['prepínač jazykov (JAZYKY-T) má byť v traumality/index.html 2-krát']
+    s = s.replace(JAZYKY_T_SK, JAZYKY_T_CZ)
+    for riadok in PREKLADY_TRAUMALITY:
+        kolko = riadok[2] if len(riadok) > 2 else 1
+        if s.count(riadok[0]) != kolko:
+            chyby.append(f'traumality: „{riadok[0][:70]}…“ sa nachádza {s.count(riadok[0])}-krát, čakal som {kolko}'); continue
+        s = s.replace(riadok[0], riadok[1])
+    if chyby:
+        print('CHYBA pri českej verzii stránky Traumality:'); [print(' -', c) for c in chyby]; sys.exit(1)
+    os.makedirs(os.path.join(KOREN, 'cz', 'traumality'), exist_ok=True)
+    open(os.path.join(KOREN, 'cz', 'traumality', 'index.html'), 'w', encoding='utf-8').write(s)
+    print('hotovo: cz/traumality/index.html')
+
 if __name__ == '__main__':
     import clanky
     clanky.vyrob()
@@ -622,3 +709,4 @@ if __name__ == '__main__':
     vyrob('cz', 1)
     vyrob('en', 2)
     vyrob_gabor()
+    vyrob_traumality()

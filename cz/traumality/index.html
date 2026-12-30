@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="cs" data-mobil-ticho>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traumality · česká a slovenská premiéra · Kompas Regenerace</title>
+<meta name="description" content="Česká a slovenská premiéra filmu Traumality s diskusí, únor 2027, Praha a Bratislava. Zapište se na čekací listinu a zvýhodněné vstupenky nabídneme nejdřív vám.">
+<link rel="canonical" href="https://kompasregeneracie.sk/cz/traumality/">
+<link rel="alternate" hreflang="sk" href="https://kompasregeneracie.sk/traumality/">
+<link rel="alternate" hreflang="cs" href="https://kompasregeneracie.sk/cz/traumality/">
+<meta name="theme-color" content="#fffbf6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18.5' fill='%23fffbf6' stroke='%23183533' stroke-width='1.5'/%3E%3Cpath d='M20 5l3.4 11.6L35 20l-11.6 3.4L20 35l-3.4-11.6L5 20l11.6-3.4z' fill='%23183533'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Kompas Regenerácie">
+<meta property="og:url" content="https://kompasregeneracie.sk/cz/traumality/">
+<meta property="og:title" content="Traumality. Česká a slovenská premiéra filmu s diskusí.">
+<meta property="og:description" content="Únor 2027, Praha a Bratislava. Zvýhodněné vstupenky nabídneme nejdřív lidem z čekací listiny.">
+<meta property="og:image" content="https://kompasregeneracie.sk/traumality/plagat-1280.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  TRAUMALITY · slovenská a česká premiéra (február 2027) · čakacia listina
+  Formulár posiela údaje na zaujem.php → SmartEmailing, zoznamy „Traumality – čakacia listina Bratislava / Praha“.
+  Presný dátum sa doplní, až keď ho Michal potvrdí. Českú stránku cz/traumality/ vyrába tools/preklad.py.
+-->
+<link rel="stylesheet" href="../../assets/kompas.css?v=aa1eed2b">
+<style>
+  .tr-plagat{display:block;width:100%;height:auto;border-radius:var(--r);box-shadow:var(--tien)}
+  .tr-uvod{text-align:center}
+  .tr-uvod .stitok{justify-content:center;text-align:center;max-width:none;margin-inline:auto}
+  .tr-uvod .uvodny{margin:14px auto 22px}
+  #zaujem .mesta{margin-bottom:22px}
+  .tr-uvod .stitok .paprad{display:none}
+  .tr-uvod__text{max-width:640px;margin:clamp(24px,4vw,40px) auto 0}
+  .tr-uvod .tl{margin-top:8px}
+  .tr-body{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+  .tr-body li{display:flex;gap:12px;align-items:baseline}
+  .tr-body li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--salvia)}
+  /* MESTÁ · výber ako kamienky, ťuknutím sa rozsvieti */
+  .mesta{border:0;margin:6px 0 4px;padding:0}
+  .mesta legend{font-weight:600;margin-bottom:10px}
+  .mesta__vyber{display:flex;flex-wrap:wrap;gap:8px}
+  .mesta label{position:relative;margin:0;font-weight:500}
+  .mesta input{position:absolute;opacity:0;width:1px;height:1px}
+  .mesta label span{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(24,53,51,.22);border-radius:99px;padding:10px 16px;cursor:pointer;transition:background .25s,border-color .25s,box-shadow .25s}
+  .mesta label span::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(24,53,51,.2);transition:background .25s,box-shadow .25s}
+  .mesta input:checked+span{background:var(--broskyna);border-color:var(--oranz)}
+  .mesta input:checked+span::before{background:var(--oranz);box-shadow:0 0 0 3px rgba(255,156,0,.25),0 0 10px rgba(255,156,0,.8)}
+  .mesta input:focus-visible+span{outline:2px solid var(--les);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.mesta label span,.mesta label span::before{transition:none}}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b1449ffb-ae8c-48b8-b8af-92217741756c" data-domains="kompasregeneracie.sk,www.kompasregeneracie.sk"></script>
+<script defer src="/assets/suhlas.js?v=d74b8701"></script>
+</head>
+<body class="stranka-podujatia">
+<div class="pasik-hore" aria-hidden="true"></div>
+<a class="preskoc" href="#obsah">Přeskočit na obsah</a>
+<canvas id="podhubie" class="dych-jas" aria-hidden="true"></canvas>
+
+<header class="hlavicka" data-ticho>
+  <div class="obal">
+    <a class="logo" href="../" aria-label="Kompas Regenerácie, domů"><img src="../../assets/logo.png?v=2" alt="Kompas Regenerácie" width="705" height="96"></a>
+    <div class="hlavicka__prava">
+      <nav class="menu" aria-label="Hlavní menu">
+        <a href="../#co-robime">Co děláme</a>
+        <a href="../#pripravujeme">Akce</a>
+        <a href="../#ekodedina">Ekovesnice</a>
+        
+        <a href="../#ludia">O nás</a>
+        <a class="menu__hlavny" href="../#spojme-sa">Kontakt</a>
+      </nav>
+      <!--JAZYKY-T--><nav class="jazyky" aria-label="Jazyk"><a href="../../traumality/" lang="sk" hreflang="sk">SK</a><a href="./" lang="cs" hreflang="cs" aria-current="page">CZ</a></nav><!--/JAZYKY-T-->
+      <a class="tl tl--hlavne tl--male hlavicka__cta" href="#zaujem">Čekací listina</a>
+      <div class="jazyk-volba">
+        <button class="jazyk-tl" type="button" aria-expanded="false" aria-controls="jazyk-panel" aria-label="Jazyk: čeština"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5M12 3.5C9.6 5.9 8.4 8.7 8.4 12s1.2 6.1 3.6 8.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div class="jazyk-panel" id="jazyk-panel" hidden><!--JAZYKY-T--><nav class="jazyky" aria-label="Jazyk"><a href="../../traumality/" lang="sk" hreflang="sk">SK</a><a href="./" lang="cs" hreflang="cs" aria-current="page">CZ</a></nav><!--/JAZYKY-T--></div>
+      </div>
+      <button class="menu-tl" type="button" aria-expanded="false" aria-controls="mobilne-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobilne-menu" id="mobilne-menu" hidden>
+    <nav aria-label="Hlavní menu">
+      <a href="../#co-robime">Co děláme</a>
+      <a href="../#pripravujeme">Akce</a>
+      <a href="../#ekodedina">Ekovesnice</a>
+      
+      <a href="../#ludia">O nás</a>
+      <a href="../#spojme-sa">Kontakt</a>
+    </nav>
+    <a class="tl tl--hlavne" href="#zaujem">Čekací listina</a>
+  </div>
+</header>
+
+<main id="obsah">
+
+<section class="podujatie-uvod tr-uvod" aria-labelledby="n-traumality">
+  <div class="obal obal--uzky">
+    <img class="tr-plagat" src="../../traumality/plagat-1280.jpg" srcset="../../traumality/plagat-800.jpg 800w, ../../traumality/plagat-1280.jpg 1280w" sizes="(max-width:800px) 92vw, 760px" alt="Oficiální plakát filmu Traumality režiséra Tona Mazzoneho" width="1280" height="720">
+    <div class="tr-uvod__text">
+      <p class="stitok">Únor 2027 · Praha a&nbsp;Bratislava</p>
+      <h1 id="n-traumality">Traumality</h1>
+      <p class="podujatie-uvod__podnadpis">Česká a&nbsp;slovenská premiéra filmu s&nbsp;diskusí</p>
+      <p class="uvodny">Film o&nbsp;tom, jak souvisejí traumata z&nbsp;dětství s&nbsp;psychickými diagnózami.</p>
+      <a class="tl tl--hlavne" href="#zaujem">Zapsat se na čekací listinu</a>
+    </div>
+  </div>
+</section>
+
+<section class="sekcia" aria-labelledby="n-film">
+  <div class="obal obal--uzky" data-rast>
+    <p class="stitok">O&nbsp;filmu</p>
+    <h2 id="n-film">Co vás čeká</h2>
+    <p>Traumality je britský dokument režiséra Tona Mazzoneho z&nbsp;roku 2026. Trvá 96&nbsp;minut. Vystupují v&nbsp;něm světoví odborníci na trauma, mezi nimi Peter Levine, Richard Schwartz, Deb Dana a&nbsp;Janina Fisher.</p>
+    <p>Po promítání pokračujeme diskusí s&nbsp;odborníky, v&nbsp;Praze s&nbsp;českými a&nbsp;v&nbsp;Bratislavě se slovenskými.</p>
+  </div>
+</section>
+
+<section class="sekcia tma spojme" id="zaujem" data-tma aria-labelledby="n-zaujem">
+  <div class="obal dvojica">
+    <div data-rast>
+      <p class="stitok">Čekací listina</p>
+      <h2 id="n-zaujem">Buďte u&nbsp;vstupenek mezi prvními</h2>
+      <p class="uvodny">Přesné datum a&nbsp;místo právě uzavíráme. Až spustíme prodej, ozveme se nejdřív vám.</p>
+      <ul class="tr-body">
+        <li>Zvýhodněné vstupenky nabídneme jako prvním lidem z&nbsp;čekací listiny.</li>
+        <li>Datum a&nbsp;místo vám pošleme e-mailem.</li>
+        <li>Zápis vás k&nbsp;ničemu nezavazuje.</li>
+      </ul>
+    </div>
+    <form class="formular" action="/traumality/zaujem.php" method="post" data-rast data-registracia data-ok="Děkujeme, jste na čekací listině. Až spustíme prodej, ozveme se vám e-mailem jako prvním." data-chyba="Nepodařilo se odeslat. Zkuste to prosím za chvíli znovu nebo nám napište na michal@kompasregeneracie.sk." data-email="Zkontrolujte prosím e-mailovou adresu." data-caka="Odesílám…">
+      <div class="pasca" aria-hidden="true"><label>Web <input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="jazyk" value="cs">
+      <label for="f-meno">Jméno</label>
+      <input id="f-meno" name="meno" type="text" autocomplete="name" required maxlength="120">
+      <label for="f-mail">E-mail</label>
+      <input id="f-mail" name="email" type="email" autocomplete="email" required maxlength="200">
+      <fieldset class="mesta">
+        <legend>Kam chcete přijít?</legend>
+        <div class="mesta__vyber">
+        <label><input type="checkbox" name="mesta[]" value="Praha" checked><span>Praha</span></label>
+        <label><input type="checkbox" name="mesta[]" value="Bratislava"><span>Bratislava</span></label>
+        </div>
+      </fieldset>
+      <label class="suhlas suhlas--hlavny"><input type="checkbox" name="novinky" value="ano"> <span>Chci dostávat i&nbsp;novinky Kompasu Regenerace a&nbsp;pozvánky na další akce. <span class="suhlas__pozn">Souhlas mohu kdykoli odvolat.</span></span></label>
+      <p class="gdpr gdpr--info">Odesláním potvrzujete, že jste se seznámili se <a href="https://kompasregeneracie.sk/ochrana-sukromia/">zásadami ochrany osobních údajů</a>. Váš kontakt použijeme pro informace o&nbsp;premiéře filmu Traumality a&nbsp;vstupenkách. Odhlásit se můžete kdykoli.</p>
+      <button class="tl tl--hlavne" type="submit">Zapsat se na čekací listinu</button>
+      <p class="formular__sprava" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <footer class="paticka">
+    <div class="obal">
+      <a class="logo" href="../"><img src="../../assets/logo-svetle.png?v=2" alt="Kompas Regenerácie" width="705" height="96"></a>
+      <p class="tagline">Směrem k&nbsp;regenerativní budoucnosti a&nbsp;vnitřní rovnováze.</p>
+      <p class="paticka__kontakt"><a href="mailto:michal@kompasregeneracie.sk">michal@kompasregeneracie.sk</a> · <a href="tel:+421911830903">0911&nbsp;830&nbsp;903</a></p>
+    </div>
+    <div class="obal paticka__odkazy">
+      <nav aria-label="Další stránky">
+        <a href="../">Úvodní stránka</a>
+      </nav>
+      <nav class="paticka__pravne" aria-label="Právní informace">
+        <a href="https://kompasregeneracie.sk/ochrana-sukromia/">Ochrana soukromí</a>
+      </nav>
+    </div>
+  </footer>
+</section>
+
+</main>
+<script src="../../assets/kompas.js?v=a70a3649"></script>
+</body>
+</html>

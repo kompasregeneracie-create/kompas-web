@@ -1,0 +1,107 @@
+<?php
+/*
+ * TRAUMALITY · čakacia listina na premiéry (február 2027) → SmartEmailing
+ *   Bratislava → zoznam „Traumality – čakacia listina Bratislava“
+ *   Praha      → zoznam „Traumality – čakacia listina Praha“
+ *   súhlas s novinkami → navyše zoznam 147
+ * Zoznam sa hľadá podľa názvu. Ak ešte neexistuje, skript ho pri prvom prihlásení založí
+ * (odosielateľa prevezme zo zoznamu 207). Názvy zoznamov v SmartEmailingu preto nemeniť.
+ * Prístup k API: gabor-qa/se-config.php (leží len na hostingu).
+ */
+declare(strict_types=1);
+const ZOZNAMY = ['Bratislava' => 'Traumality – čakacia listina Bratislava', 'Praha' => 'Traumality – čakacia listina Praha'];
+const ZOZNAM_NOVINKY = 147;
+const ZOZNAM_VZOR = 207;
+const API_URL = 'https://app.smartemailing.cz/api/v3/import';
+const LIMIT_POCET = 8;
+const LIMIT_OKNO = 600;
+header('X-Content-Type-Options: nosniff');
+header('Cache-Control: no-store');
+$chceJs = stripos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false;
+$cesky = ($_POST['jazyk'] ?? '') === 'cs';
+function koniec(bool $ok, string $kod, int $http = 200): void {
+    global $chceJs, $cesky;
+    if ($chceJs) {
+        http_response_code($http);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['ok' => $ok, 'kod' => $kod]);
+    } else {
+        header('Location: ' . ($cesky ? '/cz' : '') . '/traumality/?registracia=' . ($ok ? 'ok' : $kod) . '#zaujem', true, 303);
+    }
+    exit;
+}
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { header('Location: /traumality/', true, 303); exit; }
+if (trim((string)($_POST['web'] ?? '')) !== '') koniec(true, 'ok');   // pasca na roboty
+$meno = trim(preg_replace('/\s+/u', ' ', (string)($_POST['meno'] ?? '')) ?? '');
+$email = trim((string)($_POST['email'] ?? ''));
+if ($meno === '' || mb_strlen($meno) > 120) koniec(false, 'meno', 422);
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 200) koniec(false, 'email', 422);
+$mesta = array_values(array_intersect(array_keys(ZOZNAMY), array_map('strval', array_filter((array)($_POST['mesta'] ?? []), 'is_string'))));
+if (!$mesta) $mesta = [$cesky ? 'Praha' : 'Bratislava'];
+
+$subor = sys_get_temp_dir() . '/kompas-traumality-' . hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . 'kompas');
+$teraz = time();
+$pokusy = is_file($subor) ? array_filter(array_map('intval', explode(',', (string)@file_get_contents($subor))), fn($t) => $t > $teraz - LIMIT_OKNO) : [];
+if (count($pokusy) >= LIMIT_POCET) koniec(false, 'limit', 429);
+$pokusy[] = $teraz;
+@file_put_contents($subor, implode(',', $pokusy), LOCK_EX);
+
+$cfg = __DIR__ . '/../gabor-qa/se-config.php';
+$n = is_file($cfg) ? require $cfg : null;
+if (!is_array($n) || empty($n['email']) || empty($n['api_kluc'])) { error_log('[kompas traumality] chýba se-config.php'); koniec(false, 'server', 500); }
+$zaklad = preg_replace('~/import$~', '', $n['api_url'] ?? API_URL);
+
+function api(string $metoda, string $cesta, ?array $telo = null): array {
+    global $n, $zaklad;
+    $ch = curl_init($zaklad . $cesta);
+    $v = [CURLOPT_CUSTOMREQUEST => $metoda, CURLOPT_USERPWD => trim((string)$n['email']) . ':' . trim((string)$n['api_kluc']),
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Accept: application/json'],
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 15];
+    if ($telo !== null) $v[CURLOPT_POSTFIELDS] = json_encode($telo, JSON_UNESCAPED_UNICODE);
+    curl_setopt_array($ch, $v);
+    $odp = curl_exec($ch); $stav = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); $chyba = curl_error($ch); curl_close($ch);
+    $j = is_string($odp) ? json_decode($odp, true) : null;
+    if ($stav < 200 || $stav > 299) error_log('[kompas traumality] SmartEmailing ' . $metoda . ' ' . strtok($cesta, '?') . ' ' . $stav . ' ' . $chyba . ' ' . (is_array($j) ? (string)($j['message'] ?? '') : ''));
+    return [$stav, is_array($j) ? $j : []];
+}
+function najdi(string $nazov): int {
+    [$stav, $j] = api('GET', '/contactlists?limit=500&name=' . rawurlencode($nazov));
+    if ($stav !== 200) return -1;
+    foreach ((array)($j['data'] ?? []) as $z) if (is_array($z) && ($z['name'] ?? '') === $nazov) return (int)$z['id'];
+    return 0;
+}
+/** ID zoznamu podľa názvu; raz zistené sa pamätá v dočasnom súbore, zámok bráni založeniu dvakrát. */
+function zoznam(string $nazov, string $pamat): int {
+    $f = @fopen($pamat, 'c+');
+    if (!$f) return max(0, najdi($nazov));
+    flock($f, LOCK_EX);
+    $m = json_decode((string)stream_get_contents($f), true);
+    $m = is_array($m) ? $m : [];
+    $id = (int)($m[$nazov] ?? 0);
+    if ($id < 1) {
+        $id = najdi($nazov);
+        if ($id === 0) {
+            [, $vz] = api('GET', '/contactlists/' . ZOZNAM_VZOR);
+            $vz = (array)($vz['data'] ?? []);
+            [$stav, $j] = api('POST', '/contactlists', ['name' => $nazov, 'sendername' => $vz['sendername'] ?? 'Kompas Regenerácie',
+                'senderemail' => $vz['senderemail'] ?? 'michal@kompasregeneracie.sk', 'replyto' => $vz['replyto'] ?? 'michal@kompasregeneracie.sk']);
+            $id = ($stav === 200 || $stav === 201) ? (int)($j['data']['id'] ?? 0) : 0;
+        }
+        if ($id > 0) { $m[$nazov] = $id; ftruncate($f, 0); rewind($f); fwrite($f, (string)json_encode($m, JSON_UNESCAPED_UNICODE)); fflush($f); }
+    }
+    flock($f, LOCK_UN); fclose($f);
+    return max(0, $id);
+}
+$pamat = sys_get_temp_dir() . '/kompas-traumality-zoznamy-' . substr(hash('sha256', __DIR__ . $zaklad), 0, 12) . '.json';
+$zoznamy = [];
+foreach ($mesta as $m) {
+    $id = zoznam(ZOZNAMY[$m], $pamat);
+    if ($id < 1) koniec(false, 'server', 502);
+    $zoznamy[] = ['id' => $id, 'status' => 'confirmed'];
+}
+if (($_POST['novinky'] ?? '') === 'ano') $zoznamy[] = ['id' => ZOZNAM_NOVINKY, 'status' => 'confirmed'];
+[$stav] = api('POST', '/import', ['settings' => ['update' => true, 'skip_invalid_emails' => false],
+    'data' => [['emailaddress' => $email, 'name' => $meno, 'language' => $cesky ? 'cs_CZ' : 'sk_SK', 'contactlists' => $zoznamy]]]);
+if ($stav === 200 || $stav === 201) koniec(true, 'ok');
+@unlink($pamat);   // keby niekto zoznam zmazal, nabudúce sa vyhľadá znova
+koniec(false, $stav === 422 ? 'email' : 'server', 502);
