@@ -180,8 +180,9 @@ def stranka_clanku(c):
         minuty = [max(1, round(c['minuty'] * w / spolu)) for w in pocty]
         for i in reversed(range(len(zast))):
             k, n, veta = zast[i]
-            veta = f'<span class="zastavka__veta">{veta}</span>' if veta else ''
-            text = text[:kde[i]] + f'<p class="zastavka">{veta}<span class="zastavka__kde">{i+1} z {len(zast)} · {n} · {minuty[i]} min</span></p>\n' + text[kde[i]:]
+            veta = f'<p class="zastavka__veta">{veta}</p>' if veta else ''
+            pas = ''.join('<i class="je"></i>' if x <= i else '<i></i>' for x in range(len(zast)))
+            text = text[:kde[i]] + f'<div class="zastavka"><div class="zastavka__vnutro"><b class="zastavka__cislo" aria-hidden="true">{i+1}</b><div><p class="zastavka__kde">Zastávka {i+1} z {len(zast)} · {minuty[i]} min</p><p class="zastavka__tema">{n}</p></div>{veta}<div class="zastavka__pas" aria-hidden="true">{pas}</div></div></div>\n' + text[kde[i]:]
         polozky = ''.join(f'<li><a href="#{k}" data-slova="{w}"><b>{i}</b><span>{n}</span><small>{m} min</small></a></li>' for i, ((k, n, _), w, m) in enumerate(zip(zast, pocty, minuty), 1))
         prehlad = f'<nav class="zastavky" aria-label="Zastávky článku"><p class="zastavky__nadpis">{len(zast)} zastávok, {c["minuty"]} minút</p><ol>{polozky}</ol></nav>'
         lista = f'<div class="citanie" data-uvod="{uvod}" hidden><button type="button" aria-expanded="false" aria-controls="citanie-zoznam"><span class="citanie__kde"></span><span class="citanie__ostava"></span></button><div class="citanie__pas" aria-hidden="true"></div><ol class="citanie__zoznam" id="citanie-zoznam" hidden></ol></div>'

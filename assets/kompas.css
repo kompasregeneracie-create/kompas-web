@@ -1094,11 +1094,23 @@ html:not(.js) .podujatie--vypredane .podujatie__pilier{margin-top:0}
 .zastavky b,.citanie__zoznam b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--salvia-hlbsia);font-size:.8rem;font-weight:700}
 .zastavky small{display:none}
 .zastavky a:hover span,.citanie__zoznam a:hover span{text-decoration:underline;text-underline-offset:3px}
-.clanok-text .zastavka,.clanok-text .clen+.zastavka{margin:clamp(52px,9vw,76px) 0 0;display:grid;gap:6px;font-size:.86rem;line-height:1.4;color:var(--salvia-text)}
-.clanok-text .zastavka+h2{margin-top:12px}
-.zastavka__veta{font-size:1.05rem;font-weight:600;color:var(--les)}
-.zastavka__kde{font-weight:600}
-.clanok-text h2[id]{scroll-margin-top:186px}
+/* predel medzi zastávkami: tmavý pás cez celú šírku, aby sa nemiešal s nadpisom kapitoly pod ním */
+.stranka-clanku main{overflow-x:clip}
+.clanok-text .zastavka{position:relative;z-index:1;margin:clamp(60px,9vw,88px) calc(50% - 50vw) 0;background:var(--les);color:var(--krem);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.zastavka__vnutro{max-width:760px;margin:0 auto;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center}
+.zastavka p{margin:0}
+.zastavka__cislo{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--salvia);color:var(--les);font-size:1.3rem;font-weight:700}
+.zastavka__kde{font-size:.84rem;line-height:1.4;color:var(--salvia)}
+.zastavka__tema{font-size:1.3rem;line-height:1.3;font-weight:700}
+.zastavka__veta{grid-column:1/-1;font-size:1rem;line-height:1.5}
+.zastavka__pas{grid-column:1/-1;display:flex;gap:4px}
+.zastavka__pas i{flex:1;height:4px;border-radius:2px;background:rgba(255,251,246,.2)}
+.zastavka__pas i.je{background:var(--salvia)}
+.clanok-text .zastavka+h2{margin-top:clamp(32px,5vw,44px)}
+.clanok-text h2[id]{scroll-margin-top:290px}
+/* odkaz na kapitolu sa ukáže len pod myšou alebo pri klávesnici */
+.clanok-text .kotva{opacity:0;transition:opacity .2s}
+.clanok-text h2:hover .kotva,.clanok-text .kotva:focus-visible{opacity:1}
 .citanie{position:fixed;left:0;right:0;top:0;z-index:29;background:var(--krem);color:var(--les);box-shadow:0 1px 0 rgba(24,53,51,.1),0 6px 18px rgba(24,53,51,.06);transition:transform .25s ease}
 .citanie[hidden],.citanie__zoznam[hidden]{display:none}
 .citanie button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;max-width:760px;min-height:44px;margin:0 auto;padding:6px 20px 4px;border:0;background:none;color:inherit;font:400 .86rem/1.3 var(--pismo-text);text-align:left;cursor:pointer}
