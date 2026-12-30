@@ -19,12 +19,16 @@ WEB = 'https://kompasregeneracie.sk/'
 
 CLANKY = [
     dict(adresa='ako-sa-zorientovat-v-2027', tema='Svet',
-         nadpis='Na čie dvere zaklopeš?',
+         nadpis='Svet sa trasie. Poďme postaviť lepší.',
          podnadpis='Ako sa chcem zorientovať v roku 2027',
-         veta='Päť vecí sa hýbe naraz. Pri každej hľadám, čo máme vo vlastných rukách.',
-         autor='Michal Marguš', datum='2026-12-23', uprava='2026-12-23', minuty=7,
-         foto='kruh', sirky=(800, 1400), alt='Ľudia v kruhu na záhrade',
-         ukazka=True),   # ukazka=True: pracovná verzia, vyhľadávače ju neindexujú
+         veta='AI, klíma, mier, elektrina a ceny sa hýbu naraz. Hľadám, ako spolu súvisia a čo máme vo vlastných rukách.',
+         autor='Michal Marguš', datum='2026-12-30', uprava='2026-12-30', minuty=17,
+         foto='svitanie', sirky=(800, 1400), alt='Kresba: svitanie nad horami',
+         # zastávky: (kotva kapitoly, krátky názov, veta pri prechode); kapitoly medzi nimi patria k predošlej zastávke
+         zastavky=(('ai', 'Umelá inteligencia', ''), ('clovek', 'Človek', ''), ('klima', 'Klíma', ''), ('mier', 'Vojny a mier', ''),
+                   ('elektrina', 'Elektrina a voda', 'Polovicu máš za sebou.'), ('peniaze', 'Peniaze', ''),
+                   ('suvislosti', 'Čo to spája', 'Témy máš za sebou. Teraz to, čo ich spája.'), ('nove', 'Čo sa rodí', 'Posledná zastávka. Tá o nádeji.')),
+         ukazka=False),   # ukazka=True: pracovná verzia, vyhľadávače ju neindexujú
 ]
 
 # Prepojenia „z článku do života“. Len miesta, ktoré na webe naozaj sú.
@@ -67,7 +71,7 @@ def kostra(p, titulok, popis, adresa, obrazok, obsah, navyse='', robots=False, t
     hl = re.sub(r'\s*<!-- MOBIL: ikonka jazyka.*?(?=<button class="menu-tl")', '\n      ', hl, flags=re.S)
     hl = re.sub(r'\s*<!-- do 17\. 12\..*?-->\s*<a class="tl tl--hlavne".*?</a>', '', hl, flags=re.S)
     hl = hl.replace('<a href="clanky/">Články</a>', '<a href="clanky/" aria-current="page">Články</a>')
-    pata = s[s.index('<footer class="paticka">'):s.index('</footer>') + 9]
+    pata = s[s.index('<footer class="paticka">'):s.index('</footer>', s.index('<footer class="paticka">')) + 9]
     pata = re.sub(r'\s*<p class="semienko no-js-skry">.*?</p>', '', pata, flags=re.S)
     pata = re.sub(r'<!--LEN-INE.*?LEN-INE-->', '', pata, flags=re.S)
     hlava_dalej = s[s.index('<link rel="preconnect"'):s.index('<!--\n  ÚVODNÁ')]
@@ -159,12 +163,31 @@ def stranka_clanku(c):
         return f'''<aside class="ruky" aria-label="Čo máme v rukách">
   <p class="ruky__nazov">Čo máme v rukách</p>
   <p>{m.group(2)}</p>
-  <p class="ruky__kam"><a href="{kam}" data-umami-event="clanok-do-zivota" data-umami-event-kam="{m.group(1)}">{nazov}</a></p>
 </aside>'''
     text = re.sub(r'\[\[RUKY:(\w+)\|(.*?)\]\]', ruky, text, flags=re.S)
     text = text.replace('[[GRAF]]', citaj('tools', 'clanky-zdroj', 'graf.svg')).replace('[[P]]', p)
+    for zn, sub in (('[[KORIDOR]]', 'koridor.svg'), ('[[MAPA]]', 'mapa.svg'), ('[[SUVISLOSTI]]', 'suvislosti.svg'), ('[[DATACENTRA]]', 'datacentra.svg')):
+        text = text.replace(zn, citaj('tools', 'clanky-zdroj', sub))
     kap = re.findall(r'<h2 id="([^"]+)">(.*?)<a class="kotva"', text)
     obsah_kap = ''.join(f'<li><a href="#{i}">{n.strip()}</a></li>' for i, n in kap)
+    # zastávky: číslo, názov a minúty nad kapitolou, prehľad na začiatku a lišta čítania (assets/clanky.js)
+    zast = c.get('zastavky', ())
+    if zast:
+        kde = [text.index(f'<h2 id="{k}"') for k, _, _ in zast] + [len(text)]
+        slova = lambda h: len(re.sub(r'<[^>]+>', ' ', re.sub(r'<(svg|sup)\b.*?</\1>', ' ', h, flags=re.S)).split())
+        pocty = [slova(text[a:b]) for a, b in zip(kde, kde[1:])]
+        uvod = slova(text[:kde[0]]); spolu = uvod + sum(pocty)
+        minuty = [max(1, round(c['minuty'] * w / spolu)) for w in pocty]
+        for i in reversed(range(len(zast))):
+            k, n, veta = zast[i]
+            veta = f'<span class="zastavka__veta">{veta}</span>' if veta else ''
+            text = text[:kde[i]] + f'<p class="zastavka">{veta}<span class="zastavka__kde">{i+1} z {len(zast)} · {n} · {minuty[i]} min</span></p>\n' + text[kde[i]:]
+        polozky = ''.join(f'<li><a href="#{k}" data-slova="{w}"><b>{i}</b><span>{n}</span><small>{m} min</small></a></li>' for i, ((k, n, _), w, m) in enumerate(zip(zast, pocty, minuty), 1))
+        prehlad = f'<nav class="zastavky" aria-label="Zastávky článku"><p class="zastavky__nadpis">{len(zast)} zastávok, {c["minuty"]} minút</p><ol>{polozky}</ol></nav>'
+        lista = f'<div class="citanie" data-uvod="{uvod}" hidden><button type="button" aria-expanded="false" aria-controls="citanie-zoznam"><span class="citanie__kde"></span><span class="citanie__ostava"></span></button><div class="citanie__pas" aria-hidden="true"></div><ol class="citanie__zoznam" id="citanie-zoznam" hidden></ol></div>'
+    else:
+        prehlad = f'<details class="v-clanku"><summary>V článku</summary><ol>{obsah_kap}</ol></details>'
+        lista = '<div class="citanie-ukazovatel" aria-hidden="true" hidden><span></span></div>\n<p class="citanie-ostava" hidden></p>'
     zoznam = ''.join(f'<li id="zdroj-{i}">{r} <a class="spat" href="#z{i}" aria-label="Späť do textu">↑</a></li>' for i, r in enumerate(zdroje, 1))
     url = f'{WEB}clanky/{c["adresa"]}/'
     ld = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": c['nadpis'], "description": c['veta'],
@@ -175,10 +198,9 @@ def stranka_clanku(c):
               f'<meta property="article:modified_time" content="{c["uprava"]}">\n<script type="application/ld+json">{ld}</script>')
     dalsie = [d for d in CLANKY if d is not c]
     dalsi = karta(dalsie[0], p, False) if dalsie else f'<p class="clanky-este">Ďalší článok pripravujeme. <a class="odkaz" href="{p}clanky/">Všetky články</a></p>'
-    ukazka = '<p class="ukazka-pas"><span class="doplnit">Ukážka dizajnu · text a fotky sú pracovné, finálne dodá Michal</span></p>' if c['ukazka'] else ''
+    ukazka = '<p class="ukazka-pas"><span class="doplnit">Návrh na schválenie · nie je zverejnené</span></p>' if c['ukazka'] else ''
     mail = f'mailto:?subject={c["nadpis"]}&amp;body={url}'.replace(' ', '%20')
-    obsah = f'''<div class="citanie-ukazovatel" aria-hidden="true" hidden><span></span></div>
-<p class="citanie-ostava" hidden></p>
+    obsah = f'''{lista}
 <article class="clanok" data-minuty="{c['minuty']}">
 <header class="clanok-uvod obal obal--uzky" data-ticho>
   {ukazka}
@@ -187,13 +209,13 @@ def stranka_clanku(c):
   <p class="clanok-podnadpis">{c['podnadpis']}</p>
   <div class="autor"><img src="{p}clanky/obrazky/michal-160.webp" alt="" width="160" height="200"><p class="clanok-udaje"><strong>{c['autor']}</strong><br><time datetime="{c['datum']}">{datum(c['datum'])}</time> · {c['minuty']} min čítania</p></div>
 </header>
-<figure class="nadych-foto">{obrazok(c, p, '(min-width:1180px) 1120px, 100vw', lazy=False)}<figcaption class="obal">Ukážková fotka z komunity. Foto: doplniť autora.</figcaption></figure>
+<figure class="nadych-foto">{obrazok(c, p, '(min-width:1180px) 1120px, 100vw', lazy=False)}</figure>
 <div class="clanok-text obal obal--uzky">
-<details class="v-clanku"><summary>V článku</summary><ol>{obsah_kap}</ol></details>
+{prehlad}
 {text}
 <details class="clanok-zdroje"><summary>Zdroje ({len(zdroje)})</summary><ol>{zoznam}</ol></details>
 <div class="clanok-koniec">
-  <p class="citat">Na čie dvere by ste zaklopali vy?</p>
+  <p class="citat">Napadol ti niekto? Pošli mu tento článok.</p>
   <div class="tlacidla">
     <a class="tl tl--hlavne zdielat" href="{mail}" data-umami-event="zdielanie-clanku">Poslať niekomu</a>
     <a class="tl tl--druhe" href="{p}#pripravujeme">Najbližšie podujatia</a>

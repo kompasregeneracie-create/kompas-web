@@ -132,9 +132,11 @@ PREKLADY = [
     ('Pošleme vám pozvánky na podujatia a&nbsp;novinky z&nbsp;komunity.',
      'Pošleme vám pozvánky na akce a&nbsp;novinky z&nbsp;komunity.',
      'We will send you invitations to events and news from the community.'),
-    ('data-sprava="Prihlasovanie sa práve pripája. Ďakujeme za trpezlivosť."',
-     'data-sprava="Přihlašování se právě připojuje. Děkujeme za trpělivost."',
-     'data-sprava="Sign-up is being connected right now. Thank you for your patience."'),
+    ('data-ok="Ďakujeme. Ste prihlásení na novinky Kompasu."', 'data-ok="Děkujeme. Jste přihlášeni k odběru novinek Kompasu."', 'data-ok="Thank you. You are signed up for news from Kompas."'),
+    ('data-chyba="Nepodarilo sa to odoslať. Skúste to prosím o chvíľu znova alebo napíšte na michal@kompasregeneracie.sk."', 'data-chyba="Nepodařilo se to odeslat. Zkuste to prosím za chvíli znovu nebo napište na michal@kompasregeneracie.sk."', 'data-chyba="It could not be sent. Please try again in a moment or write to michal@kompasregeneracie.sk."'),
+    ('data-email="Skontrolujte prosím e-mailovú adresu."', 'data-email="Zkontrolujte prosím e-mailovou adresu."', 'data-email="Please check the e-mail address."'),
+    ('data-caka="Odosielam…"', 'data-caka="Odesílám…"', 'data-caka="Sending…"'),
+    ('Prihlásením súhlasíte so zasielaním noviniek. Odhlásiť sa môžete kedykoľvek.', 'Přihlášením souhlasíte se zasíláním novinek. Odhlásit se můžete kdykoli.', 'By signing up you agree to receive our news. You can unsubscribe at any time.'),
     ('placeholder="vas@email.sk"', 'placeholder="vas@email.cz"', 'placeholder="you@email.com"'),
     ('>Prihlásiť sa</button>', '>Přihlásit se</button>', '>Sign up</button>'),
 
@@ -325,14 +327,14 @@ PREKLADY = [
      'Na Slovensku nás můžete podpořit i&nbsp;dvěma procenty z&nbsp;daně. Nic vás to nestojí a&nbsp;pomůže to dalším akcím.',
      'If you pay tax in Slovakia, you can support us with 2% of your income tax. It costs you nothing and helps future events.'),
     ('Ako darovať 2&nbsp;%', 'Jak darovat 2&nbsp;%', 'How to give 2%'),
-    ('data-sprava="Formulár sa práve pripája. Kým bude hotový, napíšte nám prosím na sociálnych sieťach."',
-     'data-sprava="Formulář se právě připojuje. Než bude hotový, napište nám prosím na sociálních sítích."',
-     'data-sprava="The form is being connected right now. Until then, please message us on social media."'),
+    ('data-sprava="Formulár ešte pripájame. Napíšte nám prosím na michal@kompasregeneracie.sk."',
+     'data-sprava="Formulář ještě připojujeme. Napište nám prosím na michal@kompasregeneracie.sk."',
+     'data-sprava="We are still connecting this form. Please write to us at michal@kompasregeneracie.sk."'),
     ('<label for="f-meno">Meno</label>', '<label for="f-meno">Jméno</label>', '<label for="f-meno">Name</label>'),
     ('<label for="f-sprava">Správa</label>', '<label for="f-sprava">Zpráva</label>', '<label for="f-sprava">Message</label>'),
     ('Chcem dostávať newsletter Kompasu Regenerácie.', 'Chci dostávat newsletter Kompasu Regenerácie.', 'I would like to receive the Kompas Regenerácie newsletter.'),
     ('Údaje použijeme len na odpoveď a&nbsp;newsletter, ak ste ho zaškrtli.', 'Údaje použijeme jen na odpověď a&nbsp;newsletter, pokud jste ho zaškrtli.', 'We will only use your details to reply and, if you ticked it, for the newsletter.'),
-    ('">Ochrana súkromia</a>', '">Ochrana soukromí</a>', '">Privacy policy</a>', 2),
+    ('">Ochrana súkromia</a>', '">Ochrana soukromí</a>', '">Privacy policy</a>', 3),
     ('>Odoslať</button>', '>Odeslat</button>', '>Send</button>'),
 
     # ---- pätička ----
@@ -594,6 +596,7 @@ PREKLADY_GABOR = [
 def vyrob_gabor():
     zdroj = os.path.join(KOREN, 'gabor-qa', 'index.html')
     s = open(zdroj, encoding='utf-8').read()
+    s = bez_len_sk(s)   # Články a Kruhy sú len po slovensky
     chyby = []
     if s.count(JAZYKY_G_SK) != 2:
         chyby.append('prepínač jazykov (JAZYKY-G) sa má v gabor-qa/index.html nachádzať 2-krát')
