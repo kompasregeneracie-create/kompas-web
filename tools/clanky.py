@@ -22,7 +22,7 @@ CLANKY = [
          nadpis='Svet sa trasie. Poďme postaviť lepší.',
          podnadpis='Ako sa chcem zorientovať v roku 2027',
          veta='AI, klíma, mier, elektrina a ceny sa hýbu naraz. Hľadám, ako spolu súvisia a čo máme vo vlastných rukách.',
-         autor='Michal Marguš', datum='2026-12-30', uprava='2026-12-30', minuty=17,
+         autor='Michal Marguš', datum='2026-12-30', uprava='2026-12-30', minuty=16,
          foto='svitanie', sirky=(800, 1400), alt='Kresba: svitanie nad horami',
          # zastávky: (kotva kapitoly, krátky názov, veta pri prechode); kapitoly medzi nimi patria k predošlej zastávke
          zastavky=(('ai', 'Umelá inteligencia', ''), ('clovek', 'Človek', ''), ('klima', 'Klíma', ''), ('mier', 'Vojny a mier', ''),
@@ -218,25 +218,13 @@ def stranka_clanku(c):
   <p class="citat">Napadol ti niekto? Pošli mu tento článok.</p>
   <div class="tlacidla">
     <a class="tl tl--hlavne zdielat" href="{mail}" data-umami-event="zdielanie-clanku">Poslať niekomu</a>
-    <a class="tl tl--druhe" href="{p}#pripravujeme">Najbližšie podujatia</a>
   </div>
   <p class="zdielat__sprava" role="status" aria-live="polite"></p>
 </div>
 </div>
 </article>
 
-<section class="sekcia" aria-labelledby="n-dozivota">
-  <div class="obal">
-    <div class="hlava"><p class="stitok">Z článku do života</p><h2 id="n-dozivota">Nemusíte na to byť sami.</h2></div>
-    <ul class="stupne cesty">
-      <li class="karta"><h3>Zažite</h3><p>Podujatia, filmy s diskusiou a stretnutia s ľuďmi, ktorí sa pýtajú podobné otázky.</p><p class="odkazy"><a class="odkaz" href="{p}#pripravujeme">Najbližšie podujatia</a></p></li>
-      <li class="karta karta--salvia"><h3>Prepojte sa</h3><p>Mapa prepojenia, ktorú tvoríme so Spolužijeme: ľudia vo vašom okolí, stretnutia aj lokálni farmári.</p><p><span class="cip">Zatiaľ na pozvanie</span></p><a class="odkaz" href="{p}#spojme-sa">Chcem pozvánku</a></li>
-      <li class="karta karta--hlbsia"><h3>Vzdelávajte sa</h3><p>Naučiť sa lepšie rozumieť sebe, svojmu telu aj ľuďom okolo seba.</p><a class="odkaz" href="{WEB}najdi-v-sebe-pokoj/">Telo ako kompas</a></li>
-      <li class="karta karta--tmava"><h3>Žite to</h3><p>Ekodedina a ekokomunitné bývanie. Spolu píšeme návod a hľadáme pozemok.</p><a class="odkaz" href="{p}komunita/">Komunita a ekodedina</a></li>
-    </ul>
-  </div>
-</section>
-{newsletter(p)}
+{newsletter(p).replace('tl tl--hlavne', 'tl tl--tmave')}
 <section class="sekcia" aria-label="Ďalší článok"><div class="obal obal--uzky">{dalsi}</div></section>'''
     return kostra(p, c['nadpis'], c['veta'], f'clanky/{c["adresa"]}/', f'clanky/obrazky/{c["adresa"]}-og.jpg',
                   obsah, navyse, robots=c['ukazka'], telo=' stranka-clanku', skript=True)
