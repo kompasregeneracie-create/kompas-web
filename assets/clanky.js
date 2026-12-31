@@ -79,6 +79,24 @@
     else if(navigator.clipboard){ e.preventDefault(); navigator.clipboard.writeText(url).then(function(){ sp.textContent = 'Odkaz je skopírovaný.'; }, function(){ location.href = z.href; }); }
   });
 
+  // prihlásenie na spoločné stretnutie: clanky/stretnutie.php → SmartEmailing
+  var st = document.querySelector('form[data-stretnutie]');
+  if(st){
+    var stS = st.querySelector('.formular__sprava'), stT = st.querySelector('button[type=submit]');
+    var stH = function(ok, kod){
+      stS.textContent = st.getAttribute(ok ? 'data-ok' : (kod === 'email' ? 'data-email' : 'data-chyba'));
+      if(ok){ st.classList.add('formular--hotovo'); if(window.umami) umami.track('stretnutie'); }
+    };
+    var stV = /[?&]stretnutie=([a-z]+)/.exec(location.search); if(stV) stH(stV[1] === 'ok', stV[1]);
+    if(window.fetch && window.FormData) st.addEventListener('submit', function(e){
+      e.preventDefault(); if(stT.disabled) return;
+      stT.disabled = true; stS.textContent = st.getAttribute('data-caka');
+      fetch(st.action, {method:'POST', body:new FormData(st), headers:{'Accept':'application/json'}})
+        .then(function(o){ return o.json(); }).then(function(d){ stH(d && d.ok, d && d.kod); })
+        .catch(function(){ stH(false, 'server'); }).then(function(){ stT.disabled = false; });
+    });
+  }
+
   var nad = document.querySelector('.nadych-clanok');
   if(nad && window.IntersectionObserver) new IntersectionObserver(function(z, o){
     if(z[0].isIntersecting){ nad.classList.add('dycha'); o.disconnect(); }
