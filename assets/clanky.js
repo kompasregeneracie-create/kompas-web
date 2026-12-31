@@ -79,6 +79,13 @@
     else if(navigator.clipboard){ e.preventDefault(); navigator.clipboard.writeText(url).then(function(){ sp.textContent = 'Odkaz je skopírovaný.'; }, function(){ location.href = z.href; }); }
   });
 
+  var kop = document.querySelector('.kopirovat');
+  if(kop) kop.addEventListener('click', function(){
+    var url = document.querySelector('link[rel="canonical"]').href, sp = document.querySelector('.zdielat__sprava');
+    function rucne(){ sp.textContent = url; }
+    if(navigator.clipboard) navigator.clipboard.writeText(url).then(function(){ sp.textContent = 'Odkaz je skopírovaný.'; }, rucne); else rucne();
+  });
+
   Array.prototype.forEach.call(document.querySelectorAll('[data-video]'), function(a){
     a.addEventListener('click', function(e){
       e.preventDefault();
