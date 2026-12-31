@@ -79,6 +79,11 @@
     else if(navigator.clipboard){ e.preventDefault(); navigator.clipboard.writeText(url).then(function(){ sp.textContent = 'Odkaz je skopírovaný.'; }, function(){ location.href = z.href; }); }
   });
 
+  var nad = document.querySelector('.nadych-clanok');
+  if(nad && window.IntersectionObserver) new IntersectionObserver(function(z, o){
+    if(z[0].isIntersecting){ nad.classList.add('dycha'); o.disconnect(); }
+  }, {threshold:.6}).observe(nad);
+
   var kop = document.querySelector('.kopirovat');
   if(kop) kop.addEventListener('click', function(){
     var url = document.querySelector('link[rel="canonical"]').href, sp = document.querySelector('.zdielat__sprava');
