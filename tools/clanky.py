@@ -22,12 +22,12 @@ CLANKY = [
     dict(adresa='ako-sa-zorientovat-v-2027', tema='Svet',
          nadpis='Svet sa trasie. Poďme postaviť lepší.',
          podnadpis='Ako sa chcem zorientovať v roku 2027',
-         veta='AI, klíma, mier, elektrina a ceny sa hýbu naraz. Hľadám, ako spolu súvisia a čo máme vo vlastných rukách.',
+         veta='AI, klíma, mier, kyberútoky a ceny sa hýbu naraz. Hľadám, ako spolu súvisia a čo máme vo vlastných rukách.',
          autor='Michal Marguš', datum='2026-12-30', uprava='2026-12-30', minuty=16,
          foto='svitanie', sirky=(800, 1400), alt='Kresba: svitanie nad horami',
          # zastávky: (kotva kapitoly, krátky názov, veta pri prechode); kapitoly medzi nimi patria k predošlej zastávke
          zastavky=(('ai', 'Umelá inteligencia', ''), ('clovek', 'Človek', ''), ('klima', 'Klíma', ''), ('mier', 'Vojny a mier', ''),
-                   ('elektrina', 'Elektrina a voda', 'Polovicu máš za sebou.'), ('peniaze', 'Peniaze', ''),
+                   ('elektrina', 'Kyberútoky', 'Polovicu máš za sebou.'), ('peniaze', 'Peniaze', ''),
                    ('suvislosti', 'Čo to spája', 'Témy máš za sebou. Teraz to, čo ich spája.'), ('nove', 'Čo sa rodí', 'Posledná zastávka. Tá o nádeji.')),
          ukazka=False),   # ukazka=True: pracovná verzia, vyhľadávače ju neindexujú
 ]
