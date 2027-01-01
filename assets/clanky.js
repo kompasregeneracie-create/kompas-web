@@ -97,6 +97,30 @@
     });
   }
 
+  // počítadlo čitateľov: clanky/citatelia.php. Čitateľ = 30 sekúnd na otvorenej stránke a aspoň jedno posunutie, z prehliadača raz.
+  var cit = document.querySelector('.citatelia');
+  if(cit && window.fetch && window.URLSearchParams){
+    var citC = location.pathname.replace(/\/(index\.html)?$/, '').split('/').pop(), citK = 'kompas-citane-' + citC, citS = 0, citP = false, citB = false;
+    var citU = function(d){
+      if(!d || !(d.pocet >= 20)) return;   // pod 20 sa číslo neukazuje
+      cit.textContent = ' · čítalo\u00a0už\u00a0' + String(d.pocet).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0ľudí'; cit.hidden = false;
+    };
+    var citF = function(o){ return fetch('../citatelia.php' + (o ? '' : '?clanok=' + citC), o || {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }); };
+    citF().then(citU).catch(function(){});
+    try { citB = localStorage.getItem(citK) === '1'; } catch(e){}
+    if(!citB){
+      addEventListener('scroll', function(){ citP = true; }, {passive:true, once:true});
+      var citT = setInterval(function(){
+        if(document.visibilityState !== 'visible') return;
+        if(++citS < 30 || !citP) return;
+        clearInterval(citT);
+        citF({method:'POST', body:new URLSearchParams({clanok:citC})}).then(function(d){
+          if(d){ try { localStorage.setItem(citK, '1'); } catch(e){} citU(d); }
+        }).catch(function(){});
+      }, 1000);
+    }
+  }
+
   var nad = document.querySelector('.nadych-clanok');
   if(nad && window.IntersectionObserver) new IntersectionObserver(function(z, o){
     if(z[0].isIntersecting){ nad.classList.add('dycha'); o.disconnect(); }

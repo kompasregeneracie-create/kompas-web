@@ -225,7 +225,7 @@ def stranka_clanku(c):
   <p class="stitok"><a href="{p}clanky/">Články</a> · {c['tema']}</p>
   <h1>{c['nadpis']}</h1>
   <p class="clanok-podnadpis">{c['podnadpis']}</p>
-  <div class="autor"><img src="{p}clanky/obrazky/michal-160.webp" alt="" width="160" height="200"><p class="clanok-udaje"><strong>{c['autor']}</strong><br><time datetime="{c['datum']}">{datum(c['datum'])}</time> · {c['minuty']} min čítania</p></div>
+  <div class="autor"><img src="{p}clanky/obrazky/michal-160.webp" alt="" width="160" height="200"><p class="clanok-udaje"><strong>{c['autor']}</strong><br><time datetime="{c['datum']}">{datum(c['datum'])}</time> · {c['minuty']} min čítania<span class="citatelia" hidden></span></p></div>
 </header>
 <figure class="nadych-foto">{obrazok(c, p, '(min-width:1180px) 1120px, 100vw', lazy=False)}</figure>
 <div class="clanok-text obal obal--uzky">

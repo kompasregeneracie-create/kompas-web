@@ -5,3 +5,6 @@ odtlacky.dat
 # jednorazové nástroje, na hostingu sa nemajú objaviť
 gabor-qa/nastroje/
 __pycache__/
+
+# počítadlo čitateľov, len na hostingu
+clanky/data/
