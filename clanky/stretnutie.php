@@ -1,13 +1,14 @@
 <?php
 /*
- * ČLÁNOK 2027 · záujem o spoločné online stretnutie → SmartEmailing
- *   zoznam „Spoločné stretnutie – záujem 2027“
+ * ČLÁNOK 2027 · dva formuláre → SmartEmailing, každý do vlastného zoznamu
+ *   spoločné online stretnutie → „Spoločné stretnutie – záujem 2027“
+ *   program Renegades (pole co=renegades, len e-mail) → „Renegades – záujem 2027“
  * Zoznam sa hľadá podľa názvu. Ak ešte neexistuje, skript ho pri prvom prihlásení založí
  * (odosielateľa prevezme zo zoznamu 207). Názov zoznamu v SmartEmailingu preto nemeniť.
  * Prístup k API: gabor-qa/se-config.php (leží len na hostingu).
  */
 declare(strict_types=1);
-const NAZOV = 'Spoločné stretnutie – záujem 2027';
+const ZOZNAMY = ['stretnutie' => 'Spoločné stretnutie – záujem 2027', 'renegades' => 'Renegades – záujem 2027'];
 const CLANOK = '/clanky/ako-sa-zorientovat-v-2027/';
 const ZOZNAM_VZOR = 207;
 const API_URL = 'https://app.smartemailing.cz/api/v3/import';
@@ -15,15 +16,16 @@ const LIMIT_POCET = 8;
 const LIMIT_OKNO = 600;
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
+$co = ($_POST['co'] ?? '') === 'renegades' ? 'renegades' : 'stretnutie';
 $chceJs = stripos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false;
 function koniec(bool $ok, string $kod, int $http = 200): void {
-    global $chceJs;
+    global $chceJs, $co;
     if ($chceJs) {
         http_response_code($http);
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['ok' => $ok, 'kod' => $kod]);
     } else {
-        header('Location: ' . CLANOK . '?stretnutie=' . ($ok ? 'ok' : $kod) . '#stretnutie', true, 303);
+        header('Location: ' . CLANOK . '?' . $co . '=' . ($ok ? 'ok' : $kod) . '#' . $co, true, 303);
     }
     exit;
 }
@@ -31,7 +33,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { header('Location: ' . CLANO
 if (trim((string)($_POST['web'] ?? '')) !== '') koniec(true, 'ok');   // pasca na roboty
 $meno = trim(preg_replace('/\s+/u', ' ', (string)($_POST['meno'] ?? '')) ?? '');
 $email = trim((string)($_POST['email'] ?? ''));
-if ($meno === '' || mb_strlen($meno) > 120) koniec(false, 'meno', 422);
+if (($meno === '' && $co === 'stretnutie') || mb_strlen($meno) > 120) koniec(false, 'meno', 422);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 200) koniec(false, 'email', 422);
 
 $subor = sys_get_temp_dir() . '/kompas-stretnutie-' . hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . 'kompas');
@@ -94,10 +96,10 @@ function zoznam(string $nazov, string $pamat): int {
     return max(0, $id);
 }
 $pamat = sys_get_temp_dir() . '/kompas-stretnutie-zoznamy-' . substr(hash('sha256', __DIR__ . $zaklad), 0, 12) . '.json';
-$id = zoznam(NAZOV, $pamat);
+$id = zoznam(ZOZNAMY[$co], $pamat);
 if ($id < 1) koniec(false, 'server' . krok(), 502);
 [$stav] = api('POST', '/import', ['settings' => ['update' => true, 'skip_invalid_emails' => false],
-    'data' => [['emailaddress' => $email, 'name' => $meno, 'language' => 'sk_SK', 'contactlists' => [['id' => $id, 'status' => 'confirmed']]]]]);
+    'data' => [['emailaddress' => $email] + ($meno !== '' ? ['name' => $meno] : []) + ['language' => 'sk_SK', 'contactlists' => [['id' => $id, 'status' => 'confirmed']]]]]);
 if ($stav === 200 || $stav === 201) koniec(true, 'ok');
 @unlink($pamat);   // keby niekto zoznam zmazal, nabudúce sa vyhľadá znova
 koniec(false, $stav === 422 ? 'email' : 'server-zapis-' . $stav, 502);

@@ -79,15 +79,16 @@
     else if(navigator.clipboard){ e.preventDefault(); navigator.clipboard.writeText(url).then(function(){ sp.textContent = 'Odkaz je skopírovaný.'; }, function(){ location.href = z.href; }); }
   });
 
-  // prihlásenie na spoločné stretnutie: clanky/stretnutie.php → SmartEmailing
-  var st = document.querySelector('form[data-stretnutie]');
-  if(st){
+  // spoločné stretnutie a Renegades: clanky/stretnutie.php → SmartEmailing, každý formulár do vlastného zoznamu
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-stretnutie]'), function(st){
+    var co = st.getAttribute('data-stretnutie') || 'stretnutie';
     var stS = st.querySelector('.formular__sprava'), stT = st.querySelector('button[type=submit]');
     var stH = function(ok, kod){
       stS.textContent = st.getAttribute(ok ? 'data-ok' : (kod === 'email' ? 'data-email' : 'data-chyba'));
-      if(ok){ st.classList.add('formular--hotovo'); if(window.umami) umami.track('stretnutie'); }
+      if(ok){ st.classList.add('formular--hotovo'); if(window.umami) umami.track(co); }
     };
-    var stV = /[?&]stretnutie=([a-z]+)/.exec(location.search); if(stV) stH(stV[1] === 'ok', stV[1]);
+    var stV = new RegExp('[?&]' + co + '=([a-z]+)').exec(location.search);
+    if(stV){ var stD = st.closest && st.closest('details'); if(stD) stD.open = true; stH(stV[1] === 'ok', stV[1]); }
     if(window.fetch && window.FormData) st.addEventListener('submit', function(e){
       e.preventDefault(); if(stT.disabled) return;
       stT.disabled = true; stS.textContent = st.getAttribute('data-caka');
@@ -95,7 +96,7 @@
         .then(function(o){ return o.json(); }).then(function(d){ stH(d && d.ok, d && d.kod); })
         .catch(function(){ stH(false, 'server'); }).then(function(){ stT.disabled = false; });
     });
-  }
+  });
 
   // počítadlo čitateľov: clanky/citatelia.php. Čitateľ = 30 sekúnd na otvorenej stránke a aspoň jedno posunutie, z prehliadača raz.
   var cit = document.querySelector('.citatelia');
