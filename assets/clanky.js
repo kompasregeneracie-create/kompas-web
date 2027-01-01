@@ -79,18 +79,20 @@
     else if(navigator.clipboard){ e.preventDefault(); navigator.clipboard.writeText(url).then(function(){ sp.textContent = 'Odkaz je skopírovaný.'; }, function(){ location.href = z.href; }); }
   });
 
-  // spoločné stretnutie a Renegades: clanky/stretnutie.php → SmartEmailing, každý formulár do vlastného zoznamu
+  // box na konci článku: clanky/stretnutie.php → SmartEmailing, každá zaškrtnutá voľba do vlastného zoznamu
   Array.prototype.forEach.call(document.querySelectorAll('form[data-stretnutie]'), function(st){
-    var co = st.getAttribute('data-stretnutie') || 'stretnutie';
+    var volby = st.querySelectorAll('input[name="co[]"]');
+    // pozvánka s dátumom po termíne zmizne
+    Array.prototype.forEach.call(st.querySelectorAll('[data-do]'), function(v){ if(Date.now() > Date.parse(v.getAttribute('data-do'))) v.parentNode.removeChild(v); });
     var stS = st.querySelector('.formular__sprava'), stT = st.querySelector('button[type=submit]');
     var stH = function(ok, kod){
-      stS.textContent = st.getAttribute(ok ? 'data-ok' : (kod === 'email' ? 'data-email' : 'data-chyba'));
-      if(ok){ st.classList.add('formular--hotovo'); if(window.umami) umami.track(co); }
+      stS.textContent = st.getAttribute(ok ? 'data-ok' : (kod === 'email' ? 'data-email' : kod === 'vyber' ? 'data-vyber' : 'data-chyba'));
+      if(ok){ st.classList.add('formular--hotovo'); if(window.umami) umami.track('stretnutie'); }
     };
-    var stV = new RegExp('[?&]' + co + '=([a-z]+)').exec(location.search);
-    if(stV){ var stD = st.closest && st.closest('details'); if(stD) stD.open = true; stH(stV[1] === 'ok', stV[1]); }
+    var stV = /[?&]stretnutie=([a-z]+)/.exec(location.search); if(stV) stH(stV[1] === 'ok', stV[1]);
     if(window.fetch && window.FormData) st.addEventListener('submit', function(e){
       e.preventDefault(); if(stT.disabled) return;
+      if(volby.length && !st.querySelector('input[name="co[]"]:checked')) return stH(false, 'vyber');
       stT.disabled = true; stS.textContent = st.getAttribute('data-caka');
       fetch(st.action, {method:'POST', body:new FormData(st), headers:{'Accept':'application/json'}})
         .then(function(o){ return o.json(); }).then(function(d){ stH(d && d.ok, d && d.kod); })

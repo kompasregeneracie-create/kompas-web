@@ -244,7 +244,7 @@ def stranka_clanku(c):
 </div>
 </article>
 
-{newsletter(p).replace('tl tl--hlavne', 'tl tl--tmave')}
+{'' if 'value="novinky"' in text else newsletter(p).replace('tl tl--hlavne', 'tl tl--tmave')}
 <section class="sekcia" aria-label="Ďalší článok"><div class="obal obal--uzky">{dalsi}</div></section>'''
     return kostra(p, c['nadpis'], c['veta'], f'clanky/{c["adresa"]}/', f'clanky/obrazky/{c["adresa"]}-og.jpg',
                   obsah, navyse, robots=c['ukazka'], telo=' stranka-clanku', skript=True)

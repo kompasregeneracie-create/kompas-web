@@ -1187,18 +1187,12 @@ html:not(.js) .siete .len-js{display:none}
 .clanok-text .stretnutie .formular__sprava{margin:12px 0 0;font-weight:600}
 .stretnutie .formular__sprava:empty{display:none}
 .stretnutie .formular--hotovo>:not(.formular__sprava){display:none}
-.clanok-text .dalej{margin:0;padding-left:1.3em;display:grid;gap:8px}
-.clanok-text .ruky+.clanok-udaje{margin-top:32px}
-/* tiché P. S. na konci článku */
-.ps{margin:36px 0 0;scroll-margin-top:90px}
-.clanok-text .ps p{margin:0}
-.ps__viac{margin:10px 0 0}
-.ps__viac summary{cursor:pointer;display:inline-block;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px;list-style:none}
-.ps__viac summary::-webkit-details-marker{display:none}
-.clanok-text .ps .formular{margin:6px 0 0;padding:0;background:none;box-shadow:none;border:0;max-width:440px}
-.clanok-text .ps .gdpr{margin:0 0 18px}
-.clanok-text .ps .formular__sprava{margin:12px 0 0;font-weight:600}
-.ps .formular__sprava:empty{display:none}
-.clanok-text .ps+.clanok-udaje{margin-top:36px}
+/* voľby v boxe na konci článku */
+.vybery{border:0;padding:0;margin:0 0 20px;display:grid;gap:6px;min-width:0}
+.vybery__nazov{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stretnutie .formular .vyber{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;margin:0;padding:6px 0;font-weight:400;font-size:1rem;line-height:1.5;cursor:pointer}
+.stretnutie .vyber input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--les)}
+.vyber strong{display:block}
+.clanok-text .stretnutie+.clanok-udaje{margin-top:36px}
 /* popisok pod širokou fotkou v článku drží so stĺpcom textu, mimo vlákien na okraji */
 @media (min-width:900px){.clanok .nadych-foto figcaption{max-width:720px;padding-inline:0}}
