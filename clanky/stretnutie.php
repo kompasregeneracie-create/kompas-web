@@ -32,8 +32,9 @@ function koniec(bool $ok, string $kod, int $http = 200): void {
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { header('Location: ' . CLANOK, true, 303); exit; }
 if (trim((string)($_POST['web'] ?? '')) !== '') koniec(true, 'ok');   // pasca na roboty
 $meno = trim(preg_replace('/\s+/u', ' ', (string)($_POST['meno'] ?? '')) ?? '');
+$priezvisko = trim(preg_replace('/\s+/u', ' ', (string)($_POST['priezvisko'] ?? '')) ?? '');
 $email = trim((string)($_POST['email'] ?? ''));
-if (mb_strlen($meno) > 120) koniec(false, 'meno', 422);
+if (mb_strlen($meno) > 120 || mb_strlen($priezvisko) > 120 || (isset($_POST['box']) && ($meno === '' || $priezvisko === ''))) koniec(false, 'meno', 422);
 if (!$co) koniec(false, 'vyber', 422);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 200) koniec(false, 'email', 422);
 
@@ -104,7 +105,7 @@ foreach ($co as $k) {
     $zoznamy[] = ['id' => $id, 'status' => 'confirmed'];
 }
 [$stav] = api('POST', '/import', ['settings' => ['update' => true, 'skip_invalid_emails' => false],
-    'data' => [['emailaddress' => $email] + ($meno !== '' ? ['name' => $meno] : []) + ['language' => 'sk_SK', 'contactlists' => $zoznamy]]]);
+    'data' => [['emailaddress' => $email] + ($meno !== '' ? ['name' => $meno] : []) + ($priezvisko !== '' ? ['surname' => $priezvisko] : []) + ['language' => 'sk_SK', 'contactlists' => $zoznamy]]]);
 if ($stav === 200 || $stav === 201) koniec(true, 'ok');
 @unlink($pamat);   // keby niekto zoznam zmazal, nabudúce sa vyhľadá znova
 koniec(false, $stav === 422 ? 'email' : 'server-zapis-' . $stav, 502);

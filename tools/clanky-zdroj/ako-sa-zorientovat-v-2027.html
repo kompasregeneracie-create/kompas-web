@@ -202,7 +202,7 @@
 <section class="stretnutie" id="stretnutie" aria-labelledby="n-stretnutie">
   <p class="ruky__nazov" id="n-stretnutie">Dostali sme sa spolu až sem</p>
   <p>Ak ti to dáva zmysel, poďme ďalej spolu. Vyber si, čo ťa láka, a ozvem sa ti.</p>
-  <form class="formular" action="[[P]]clanky/stretnutie.php" method="post" data-stretnutie data-ok="Ďakujem. Ozvem sa ti e-mailom." data-chyba="Nepodarilo sa to odoslať. Skús to prosím o chvíľu znova alebo napíš na michal@kompasregeneracie.sk." data-email="Skontroluj prosím e-mailovú adresu." data-vyber="Zaškrtni prosím aspoň jednu možnosť." data-caka="Odosielam…">
+  <form class="formular" action="[[P]]clanky/stretnutie.php" method="post" data-stretnutie data-ok="Ďakujem. Ozvem sa ti e-mailom." data-chyba="Nepodarilo sa to odoslať. Skús to prosím o chvíľu znova alebo napíš na michal@kompasregeneracie.sk." data-email="Skontroluj prosím e-mailovú adresu." data-meno="Doplň prosím meno aj priezvisko." data-vyber="Zaškrtni prosím aspoň jednu možnosť." data-caka="Odosielam…">
     <input type="hidden" name="box" value="1">
     <div class="pasca" aria-hidden="true"><label>Web <input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
     <fieldset class="vybery"><legend class="vybery__nazov">Čo ťa láka</legend>
@@ -211,9 +211,15 @@
       <label class="vyber"><input type="checkbox" name="co[]" value="renegades"><span><strong>Kruh Renegades</strong>Pre ľudí, ktorí sa chcú naučiť čo najlepšie využívať umelú inteligenciu aj vlastnú tvorivosť. Cesta víťaza, ktorý nemusí nikoho poraziť, aby žil dobrý život.</span></label>
       <label class="vyber"><input type="checkbox" name="co[]" value="novinky"><span><strong>Novinky z Kompasu</strong>Pozvánky na podujatia a novinky z komunity.</span></label>
     </fieldset>
+    <div class="cele-meno">
+      <div><label for="st-meno">Meno</label>
+      <input id="st-meno" name="meno" type="text" autocomplete="given-name" required maxlength="60"></div>
+      <div><label for="st-priezvisko">Priezvisko</label>
+      <input id="st-priezvisko" name="priezvisko" type="text" autocomplete="family-name" required maxlength="60"></div>
+    </div>
     <label for="st-mail">E-mail</label>
     <input id="st-mail" name="email" type="email" autocomplete="email" required maxlength="200">
-    <p class="gdpr">E-mail použijeme len na to, čo si vyberieš. Odhlásiť sa môžeš kedykoľvek. Viac v <a href="https://kompasregeneracie.sk/ochrana-sukromia/">zásadách ochrany osobných údajov</a>.</p>
+    <p class="gdpr">Údaje použijeme len na to, čo si vyberieš. Odhlásiť sa môžeš kedykoľvek. Viac v <a href="https://kompasregeneracie.sk/ochrana-sukromia/">zásadách ochrany osobných údajov</a>.</p>
     <button class="tl tl--tmave" type="submit">Ozvi sa mi</button>
     <p class="formular__sprava" role="status" aria-live="polite"></p>
   </form>

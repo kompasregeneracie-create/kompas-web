@@ -86,7 +86,7 @@
     Array.prototype.forEach.call(st.querySelectorAll('[data-do]'), function(v){ if(Date.now() > Date.parse(v.getAttribute('data-do'))) v.parentNode.removeChild(v); });
     var stS = st.querySelector('.formular__sprava'), stT = st.querySelector('button[type=submit]');
     var stH = function(ok, kod){
-      stS.textContent = st.getAttribute(ok ? 'data-ok' : (kod === 'email' ? 'data-email' : kod === 'vyber' ? 'data-vyber' : 'data-chyba'));
+      stS.textContent = st.getAttribute(ok ? 'data-ok' : (kod === 'email' ? 'data-email' : kod === 'vyber' ? 'data-vyber' : kod === 'meno' ? 'data-meno' : 'data-chyba'));
       if(ok){ st.classList.add('formular--hotovo'); if(window.umami) umami.track('stretnutie'); }
     };
     var stV = /[?&]stretnutie=([a-z]+)/.exec(location.search); if(stV) stH(stV[1] === 'ok', stV[1]);
