@@ -1189,3 +1189,5 @@ html:not(.js) .siete .len-js{display:none}
 .stretnutie .formular--hotovo>:not(.formular__sprava){display:none}
 .clanok-text .dalej{margin:0;padding-left:1.3em;display:grid;gap:8px}
 .clanok-text .ruky+.clanok-udaje{margin-top:32px}
+/* popisok pod širokou fotkou v článku drží so stĺpcom textu, mimo vlákien na okraji */
+@media (min-width:900px){.clanok .nadych-foto figcaption{max-width:720px;padding-inline:0}}

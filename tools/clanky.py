@@ -23,7 +23,7 @@ CLANKY = [
          nadpis='Svet sa trasie. Poďme postaviť lepší.',
          podnadpis='Ako sa chcem zorientovať v roku 2027',
          veta='AI, klíma, mier, kyberútoky a ceny sa hýbu naraz. Hľadám, ako spolu súvisia a čo máme vo vlastných rukách.',
-         autor='Michal Marguš', datum='2027-01-01', uprava='2027-01-01', minuty=18,
+         autor='Michal Marguš', datum='2027-01-01', uprava='2027-01-01', minuty=19,
          foto='svitanie', sirky=(800, 1400), alt='Kresba: svitanie nad horami',
          # zastávky: (kotva kapitoly, krátky názov, veta pri prechode); kapitoly medzi nimi patria k predošlej zastávke
          zastavky=(('ai', 'Umelá inteligencia', ''), ('clovek', 'Človek', ''), ('klima', 'Klíma', ''), ('mier', 'Vojny a mier', ''),
