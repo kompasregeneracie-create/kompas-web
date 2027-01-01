@@ -2,7 +2,7 @@
 /*
  * ČLÁNOK 2027 · dva formuláre → SmartEmailing, každý do vlastného zoznamu
  *   spoločné online stretnutie → „Spoločné stretnutie – záujem 2027“
- *   program Renegades (pole co=renegades, len e-mail) → „Renegades – záujem 2027“
+ *   kruh Renegades (pole co=renegades, len e-mail) → „Renegades – záujem 2027“
  * Zoznam sa hľadá podľa názvu. Ak ešte neexistuje, skript ho pri prvom prihlásení založí
  * (odosielateľa prevezme zo zoznamu 207). Názov zoznamu v SmartEmailingu preto nemeniť.
  * Prístup k API: gabor-qa/se-config.php (leží len na hostingu).
