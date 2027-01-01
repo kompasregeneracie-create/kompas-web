@@ -64,9 +64,12 @@ function api(string $metoda, string $cesta, ?array $telo = null): array {
     if ($stav < 200 || $stav > 299) error_log('[kompas traumality] SmartEmailing ' . $metoda . ' ' . strtok($cesta, '?') . ' ' . $stav . ' ' . $chyba . ' ' . (is_array($j) ? (string)($j['message'] ?? '') : ''));
     return [$stav, is_array($j) ? $j : []];
 }
+/** Kde to zlyhalo (krok a stav API, žiadne osobné údaje); vráti sa vo `kod`, aby sa chyba dala nájsť aj bez logu. */
+function krok(?string $k = null, int $stav = 0): string { static $s = ''; if ($k !== null) $s = '-' . $k . '-' . $stav; return $s; }
 function najdi(string $nazov): int {
-    [$stav, $j] = api('GET', '/contactlists?limit=500&name=' . rawurlencode($nazov));
-    if ($stav !== 200) return -1;
+    // API nemá filter podľa názvu, preto načítame celý zoznam a názov porovnáme sami
+    [$stav, $j] = api('GET', '/contactlists?select=id,name&limit=500');
+    if ($stav !== 200) { krok('hladanie', $stav); return -1; }
     foreach ((array)($j['data'] ?? []) as $z) if (is_array($z) && ($z['name'] ?? '') === $nazov) return (int)$z['id'];
     return 0;
 }
@@ -85,7 +88,10 @@ function zoznam(string $nazov, string $pamat): int {
             $vz = (array)($vz['data'] ?? []);
             [$stav, $j] = api('POST', '/contactlists', ['name' => $nazov, 'sendername' => $vz['sendername'] ?? 'Kompas Regenerácie',
                 'senderemail' => $vz['senderemail'] ?? 'michal@kompasregeneracie.sk', 'replyto' => $vz['replyto'] ?? 'michal@kompasregeneracie.sk']);
+            // neoverený odosielateľ API odmietne; vtedy stačí názov a použije sa predvolený odosielateľ účtu
+            if ($stav === 422) [$stav, $j] = api('POST', '/contactlists', ['name' => $nazov]);
             $id = ($stav === 200 || $stav === 201) ? (int)($j['data']['id'] ?? 0) : 0;
+            if ($id < 1) krok('zalozenie', $stav);
         }
         if ($id > 0) { $m[$nazov] = $id; ftruncate($f, 0); rewind($f); fwrite($f, (string)json_encode($m, JSON_UNESCAPED_UNICODE)); fflush($f); }
     }
@@ -96,7 +102,7 @@ $pamat = sys_get_temp_dir() . '/kompas-traumality-zoznamy-' . substr(hash('sha25
 $zoznamy = [];
 foreach ($mesta as $m) {
     $id = zoznam(ZOZNAMY[$m], $pamat);
-    if ($id < 1) koniec(false, 'server', 502);
+    if ($id < 1) koniec(false, 'server' . krok(), 502);
     $zoznamy[] = ['id' => $id, 'status' => 'confirmed'];
 }
 if (($_POST['novinky'] ?? '') === 'ano') $zoznamy[] = ['id' => ZOZNAM_NOVINKY, 'status' => 'confirmed'];
@@ -104,4 +110,4 @@ if (($_POST['novinky'] ?? '') === 'ano') $zoznamy[] = ['id' => ZOZNAM_NOVINKY, '
     'data' => [['emailaddress' => $email, 'name' => $meno, 'language' => $cesky ? 'cs_CZ' : 'sk_SK', 'contactlists' => $zoznamy]]]);
 if ($stav === 200 || $stav === 201) koniec(true, 'ok');
 @unlink($pamat);   // keby niekto zoznam zmazal, nabudúce sa vyhľadá znova
-koniec(false, $stav === 422 ? 'email' : 'server', 502);
+koniec(false, $stav === 422 ? 'email' : 'server-zapis-' . $stav, 502);
